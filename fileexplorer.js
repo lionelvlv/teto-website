@@ -1,3 +1,4 @@
+const FOLDER_ICON = "./assets/icons/folder.png";
 widgetScripts["file-explorer"] = (widget) => {
 	var fileExplorerBody = widget.querySelector(".file-explorer-body");
 	var actionBar = fileExplorerBody.querySelector(".action-bar");
@@ -20,8 +21,12 @@ widgetScripts["file-explorer"] = (widget) => {
 		for (let i=0; i<6;i++) {
 			let currFolder = document.createElement("div");
 			let folderName = document.createElement("span");
-			folderName.innerHTML = "test" + i;
+			let folderIcon  = document.createElement("img");
+			folderIcon.src = FOLDER_ICON;
+			folderIcon.style.setProperty("width", ICONSIZE + "px");
+			folderName.innerHTML = 'test' + i;
 			currFolder.className = "folder";
+			currFolder.appendChild(folderIcon);
 			currFolder.appendChild(folderName);
 			currFolder.addEventListener("click", () => console.log("folder" + i));
 			folders.appendChild(currFolder);

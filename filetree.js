@@ -18,6 +18,10 @@ class FileNode {
 			return this.children == [];
 		}
 		
+		isFolder() {
+			return this.value == null;
+		}
+
 		get(key) {
 			if (this.key == key) {
 				return this.value;
@@ -37,6 +41,8 @@ class FileNode {
 
 }
 
+// DESIGN CHOICE: a folder is a FileNode with no value
+// a file is a FileNode with a value
 var thisPC = new FileNode("C:");
 thisPC.addChild("Apps");
 thisPC.addChild("Desktop");
