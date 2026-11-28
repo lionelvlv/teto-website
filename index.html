@@ -153,12 +153,34 @@
 						<img src="assets/icon23x23.png"> <span class="widgetName">Task</span>
 					</div>
 				</template>
-				<img src="assets/startbutton.png">
-				<div style ="position:absolute; left:0px; display:flex;">
-					<img src="assets/icon23x23.png"> 
-					<b>Start</b>
+				<div class="selectable mustClick" id="startbutton">
+					<div id="startmenu" style="flex-direction: column;">
+						<div id="startmenutop">
+							<img src="assets/tetopfp.png" id="pfp">
+							<b>Kasane Teto</b>	
+						</div>
+						<div style="flex-grow: 1; display:flex;" id="startmenumiddle">
+							<div style="background-color: blue; flex-grow: 2;"> </div>	
+							<div style="background-color: white; flex-grow: 299;"> </div>	
+							<div style="background-color: #97aabe; flex-grow: 2;"> </div>	
+							<div style="background-color: #d3e5fa; flex-grow: 299;"> </div>	
+							<div style="background-color: blue; flex-grow: 2;"> </div>	
+						</div>
+						<div style="height:40px" id="startmenubottom"></div>
+						<div></div>
+					</div>
+					<div id="startbuttoncontent">
+						<div style ="position:absolute; left:0px; display:flex;">
+							<img src="assets/icon23x23.png"> 
+							<b>Start</b>
+						</div>
+					</div>
 				</div>
 				<div id= "taskbarlist">
+				</div>
+				<div style="background-color: #333333; width: 1px;"> </div>
+				<div id = "taskbarTray">
+					<span id="clock"><span>
 				</div>
 			</div>
 			<script src="widget.js"></script>

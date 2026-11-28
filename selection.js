@@ -5,15 +5,31 @@ document.body.addEventListener("mousedown", (event) => {
 		currentlySelected = document.body;
 	}
 	
-	currentlySelected.classList.remove("highlighted");
  	// finds widget or icon. neccessary if a sub element is clicked such as text
 	var x = event.target.closest(".selectable");
 	if (x != null) {
-		currentlySelected = x;
+		if (x.classList.contains("mustClick")) {
+			x = null;
+		}
+		else {
+			currentlySelected.classList.remove("highlighted");
+			currentlySelected = x;
+		}
 	}
 	else {
+		currentlySelected.classList.remove("highlighted");
 		currentlySelected = document.body;
 	}
 	currentlySelected.classList.add("highlighted");
 });
 
+document.body.addEventListener("click", (event) => {
+	var x = event.target.closest(".selectable");
+	if (x != null) {
+		if (x.classList.contains("mustClick")) {
+			currentlySelected.classList.remove("highlighted");
+			currentlySelected = x;
+			currentlySelected.classList.add("highlighted");
+		}
+	}
+});
