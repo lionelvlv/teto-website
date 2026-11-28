@@ -41,6 +41,21 @@
 	background-image: url("assets/taskbar.png");
 }
 
+#taskbarTray {
+	height:28px;
+	flex-grow: 1;
+	margin: 0;
+	padding: 0;
+	color: white;
+	display:flex;
+	z-index: 0;	
+	background-image: url("assets/taskbar.png");
+	filter: brightness(1.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
 .taskbar b,.task span {
 	margin-left: 5px;
 	margin-top: 5px;
@@ -48,7 +63,7 @@
 
 #taskbarlist {
 	display:flex;
-	width: 80%;
+	width: 83%;
 	height: 100%;
 }
 .taskMinimized {
