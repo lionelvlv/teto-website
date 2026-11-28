@@ -33,12 +33,12 @@
 }
 .taskbar {
 	height:28px;
-	width: 80%;
 	margin: 0;
 	padding: 0;
 	color: white;
 	display:flex;
 	z-index: 0;	
+	background-image: url("assets/taskbar.png");
 }
 
 .taskbar b,.task span {
@@ -46,24 +46,9 @@
 	margin-top: 5px;
 }
 
-.taskbar::before {
-	content: "";
-	position:absolute;
-	height: 0%;
-	width: 100%;
-  border-image: url("assets/taskbar.png") 28 round;
-	border-top:0px;
-	border-left:0px;
-	border-right:0px;
-	border-bottom:28px;
-	z-index: -1;	
-	image-rendering: pixelated;
-	border-style: solid;
-}
-
 #taskbarlist {
 	display:flex;
-	width: 100%;
+	width: 80%;
 	height: 100%;
 }
 .taskMinimized {
