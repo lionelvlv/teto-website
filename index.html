@@ -159,7 +159,7 @@
 		</template>
 		<div class="selectable mustClick" id="startbutton">
 			<div id="startmenu" style="flex-direction: column;">
-				<div id="startmenutop">
+				<div id="startmenutop" style="flex-basis:60px; flex-shrink: 0;">
 					<img src="assets/tetopfp.png" id="pfp">
 					<b>Kasane Teto</b>	
 				</div>
@@ -172,11 +172,13 @@
 					<div style="background-color: #d3e5fa; flex-basis: 50%;"> </div>	
 					<div style="background-color: blue; width: 2px;"> </div>	
 				</div>
-				<div style="height:40px; display:flex; flex-direction:row-reverse; align-items: end; padding: 15px; gap: 5px;" id="startmenubottom">
-					<span> Turn Off Computer </span>	
-					<img class="button" src="assets/poweroff.png" width=25px>	
-					<span style="margin-right: 10px;"> Log Off </span>	
-					<img class="button" src="assets/logoff.png" height=25px>
+				<div style="flex-basis:40px; flex-shrink: 0;" id="startmenubottom">
+					<div style="font-size: 12px; padding:7.5px; display:flex; flex-direction:row-reverse; align-items: end; gap: 5px;">
+						<span> Turn Off Computer </span>	
+						<img class="button" src="assets/poweroff.png" width=20px>	
+						<span style="margin-right: 10px;"> Log Off </span>	
+						<img class="button" src="assets/logoff.png" height=20px>
+					</div>
 				</div>
 				<div></div>
 			</div>

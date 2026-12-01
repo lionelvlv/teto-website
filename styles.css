@@ -144,11 +144,11 @@ body.surprise {
 
 #startmenutop {
 	padding: 10px;
-	height: 60px;
 	display:flex;
 	align-items: center;	
 	text-shadow: 0.5px 0.5px #444444;
 }
+
 #pfp {
 	height: 50px;
 	max-height: 80%;
