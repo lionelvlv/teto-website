@@ -9,14 +9,14 @@ var verticaloffset = 0;
 const icons = [
     { 
         name: 'pears',
-        image: "assets/icon64x64.png",
+        image: "assets/icons/pear.png",
         id: 'pear-box',
         width: 500,
         height: 500,
     },
     {
         name: 'player',
-        image: "assets/playericon.png",
+        image: "assets/icons/player.png",
         id: 'player', 
         width: 500,
         height: 500,
@@ -26,42 +26,42 @@ const icons = [
         id: 'paint',
         width: 500,
         height: 500,
-        image: "assets/painticon.png",
+        image: "assets/icons/paint.png",
     },
     {
         name: 'wordle',
         id: 'wordle',
         width: 212.5,
         height: 300,
-        image: "assets/wordleicon.png", 
+        image: "assets/icons/wordle.png", 
     },
     {
         name: 'terminal',
         id: 'terminal2',
         width: 700,
         height: 382,
-        image: "assets/terminalicon.png",
+        image: "assets/icons/terminal.png",
     },
     {
         name: 'notes',
         id: 'notes',
         width: 700,
         height: 382,
-        image: "assets/notesicon.png",
+        image: "assets/icons/notes.png",
     },
     {
         name: 'tetocraft',
         id: 'tetocraft',
         width: 500,
         height: 500,
-        image: "assets/tetocrafticon.png", 
+        image: "assets/icons/tetocraft.png", 
     },
     {
         name: 'file explorer',
         id: 'file-explorer',
         width: 500,
         height: 500,
-        image: "assets/icon.png",
+        image: "assets/icons/folder.png",
     }
 ] 
 
@@ -94,7 +94,7 @@ for (let elem of icons) {
     icon.style.left = horizontaloffset + "px";
 
     // icon.setAttribute("draggable", true);
-    icon.ondblclick = function() {makeWidget(elem.id, elem.name, elem.width, elem.height, WINDOWOFFSET, WINDOWOFFSET)};
+    icon.ondblclick = function() {makeWidget(elem.id, elem.name, elem.width, elem.height, WINDOWOFFSET, WINDOWOFFSET, elem.image)};
     icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon));
     icon.style.setProperty("position", "absolute");
     verticaloffset += ICONSIZE;
