@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Logged out</title>
+	<style>
+		body {
+			background-color: black;
+			padding: 0;
+			margin: 0;
+			flex-shrink: 0;
+			color: white;
+		}
+		#pfp {
+			height: 50px;
+			border: solid white;	
+			border-width: 2px;
+			border-radius: 4px;
+			margin-right: 5px;
+		}
+		.button:hover {
+			filter: brightness(1.5);
+		}
+		.button:active {
+			filter: brightness(0.5);
+		}
+	</style>
+</head>
+
+<body>
+	<div style="display:flex; flex-direction: column; height: 100vh; background-color: #00309c;">
+		<div style="flex-basis: 7vh;"></div>		
+		<div style ="background-image: linear-gradient(to left, #00000000 10%, #ffffffff 40% 60%, #00000000 90%); height:2px"></div>
+		<div style="flex-grow: 1; background-color: #5a7edc;">
+			<div style="display:flex; width: 100vw; height: 100%;">
+				<div style="flex-grow: 1; padding: 10px; width:0px;">
+					<div style="display: flex; height: 100%; justify-content: center; flex-direction: column; align-items: flex-end; gap: 20px;">
+						<div style="display: flex; align-items: flex-end;">
+							<b style="font-size:50px;">Teto OS</b>	
+							<img src="assets/icon.png" width = 136px>
+						</div>
+						<b>To begin, click your user name</b>	
+					</div>
+					
+				</div>	
+				<div style ="background-image: linear-gradient(#00000000 10%, #ffffffff 40% 60%, #00000000 90%); width:2px"></div>
+				<div style="flex-grow: 1; padding: 10px; width:0px; display:flex; align-items: center;">
+					<div onclick="window.location = 'index.html';" class="button" style="width: 300px; display: flex; background-image: linear-gradient(to right, #0000AAFF, #00000000); padding:10px; border-radius: 8px; border-width: 2px;">
+						<img src="assets/tetopfp.png" id="pfp">
+						<b>Kasane Teto</b>	
+					</div>
+				</div>	
+			</div>
+		</div>
+		<div style ="background-image: linear-gradient(to left, #00000000 10%, #ffAA00ff 40% 60%, #00000000 90%); height:2px"></div>
+		<div style="flex-basis: 7vh;">
+			<div style="font-size: 15px; padding:7.5px; display:flex; flex-direction:row; gap: 5px; align-items: center; align-items: flex-end;">
+				<span> Turn Off Computer </span>	
+				<img class="button" src="assets/poweroff.png" width=20px onclick="window.location='off.html'">
+				<span style="margin-left:auto"> By Lionel Verano & Ian Hyshiver </span>	
+			</div>	
+		</div>	
+	</div>
+</body>
+</html>
