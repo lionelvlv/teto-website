@@ -15,6 +15,8 @@ function addTask(widget) {
 	var taskDiv = newTask.querySelector(".task");
 	var titleElement = taskDiv.querySelector(".widgetName");
 	titleElement.innerHTML = widget.title;
+	titleElement.previousElementSibling.src = widget.image;
+	
 	taskDiv.addEventListener("click", () => taskClicked(widget));
 	taskBar.appendChild(taskDiv);
 
