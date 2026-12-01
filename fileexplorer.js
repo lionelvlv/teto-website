@@ -11,6 +11,7 @@ widgetScripts["file-explorer"] = (widget) => {
 	var backBtn = actionBar.querySelector(".back-btn"); 
 	var fwdBtn = actionBar.querySelector(".fwd-btn"); 
 	var fileIndex = 0;
+	var lastSavedAddress;
 
 	widget.willHePerform = willHePerform;
 	
@@ -19,6 +20,8 @@ widgetScripts["file-explorer"] = (widget) => {
 	generateDropdown("View", [], widget);
 	generateDropdown("Tools", [], widget);
 	generateDropdown("Help", [], widget);
+  
+	addressBar.querySelector(".address-text").addEventListener("change", addressBarQuery);
 
 	renderFolders(thisPC);
 	function renderFolders(fileNode) {
@@ -34,12 +37,11 @@ widgetScripts["file-explorer"] = (widget) => {
 			let elemName = document.createElement("span");
 			let elemIcon  = document.createElement("img");
 			elemName.innerHTML = currKey;
+			elemIcon.src = currFileNode.icon;
 			if (currFileNode.isFolder()) {
-				elemIcon.src = FOLDER_ICON;
 				currElem.className = "folder selectable icon";
 				currElem.addEventListener("dblclick", () => { updateFileIndex(currFileNode); renderFolders(currFileNode); });
 			} else {
-				elemIcon.src = currFileNode.icon;
 				currElem.className = "file selectable icon";
 				currElem.addEventListener("dblclick", currValue);
 
@@ -94,9 +96,22 @@ widgetScripts["file-explorer"] = (widget) => {
 			string = temp.key + "\\" + string;
 			temp = temp.parent;
 		}
-		addressBar.innerHTML = string.toLowerCase();
+		lastSavedAddress = string;
+		addressBar.querySelector(".address-text").value = string;
+		addressBar.querySelector(".address-bar-icon").src = fileNode.icon;
 	}
 
+	function addressBarQuery() {
+		let query = addressBar.querySelector(".address-text").value;
+		let node = parseYourMom(query);
+		if (node == null) {
+			console.log("bad");
+			addressBar.querySelector(".address-text").value = lastSavedAddress;
+			return;
+		}
+		updateFileIndex(node);
+		renderFolders(node);
+	}
 // for dropdowns
 	function willHePerform(id) {
 		id = id.toLowerCase();

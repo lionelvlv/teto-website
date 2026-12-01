@@ -3,10 +3,6 @@
 	background-color: red;
 }
 
-.widgetContent .file-explorer-body {
-	height: 100%;
-}
-
 .widgetContent .file-explorer-body .main {
 	display: flex;
 	flex-direction: row;
@@ -18,12 +14,14 @@
 
 .widgetContent .file-explorer-body .main .folders {
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
 	flex-wrap: wrap;
 	gap: 6px;
 }
 
 .widgetContent .file-explorer-body .main .folders .icon {
+	flex-grow: 0;
+	flex-shrink: 0; 
 	flex-direction: row;
 	display: flex;
 	width: 200px;
@@ -34,3 +32,15 @@
 	height: 64px;
 }
 
+.sidebar .submenu {
+	width: 200px;
+}
+
+.address-bar {
+	display: flex;
+	flex-direction: row;
+}
+
+.address-bar-icon {
+	width: 16px;
+}

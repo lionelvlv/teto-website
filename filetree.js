@@ -4,7 +4,7 @@ class FileNode {
         this.value = value;
         this.children = [];
 				this.parent = null;
-				this.icon = icon;
+				this.icon = icon || "./assets/icons/folder.png";
     }
     
 		setValue(value) {
@@ -49,8 +49,23 @@ class FileNode {
 				}
 			}
 		}
+
 }
 
+function parseYourMom(str) {
+	let path = str.split("\\")
+	path = path.slice(1, path.length);
+	let currFileNodeParse = thisPC
+	for (let i=0; i < path.length; i++ ) {
+		let dir = path[i];
+		currFileNodeParse = currFileNodeParse.getChild(dir);
+		console.log(currFileNodeParse);
+		if (currFileNodeParse == null) {
+			return null
+		}
+	}
+	return currFileNodeParse;
+}
 // DESIGN CHOICE: a folder is a FileNode with no value
 // a file is a FileNode with a value
 var thisPC = new FileNode("C:");
