@@ -61,7 +61,7 @@ const icons = [
         id: 'file-explorer',
         width: 500,
         height: 500,
-        image: "assets/icon.png",
+        image: "assets/icons/folder.png",
     }
 ] 
 

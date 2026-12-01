@@ -7,6 +7,10 @@ widgetScripts["file-explorer"] = (widget) => {
 	var folders = main.querySelector(".folders")
 	var sidebar = main.querySelector(".sidebar");
 	var footer = fileExplorerBody.querySelector(".footer");
+	var folderHistory = [thisPC];
+	var backBtn = actionBar.querySelector(".back-btn"); 
+	var fwdBtn = actionBar.querySelector(".fwd-btn"); 
+	var fileIndex = 0;
 
 	widget.willHePerform = willHePerform;
 	
@@ -16,7 +20,8 @@ widgetScripts["file-explorer"] = (widget) => {
 	generateDropdown("Tools", [], widget);
 	generateDropdown("Help", [], widget);
 
-	function populateFolders(fileNode) {
+	renderFolders(thisPC);
+	function renderFolders(fileNode) {
 		let children = fileNode.children;
 		folders.innerHTML = "";
 		let length = children.length;
@@ -33,7 +38,7 @@ widgetScripts["file-explorer"] = (widget) => {
 			folderName.innerHTML = currKey;
 			if (currFileNode.isFolder()) {
 				currFolder.className = "folder";
-				currFolder.addEventListener("click", () => populateFolders(currFileNode));
+				currFolder.addEventListener("click", () => { updateFileIndex(currFileNode); renderFolders(currFileNode); });
 			} else {
 				currFolder.className = "file";
 				currFolder.addEventListener("dblclick", currValue);
@@ -45,42 +50,54 @@ widgetScripts["file-explorer"] = (widget) => {
 
 			}
 		updateAddressBar(fileNode);
-		updateBackBtn(fileNode);
 }
 
-	populateFolders(thisPC);
-
-	function updateBackBtn(fileNode) {
-		if (fileNode.parent != null) {
-			let check = actionBar.querySelector(".prev-btn");
-			if (check != null) {
-				check.remove();
-			}
-			let goback = document.createElement("button");
-			goback.innerHTML = "go back";
-			goback.className = "prev-btn";
-			goback.addEventListener("click", () => prev(fileNode, goback));
-			actionBar.appendChild(goback);
+	function updateFileIndex(fileNode, btnPress=false, btn=null) {
+		if (!btnPress) { 
+			folderHistory = folderHistory.slice(0, fileIndex + 1);
+			folderHistory.push(fileNode);
+			fileIndex++;
+		// backward
+		} else if (btnPress && btn == backBtn) {
+			fileIndex--;
+		//forward
+		} else if (btnPress && btn == fwdBtn) {
+			fileIndex++;
 		}
+
 	}
-	function prev(fileNode, btn) {
-		parent = fileNode.parent;
-		populateFolders(parent);
-		btn.removeEventListener("click", () => prev(fileNode, btn));
-		btn.remove();
+
+	backBtn.addEventListener("click", () => backButton());
+	function backButton() {
+		if (folderHistory.length <= 0 || fileIndex == 0) {
+			return;
+		}
+		updateFileIndex(null, true, backBtn);
+		let currfileNode = folderHistory[fileIndex];
+		renderFolders(currfileNode);
+	}
+
+	fwdBtn.addEventListener("click", fwdButton);
+	function fwdButton() {
+		if (folderHistory.length <= 0 || (fileIndex == folderHistory.length - 1)) {
+			return;
+		}
+		updateFileIndex(null, true, fwdBtn);
+		let currfileNode = folderHistory[fileIndex];
+		renderFolders(currfileNode);
 	}
 
 	function updateAddressBar(fileNode) {
 		let string = fileNode.key;
 		let temp = fileNode.parent;
 		while (temp) {
-			console.log(temp.key, temp.parent);
 			string = temp.key + "\\" + string;
 			temp = temp.parent;
 		}
 		addressBar.innerHTML = string.toLowerCase();
 	}
 
+// for dropdowns
 	function willHePerform(id) {
 		id = id.toLowerCase();
 		switch(id) {
