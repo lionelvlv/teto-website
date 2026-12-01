@@ -65,7 +65,22 @@ const icons = [
     }
 ] 
 
+let startmenuleft = document.getElementById("startmenuleft");
+let startmenuIcon = document.getElementById("startMenuIconTemplate");
+
 for (let elem of icons) {
+	// populate startmenu icons
+	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
+	smIcon.querySelector(".startMenuIconImg").src = elem.image;
+	smIcon.querySelector(".startMenuIconText").innerHTML = elem.name;
+    smIcon.onclick = () => {
+		unselect(); 
+		makeWidget(elem.id, elem.name, elem.width, elem.height, WINDOWOFFSET, WINDOWOFFSET); 
+	};
+	startmenuleft.prepend(smIcon);		
+
+
+	// populate deskop icons
     let icon = document.createElement("div");
     icon.className = "icon selectable";
     let imgElem = document.createElement("img");

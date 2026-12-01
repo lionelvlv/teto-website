@@ -7,6 +7,12 @@
 	image-rendering: pixelated;
 }
 
+.button:hover {
+	filter: brightness(1.2);
+}
+.button:active {
+	filter: brightness(0.5);
+}
 body {
   background-image: url(./assets/Bliss.jpg);
   background-size: cover;
@@ -166,3 +172,10 @@ body.surprise {
 	width: 100px;
 }
 
+.startMenuIcon:hover {
+	background-color: #97aabe;
+	color: white;
+}
+.startMenuIcon {
+	color: black;
+}

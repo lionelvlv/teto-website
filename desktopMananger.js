@@ -69,7 +69,6 @@ function mouseUp(ev) {
 }
 
 function updateClock() {
-	console.log("test");
 	const d = new Date();
 	var x = document.getElementById("clock");
 	x.innerHTML = d.toLocaleString();
