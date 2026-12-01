@@ -16,24 +16,70 @@ widgetScripts["file-explorer"] = (widget) => {
 	generateDropdown("Tools", [], widget);
 	generateDropdown("Help", [], widget);
 
-	function populateFolders() {
-		console.log(folders);
-		for (let i=0; i<6;i++) {
+	function populateFolders(fileNode) {
+		let children = fileNode.children;
+		folders.innerHTML = "";
+		let length = children.length;
+
+		for (let i=0; i < length;i++) {
+			let currFileNode = children[i];
+			let currKey = currFileNode.key;
+			let currValue = currFileNode.value;
 			let currFolder = document.createElement("div");
 			let folderName = document.createElement("span");
 			let folderIcon  = document.createElement("img");
 			folderIcon.src = FOLDER_ICON;
 			folderIcon.style.setProperty("width", ICONSIZE + "px");
-			folderName.innerHTML = 'test' + i;
-			currFolder.className = "folder";
+			folderName.innerHTML = currKey;
+			if (currFileNode.isFolder()) {
+				currFolder.className = "folder";
+				currFolder.addEventListener("click", () => populateFolders(currFileNode));
+			} else {
+				currFolder.className = "file";
+				currFolder.addEventListener("dblclick", currValue);
+			}
+
 			currFolder.appendChild(folderIcon);
 			currFolder.appendChild(folderName);
-			currFolder.addEventListener("click", () => console.log("folder" + i));
 			folders.appendChild(currFolder);
+
+			}
+		updateAddressBar(fileNode);
+		updateBackBtn(fileNode);
+}
+
+	populateFolders(thisPC);
+
+	function updateBackBtn(fileNode) {
+		if (fileNode.parent != null) {
+			let check = actionBar.querySelector(".prev-btn");
+			if (check != null) {
+				check.remove();
+			}
+			let goback = document.createElement("button");
+			goback.innerHTML = "go back";
+			goback.className = "prev-btn";
+			goback.addEventListener("click", () => prev(fileNode, goback));
+			actionBar.appendChild(goback);
 		}
 	}
+	function prev(fileNode, btn) {
+		parent = fileNode.parent;
+		populateFolders(parent);
+		btn.removeEventListener("click", () => prev(fileNode, btn));
+		btn.remove();
+	}
 
-	populateFolders();
+	function updateAddressBar(fileNode) {
+		let string = fileNode.key;
+		let temp = fileNode.parent;
+		while (temp) {
+			console.log(temp.key, temp.parent);
+			string = temp.key + "\\" + string;
+			temp = temp.parent;
+		}
+		addressBar.innerHTML = string.toLowerCase();
+	}
 
 	function willHePerform(id) {
 		id = id.toLowerCase();

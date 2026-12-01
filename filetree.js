@@ -1,8 +1,10 @@
 class FileNode {
-    constructor(key, value=null) {
+    constructor(key, value=null, icon=null) {
 			  this.key = key;
         this.value = value;
         this.children = [];
+				this.parent = null;
+				this.icon = icon;
     }
     
 		setValue(value) {
@@ -11,6 +13,7 @@ class FileNode {
 
 		addChild(element, value=null) { 
 			var newFileNode = new FileNode(element, value);
+			newFileNode.parent = this;
 			this.children.push(newFileNode);
 		}
 		
@@ -21,6 +24,31 @@ class FileNode {
 		isFolder() {
 			return this.value == null;
 		}
+
+		getChild(key) {
+			for (let child of this.children) {
+				if (child.key == key) {
+					return child;
+				}
+			}
+		}
+
+		// navigateTo(key) {
+		// 	if (this.key == key) {
+		// 		return this;
+		// 	}
+
+		// 	if (this.isLeaf()) {
+		// 		return null;
+		// 	}
+
+		// 	for (let child of this.children) {
+		// 		let currFolder = child.navigateTo(key);
+		// 		if (currFolder != null || child == key) {
+		// 			return child || currFolder
+		// 		}
+		// 	}
+		// }
 
 		get(key) {
 			if (this.key == key) {
@@ -38,7 +66,6 @@ class FileNode {
 				}
 			}
 		}
-
 }
 
 // DESIGN CHOICE: a folder is a FileNode with no value
@@ -46,9 +73,10 @@ class FileNode {
 var thisPC = new FileNode("C:");
 thisPC.addChild("Apps");
 thisPC.addChild("Desktop");
-thisPC.addChild("Games");
 thisPC.addChild("Users");
 thisPC.addChild("Program Files");
-thisPC.addChild("tetoOS", "test");
-// test get
-console.log(thisPC.get("tetoOS"));
+thisPC.addChild("tetoOS", () => console.log("test"));
+
+var apps = thisPC.getChild("Apps");
+apps.addChild("System");
+apps.addChild("Games");
