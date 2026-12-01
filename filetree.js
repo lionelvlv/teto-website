@@ -11,8 +11,8 @@ class FileNode {
 			this.value = value;
 		}
 
-		addChild(element, value=null) { 
-			var newFileNode = new FileNode(element, value);
+		addChild(element, value=null, icon=null) { 
+			var newFileNode = new FileNode(element, value, icon);
 			newFileNode.parent = this;
 			this.children.push(newFileNode);
 		}
@@ -32,23 +32,6 @@ class FileNode {
 				}
 			}
 		}
-
-		// navigateTo(key) {
-		// 	if (this.key == key) {
-		// 		return this;
-		// 	}
-
-		// 	if (this.isLeaf()) {
-		// 		return null;
-		// 	}
-
-		// 	for (let child of this.children) {
-		// 		let currFolder = child.navigateTo(key);
-		// 		if (currFolder != null || child == key) {
-		// 			return child || currFolder
-		// 		}
-		// 	}
-		// }
 
 		get(key) {
 			if (this.key == key) {
@@ -75,8 +58,11 @@ thisPC.addChild("Apps");
 thisPC.addChild("Desktop");
 thisPC.addChild("Users");
 thisPC.addChild("Program Files");
-thisPC.addChild("tetoOS", () => console.log("test"));
-
+thisPC.addChild("tetoOS", () => console.log("test"), "assets/icons/pear.png");
 var apps = thisPC.getChild("Apps");
 apps.addChild("System");
 apps.addChild("Games");
+var system = apps.getChild("System");
+system.addChild("File Explorer", () => makeWidget('file-explorer', 'File Explorer', 500, 500, 0, 0), "./assets/icons/folder.png");
+system.addChild("Terminal", () => makeWidget('terminal2', 'Terminal', 500, 500, 0, 0), "./assets/icons/terminal.png");
+system.addChild("Notes", () => makeWidget('notes', 'Notes', 500, 500, 0, 0), "./assets/icons/notes.png");

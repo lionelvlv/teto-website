@@ -30,23 +30,24 @@ widgetScripts["file-explorer"] = (widget) => {
 			let currFileNode = children[i];
 			let currKey = currFileNode.key;
 			let currValue = currFileNode.value;
-			let currFolder = document.createElement("div");
-			let folderName = document.createElement("span");
-			let folderIcon  = document.createElement("img");
-			folderIcon.src = FOLDER_ICON;
-			folderIcon.style.setProperty("width", ICONSIZE + "px");
-			folderName.innerHTML = currKey;
+			let currElem = document.createElement("div");
+			let elemName = document.createElement("span");
+			let elemIcon  = document.createElement("img");
+			elemName.innerHTML = currKey;
 			if (currFileNode.isFolder()) {
-				currFolder.className = "folder";
-				currFolder.addEventListener("click", () => { updateFileIndex(currFileNode); renderFolders(currFileNode); });
+				elemIcon.src = FOLDER_ICON;
+				currElem.className = "folder selectable icon";
+				currElem.addEventListener("dblclick", () => { updateFileIndex(currFileNode); renderFolders(currFileNode); });
 			} else {
-				currFolder.className = "file";
-				currFolder.addEventListener("dblclick", currValue);
+				elemIcon.src = currFileNode.icon;
+				currElem.className = "file selectable icon";
+				currElem.addEventListener("dblclick", currValue);
+
 			}
 
-			currFolder.appendChild(folderIcon);
-			currFolder.appendChild(folderName);
-			folders.appendChild(currFolder);
+			currElem.appendChild(elemIcon);
+			currElem.appendChild(elemName);
+			folders.appendChild(currElem);
 
 			}
 		updateAddressBar(fileNode);
@@ -86,7 +87,6 @@ widgetScripts["file-explorer"] = (widget) => {
 		let currfileNode = folderHistory[fileIndex];
 		renderFolders(currfileNode);
 	}
-
 	function updateAddressBar(fileNode) {
 		let string = fileNode.key;
 		let temp = fileNode.parent;
@@ -111,3 +111,5 @@ widgetScripts["file-explorer"] = (widget) => {
 	}
 
 }
+
+makeWidget('file-explorer', 'file explorer', 500, 500, 0, 0, FOLDER_ICON);
