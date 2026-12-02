@@ -55,6 +55,9 @@ class FileNode {
 function parseYourMom(str) {
 	let path = str.split("\\")
 	path = path.slice(1, path.length);
+	if (path[path.length-1] == "" || path[path.length-1] == " ") {
+		path = path.slice(0, path.length-1);
+	}
 	let currFileNodeParse = thisPC
 	for (let i=0; i < path.length; i++ ) {
 		let dir = path[i];

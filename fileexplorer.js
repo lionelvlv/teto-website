@@ -68,6 +68,16 @@ widgetScripts["file-explorer"] = (widget) => {
 			fileIndex++;
 		}
 
+		if (fileIndex == 0) {
+			backBtn.querySelector(".back-btn-img").classList.add("disabled");
+		} else {
+			backBtn.querySelector(".back-btn-img").classList.remove("disabled");
+		}
+		if (fileIndex == folderHistory.length - 1) {
+			fwdBtn.querySelector(".fwd-btn-img").classList.add("disabled");
+		} else {
+			fwdBtn.querySelector(".fwd-btn-img").classList.remove("disabled");
+		}
 	}
 
 	backBtn.addEventListener("click", () => backButton());
