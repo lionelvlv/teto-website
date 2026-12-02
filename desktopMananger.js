@@ -11,7 +11,7 @@ function startUpSound() {
 	desktop.removeEventListener("click", startUpSound);
 }
 
-function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, icon = "assets/icons/pear.png") {
+function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, icon = "assets/icons/pear.png", data) {
 	// Grab contents of widget from <template id="$id"> and create a clone of it. 
 	var contents = document.getElementById(id).content.cloneNode(true);
 	// Similarly grab widget template and clone it.
@@ -23,6 +23,7 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 	titleElement.innerHTML = name; 
 	widget.title = name; // Used by taskbar.js
 	widget.image = icon; 	
+	widget.data = data;
 	desktop.appendChild(widget);
 
 	widget.style.width = w + "px";

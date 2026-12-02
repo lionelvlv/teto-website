@@ -2,10 +2,9 @@ widgetScripts["notes"] = (widget) => {
 	var noteText = widget.querySelector(".noteText");
 
 	widget.willHePerform = willHePerform;
-	console.log(widget.noteData);
 
-	if (widget.noteData) {
-		noteText.value = widget.noteData;
+	if (widget.data) {
+		noteText.value = widget.data;
 	}
 
 	function build() {

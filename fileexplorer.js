@@ -45,11 +45,7 @@ widgetScripts["file-explorer"] = (widget) => {
 				let extension = currKey.substring(currKey.lastIndexOf("."), currKey.length);
 				if (extension == ".txt") {
 					currElem.className = "file selectable icon";
-					currElem.addEventListener("dblclick", () => {
-						var fileWidget = makeWidget('notes', currKey, 500, 500, 100, 100);
-						fileWidget.noteData = currValue; 
-						console.log(fileWidget.noteData);
-					});
+					currElem.addEventListener("dblclick", () => makeWidget('notes', currKey, 500, 500, 100, 100, elemIcon.src, currValue));
 					elemIcon.src = "./assets/icons/notes.png"
 				} else {
 					currElem.className = "file selectable icon";

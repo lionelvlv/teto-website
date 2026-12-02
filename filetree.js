@@ -69,7 +69,7 @@ class FileNode {
 
 		fileSystemSaveAs(value) {
 			while (true) {
-				var dir = prompt("Where do you wanna save this file?");
+				var dir = prompt("Where do you wanna save this file?", "c:\\");
 
 				var fileNode = this.parseYourMom(dir.substring(0, dir.lastIndexOf("\\")));
 
