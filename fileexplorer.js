@@ -42,9 +42,19 @@ widgetScripts["file-explorer"] = (widget) => {
 				currElem.className = "folder selectable icon";
 				currElem.addEventListener("dblclick", () => { updateFileIndex(currFileNode); renderFolders(currFileNode); });
 			} else {
-				currElem.className = "file selectable icon";
-				currElem.addEventListener("dblclick", currValue);
-
+				let extension = currKey.substring(currKey.lastIndexOf("."), currKey.length);
+				if (extension == ".txt") {
+					currElem.className = "file selectable icon";
+					currElem.addEventListener("dblclick", () => {
+						var fileWidget = makeWidget('notes', currKey, 500, 500, 100, 100);
+						fileWidget.noteData = currValue; 
+						console.log(fileWidget.noteData);
+					});
+					elemIcon.src = "./assets/icons/notes.png"
+				} else {
+					currElem.className = "file selectable icon";
+					currElem.addEventListener("dblclick", currValue);
+				}
 			}
 
 			currElem.appendChild(elemIcon);
@@ -113,7 +123,7 @@ widgetScripts["file-explorer"] = (widget) => {
 
 	function addressBarQuery() {
 		let query = addressBar.querySelector(".address-text").value;
-		let node = parseYourMom(query);
+		let node = thisPC.parseYourMom(query);
 		if (node == null) {
 			console.log("bad");
 			addressBar.querySelector(".address-text").value = lastSavedAddress;

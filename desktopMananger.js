@@ -43,6 +43,8 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 
 	addTask(widget);
 	updateTaskBar();
+
+	return widget;
 }
 
 document.onmousemove = (e) => {
@@ -76,3 +78,4 @@ function updateClock() {
 }
 updateClock();
 setInterval(updateClock, 1000);
+

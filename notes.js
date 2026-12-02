@@ -2,6 +2,11 @@ widgetScripts["notes"] = (widget) => {
 	var noteText = widget.querySelector(".noteText");
 
 	widget.willHePerform = willHePerform;
+	console.log(widget.noteData);
+
+	if (widget.noteData) {
+		noteText.value = widget.noteData;
+	}
 
 	function build() {
 		generateDropdown('File', ["New", "Open", "Save", "Save As"], widget); 
@@ -39,10 +44,16 @@ widgetScripts["notes"] = (widget) => {
 			case "open":
 				console.log("open");
 				break;
+
+			case "save":
+				break;
+
+			case "save as":
+				thisPC.fileSystemSaveAs(noteText.value);
+				break;
+
 		}
 	}
 
-	function newNote() {
-	}
-
 }
+

@@ -11,8 +11,8 @@ class FileNode {
 			this.value = value;
 		}
 
-		addChild(element, value=null, icon=null) { 
-			var newFileNode = new FileNode(element, value, icon);
+		addChild(key, value=null, icon=null) { 
+			var newFileNode = new FileNode(key, value, icon);
 			newFileNode.parent = this;
 			this.children.push(newFileNode);
 		}
@@ -49,26 +49,41 @@ class FileNode {
 				}
 			}
 		}
-
-}
-
-function parseYourMom(str) {
-	let path = str.split("\\")
-	path = path.slice(1, path.length);
-	if (path[path.length-1] == "" || path[path.length-1] == " ") {
-		path = path.slice(0, path.length-1);
-	}
-	let currFileNodeParse = thisPC
-	for (let i=0; i < path.length; i++ ) {
-		let dir = path[i];
-		currFileNodeParse = currFileNodeParse.getChild(dir);
-		console.log(currFileNodeParse);
-		if (currFileNodeParse == null) {
-			return null
+		parseYourMom(str) {
+			let path = str.split("\\")
+			path = path.slice(1, path.length);
+			if (path[path.length-1] == "" || path[path.length-1] == " ") {
+				path = path.slice(0, path.length-1);
+			}
+			let currFileNodeParse = thisPC
+			for (let i=0; i < path.length; i++ ) {
+				let dir = path[i];
+				currFileNodeParse = currFileNodeParse.getChild(dir);
+				console.log(currFileNodeParse);
+				if (currFileNodeParse == null) {
+					return null
+				}
+			}
+			return currFileNodeParse;
 		}
-	}
-	return currFileNodeParse;
+
+		fileSystemSaveAs(value) {
+			while (true) {
+				var dir = prompt("Where do you wanna save this file?");
+
+				var fileNode = this.parseYourMom(dir.substring(0, dir.lastIndexOf("\\")));
+
+				if (fileNode != null) {
+					break;
+				}
+				alert("try again!");
+			}
+
+			fileNode.addChild(dir.substring(dir.lastIndexOf("\\") + 1, dir.length), value);
+		}
 }
+
+
 // DESIGN CHOICE: a folder is a FileNode with no value
 // a file is a FileNode with a value
 var thisPC = new FileNode("C:");
@@ -84,3 +99,4 @@ var system = apps.getChild("System");
 system.addChild("File Explorer", () => makeWidget('file-explorer', 'File Explorer', 500, 500, 0, 0), "./assets/icons/folder.png");
 system.addChild("Terminal", () => makeWidget('terminal2', 'Terminal', 500, 500, 0, 0), "./assets/icons/terminal.png");
 system.addChild("Notes", () => makeWidget('notes', 'Notes', 500, 500, 0, 0), "./assets/icons/notes.png");
+
