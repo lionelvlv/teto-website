@@ -6,6 +6,7 @@
 	<link rel="stylesheet" href="taskbar.css">
 	<link rel="stylesheet" href="desktop.css">
 	<link rel="stylesheet" href="folders.css">
+	<link rel="stylesheet" href="alert.css">
 	<title>Teto OS</title>
 </head>
 
@@ -55,10 +56,22 @@
 			</div>
 		</template>
 
+		<!-- Alert -->
+		<template id="alert">
+			<div class="widgetContent" style="width:562px; height: 131px;">
+				<div class="alertbox">
+					<img class="alertIcon">
+					<span class="alertspan"></span>
+				</div>
+				<div class="drawer">
+				</div>
+			</div>
+		</template>
+
 		<!-- Steam -->
 		<template id="steam">
-			<div class="widgetContent" style="background-color: white; display:flex; align-items: center; flex-direction: column;">
-				<img class="steamMachine" style="width: 256px; height: 256px;" src="./assets/art/steam.jpg">
+			<div class="widgetContent" style="background-color: white; display:flex; align-items: center; flex-direction: column; justify-content: center;">
+				<img class="steamMachine" style="width: 256px; height: 256px; " src="./assets/art/steam.jpg">
 			</div>
 		</template>
 
@@ -255,5 +268,7 @@
 	<script src="filetree.js"></script>
 	<script src="fileexplorer.js"></script>
 	<script src="polishCow.js"></script>
+	<script src="steam.js"></script>
+	<script src="alert.js"
 </body>
 </html>

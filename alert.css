@@ -1,0 +1,17 @@
+.alertbox {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+}
+
+.alertIcon {
+	width: 16px;
+	height: 16px;
+}
+
+.widgetContent .drawer {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
