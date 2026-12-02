@@ -98,5 +98,5 @@ apps.addChild("Games");
 var system = apps.getChild("System");
 system.addChild("File Explorer", () => makeWidget('file-explorer', 'File Explorer', 500, 500, 0, 0), "./assets/icons/folder.png");
 system.addChild("Terminal", () => makeWidget('terminal2', 'Terminal', 500, 500, 0, 0), "./assets/icons/terminal.png");
-system.addChild("Notes", () => makeWidget('notes', 'Untitled', 500, 500, 0, 0), "./assets/icons/notes.png");
+system.addChild("Notes", () => makeWidget('notes', 'Notes', 500, 500, 0, 0), "./assets/icons/notes.png");
 

@@ -143,3 +143,4 @@ widgetScripts["file-explorer"] = (widget) => {
 
 }
 
+makeWidget('file-explorer', 'file explorer', 500, 500, 0, 0, FOLDER_ICON);
