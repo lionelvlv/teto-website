@@ -43,7 +43,7 @@ const icons = [
         image: "assets/icons/terminal.png",
     },
     {
-        name: 'notes',
+        name: 'Untitled',
         id: 'notes',
         width: 700,
         height: 382,
@@ -57,7 +57,7 @@ const icons = [
         image: "assets/icons/tetocraft.png", 
     },
     {
-        name: 'file explorer',
+        name: 'File Explorer',
         id: 'file-explorer',
         width: 500,
         height: 500,
