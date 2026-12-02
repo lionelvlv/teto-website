@@ -69,6 +69,7 @@ body.surprise {
 	outline-style: solid;
 	outline-width: 1px;
 	outline-color: #d6d3d6; 
+	z-index: 9999;
 }
 
 .dropdown-content button {
