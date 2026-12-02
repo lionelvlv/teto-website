@@ -16,5 +16,5 @@ widgetScripts["polishcow"] = (widget) => {
 	}
 	window.setInterval(updateTime, 1000);
 
-}
+};
 console.log("Hi i made this not lionel");

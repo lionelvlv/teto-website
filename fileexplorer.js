@@ -13,6 +13,9 @@ widgetScripts["file-explorer"] = (widget) => {
 	var fileIndex = 0;
 	var lastSavedAddress;
 
+	var previousCallback;	
+	var previousNode;
+
 	widget.willHePerform = willHePerform;
 	
 	generateDropdown("File", ["Open", "New", "Create Shortcut", "Delete", "Rename", "Properties", "Close"], widget);
@@ -23,7 +26,21 @@ widgetScripts["file-explorer"] = (widget) => {
   
 	addressBar.querySelector(".address-text").addEventListener("change", addressBarQuery);
 
-	renderFolders(thisPC);
+	changeFolders(thisPC);
+
+	function changeFolders(fileNode) {
+		if (previousNode) {
+			previousNode.removeCallBack(previousCallback);
+		}
+		let callback = () => renderFolders(fileNode);
+		fileNode.addCallBack(callback);
+
+		previousCallback = callback;
+		previousNode = fileNode;
+
+		renderFolders(fileNode);
+	}
+	
 	function renderFolders(fileNode) {
 		let children = fileNode.children;
 		folders.innerHTML = "";
@@ -40,17 +57,10 @@ widgetScripts["file-explorer"] = (widget) => {
 			elemIcon.src = currFileNode.icon;
 			if (currFileNode.isFolder()) {
 				currElem.className = "folder selectable icon";
-				currElem.addEventListener("dblclick", () => { updateFileIndex(currFileNode); renderFolders(currFileNode); });
+				currElem.addEventListener("dblclick", () => { updateFileIndex(currFileNode); changeFolders(currFileNode); });
 			} else {
-				let extension = currKey.substring(currKey.lastIndexOf("."), currKey.length);
-				if (extension == ".txt") {
-					currElem.className = "file selectable icon";
-					currElem.addEventListener("dblclick", () => makeWidget('notes', currKey, 500, 500, 100, 100, elemIcon.src, currValue));
-					elemIcon.src = "./assets/icons/notes.png"
-				} else {
-					currElem.className = "file selectable icon";
-					currElem.addEventListener("dblclick", currValue);
-				}
+				currElem.className = "file selectable icon";
+				currElem.addEventListener("dblclick", currValue);
 			}
 
 			currElem.appendChild(elemIcon);
@@ -93,7 +103,7 @@ widgetScripts["file-explorer"] = (widget) => {
 		}
 		updateFileIndex(null, true, backBtn);
 		let currfileNode = folderHistory[fileIndex];
-		renderFolders(currfileNode);
+		changeFolders(currfileNode);
 	}
 
 	fwdBtn.addEventListener("click", fwdButton);
@@ -103,7 +113,7 @@ widgetScripts["file-explorer"] = (widget) => {
 		}
 		updateFileIndex(null, true, fwdBtn);
 		let currfileNode = folderHistory[fileIndex];
-		renderFolders(currfileNode);
+		changeFolders(currfileNode);
 	}
 	function updateAddressBar(fileNode) {
 		let string = fileNode.key;
@@ -126,7 +136,7 @@ widgetScripts["file-explorer"] = (widget) => {
 			return;
 		}
 		updateFileIndex(node);
-		renderFolders(node);
+		changeFolders(node);
 	}
 // for dropdowns
 	function willHePerform(id) {
