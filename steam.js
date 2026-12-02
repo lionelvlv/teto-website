@@ -1,0 +1,2 @@
+widgetScripts["steam"] = (widget) => {
+}

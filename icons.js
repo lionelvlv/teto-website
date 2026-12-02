@@ -62,6 +62,20 @@ const icons = [
         width: 500,
         height: 500,
         image: "assets/icons/folder.png",
+    },
+    {
+        name: 'polish cow',
+        id: 'polishcow',
+        width: 500,
+        height: 500,
+        image: "assets/icons/polishcow.jpg",
+    },
+    {
+        name: 'Steam',
+        id: 'steam',
+        width: 500,
+        height: 500,
+        image: "assets/icons/steamlogo.png",
     }
 ] 
 
