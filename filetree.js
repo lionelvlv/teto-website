@@ -3,8 +3,8 @@
 class FileNode {
     constructor(key, value=null, icon=null) {
 		this.key = key;
-        this.value = value;
-        this.children = [];
+		this.value = value;
+		this.children = [];
 		this.parent = null;
 		this.icon = icon ?? "./assets/icons/folder.png";
 		
@@ -25,6 +25,21 @@ class FileNode {
 	}
 	setValue(value) {
 		this.value = value;
+	}
+
+	suicide() {
+		parent.destoryChild(this.key);
+	}
+
+	destoryChild(key) {
+		let child = getChild(key);
+		if (!child) {
+			return false;
+		}
+		let parent = child.parent;
+		parent.children.splice(parent.children.indexOf(child), 1);
+		this.envokeCallBacks();
+		return true;
 	}
 
 	addChild(key, value=null, icon=null) { 
@@ -50,6 +65,7 @@ class FileNode {
 			}
 		}
 	}
+
 	get(key) {
 		if (this.key == key) {
 			return this.value;

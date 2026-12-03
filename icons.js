@@ -46,12 +46,6 @@ function updateDesktopIcons () {
 function snapToGrid(val,gridSize) {
     var snap_candidate = gridSize * Math.floor(val/gridSize);
     return snap_candidate;
-    // if (Math.abs(val - snap_candidate) < 64) {
-    //     return snap_candidate;
-    // }
-    // else {
-    //     return null;
-    // }
 }
 
 icon_onmouseup = null;

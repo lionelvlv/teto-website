@@ -1,4 +1,10 @@
 widgetScripts["alert"] = (widget) => {
+	var minimizeBtn = widget.querySelector(".minimize");
+	var fullscreenBtn = widget.querySelector(".fullscreen");
+
+	minimizeBtn.remove();
+	fullscreenBtn.remove();
+
 	var alertmsg = widget.querySelector(".alertspan");
 	var alertbox = widget.querySelector(".alertbox");
 	var alertIcon = widget.querySelector(".alertIcon");
@@ -22,7 +28,7 @@ widgetScripts["alert"] = (widget) => {
 			if (currEvent) {
 				currBtn.addEventListener("click", currEvent);
 			} else {
-				currBtn.addEventListener("click", () => closeWidget(widget));
+				currBtn.addEventListener("click", (event) => closeWidget(currBtn));
 			}
 			drawerElem.appendChild(currBtn);
 		}

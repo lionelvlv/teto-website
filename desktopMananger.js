@@ -169,6 +169,6 @@ for (let smp of startmenuPrograms) {
 		unselect();
 		node.value(); 
 	};
-	console.log(smIcon);
+	// console.log(smIcon);
 	startmenuleft.prepend(smIcon);	
 }	
