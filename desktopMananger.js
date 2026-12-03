@@ -36,7 +36,7 @@ const programs = [
         image: "assets/icons/terminal.png",
     },
     {
-        name: 'notes',
+        name: 'Notepad',
         id: 'notes',
         width: 700,
         height: 382,
@@ -50,7 +50,7 @@ const programs = [
         image: "assets/icons/tetocraft.png", 
     },
     {
-        name: 'file explorer',
+        name: 'File Explorer',
         id: 'file-explorer',
         width: 500,
         height: 500,
@@ -158,7 +158,8 @@ for (let program of programs) {
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
-let startmenuPrograms = ["c:\\Desktop\\notes", "c:\\Desktop\\terminal", "c:\\Desktop\\paint", "c:\\Desktop\\file explorer"]
+// FIXME wtf is this line bro
+let startmenuPrograms = ["c:\\Desktop\\Notepad", "c:\\Desktop\\terminal", "c:\\Desktop\\paint", "c:\\Desktop\\File Explorer"]
 for (let smp of startmenuPrograms) {
 	let node = thisPC.parseYourMom(smp);
 

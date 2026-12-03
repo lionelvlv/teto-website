@@ -3,12 +3,11 @@ widgetScripts["notes"] = (widget) => {
 	var noteName = widget.querySelector(".widgetName").innerHTML;
 	const DEFAULT = "Untitled";
 
-	console.log(noteName);
-
 	widget.willHePerform = willHePerform;
 
-	if (noteName == "notes") {
+	if (noteName == "Notepad") {
 		updateName(DEFAULT, widget);
+		noteName = DEFAULT;
 	}
 	if (widget.data) {
 		let text = widget.data;
@@ -28,47 +27,11 @@ widgetScripts["notes"] = (widget) => {
 // HELPERS
 	// FIXME need to incorporate hidden version number for each widget
 	function unsavedChangesCheck() {
-		return noteName == DEFAULT;
+		return (noteName == DEFAULT && !emptyCheck());
 	}
 
-	function unsavedWarningPopup() {
-		console.log("unsaved warning");
-	}
-
-// ############################################################### 
-	
-	function willHePerform(id) {
-		id = id.toLowerCase();
-		switch (id) {
-			case "new":
-				if (unsavedChangesCheck()) {
-					unsavedWarningPopup();
-				}
-				console.log("new note");
-				updateName("Untitled", widget);
-				noteText.value = "";
-				break;
-
-			case "open":
-				console.log("open");
-				break;
-
-			case "save":
-				// this counts ANY file in the filetree with the same NAME as the same
-				// FIXME: this is wrong, needs to account for dir as well
-				let node = thisPC.getChild(noteName);
-				if (node) {
-					fileSystemSave(thisPC, noteName);
-				} else {
-					fileSystemSaveAs(thisPC);
-				}
-				break;
-
-			case "save as":
-				fileSystemSaveAs(thisPC);
-				break;
-
-		}
+	function emptyCheck() {
+		return (noteText.value == "")
 	}
 
 	function fileSystemSaveAs(fs) {
@@ -84,14 +47,55 @@ widgetScripts["notes"] = (widget) => {
 			if (filename.substring(filename.lastIndexOf("."), filename.length) != ".txt") {
 				filename += ".txt";
 			}
-			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", noteText.value)};
+			let newText = widget.querySelector(".noteText").value;
+			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", newText)};
 			fileNode.addChild(filename, value, "assets/icons/notes.png");
 			updateName(filename, widget);
 		}
 
 	function fileSystemSave(notefileNodeToUpdate, filename) {
-			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", noteText.value)};
-			notefileNodeToUpdate.updateVal(value);
+			console.log("save!!");
+			console.log(notefileNodeToUpdate, filename);
+			let newText = widget.querySelector(".noteText").value;
+			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", newText)};
+			notefileNodeToUpdate.setValue(value);
 		}
+// ############################################################### 
+	
+	function willHePerform(id) {
+		id = id.toLowerCase();
+		switch (id) {
+			case "new":
+				if (unsavedChangesCheck()) {
+					createAlert("You have unsaved changes!");
+					return;
+				}
+				console.log("new note");
+				updateName("Untitled", widget);
+				noteText.value = "";
+				break;
+
+			case "open":
+				console.log("open");
+				break;
+
+			case "save":
+				// this counts ANY file in the filetree with the same NAME as the same
+				// FIXME: this is wrong, needs to account for dir as well
+				let node = thisPC.getChild(noteName);
+				if (node) {
+					fileSystemSave(node, noteName);
+				} else {
+					fileSystemSaveAs(thisPC);
+				}
+				break;
+
+			case "save as":
+				fileSystemSaveAs(thisPC);
+				break;
+
+		}
+	}
+
 }
 

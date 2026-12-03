@@ -29,6 +29,7 @@ class FileNode {
 		this.parent.envokeCallBacks();
 	}
 	setValue(value) {
+		console.log(this.value, value);
 		this.value = value;
 	}
 
@@ -45,11 +46,6 @@ class FileNode {
 		parent.children.splice(parent.children.indexOf(child), 1);
 		this.envokeCallBacks();
 		return true;
-	}
-
-	updateVal(value) {
-		this.value = value;
-		this.envokeCallBacks();
 	}
 
 	addChild(key, value=null, icon=null) { 
