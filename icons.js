@@ -18,11 +18,11 @@ function updateDesktopIcons () {
           continue;
       }
 	    let icon = document.createElement("div");
-	    icon.className = "icon selectable";
+	    icon.className = "icon selectable hasContextMenu";
 	    let imgElem = document.createElement("img");
 	    imgElem.src = node.icon;
-	    
-		icon.node = node;	
+	   	 
+		icon.contextMenu = contextMenuFactory(node);	
 	    imgElem.setAttribute("draggable", true);
 	    let spanElem = document.createElement("span");
 	    spanElem.innerHTML = node.key;
@@ -31,7 +31,7 @@ function updateDesktopIcons () {
 	    icon.style.left = horizontaloffset + "px";
 	
 	    // icon.setAttribute("draggable", true);
-	    icon.ondblclick = node.value;
+	    icon.ondblclick = node.value ?? (() => console.log("todo, open folder"));
 	    icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon));
 	    icon.style.setProperty("position", "absolute");
 	    verticaloffset += ICONSIZE;

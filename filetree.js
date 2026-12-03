@@ -23,6 +23,11 @@ class FileNode {
 			f();
 		}
 	}
+	setKey(key) {
+		this.key = key;
+		console.log(this.key);
+		this.parent.envokeCallBacks();
+	}
 	setValue(value) {
 		this.value = value;
 	}
@@ -32,7 +37,7 @@ class FileNode {
 	}
 
 	destoryChild(key) {
-		let child = getChild(key);
+		let child = this.getChild(key);
 		if (!child) {
 			return false;
 		}

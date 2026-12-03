@@ -11,6 +11,7 @@
 </head>
 
 <body>
+	<div id="contextMenu" class="dropdown-content"></div>
 	<div id ="desktop">
 		<template id="widgetTemplate">
 			<div class="widget selectable" style="left: 80px; top: 20px; width: 250px; height: 250px;"> 
@@ -148,7 +149,7 @@
 		<!-- File Explorer -->
 		<template id="file-explorer">
 			<div class="widgetContent">
-				<div class="file-explorer-body">
+				<div class="file-explorer-body hasContextMenu">
 					<div class="action-bar">
 						<button class="back-btn">
 							<img class="back-btn-img disabled" src="./assets/fileexplorer/backbtn.png">
@@ -248,9 +249,10 @@
 	<script src="filetree.js"></script>
 	<script src="desktopMananger.js"></script>
 	<script src="icons.js"></script>
-	<script src="fileexplorer.js"></script>
-	<script src="selection.js"></script>
 
+	<script src="selection.js"></script>
+	
+	<script src="fileexplorer.js"></script>
 	<script src="paint.js"></script>
 	<script src="teto-player.js"></script>
 	<script src="dvd.js"></script>

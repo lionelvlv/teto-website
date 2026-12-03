@@ -173,8 +173,32 @@ for (let smp of startmenuPrograms) {
 	startmenuleft.prepend(smIcon);	
 }	
 
+function contextMenuFactory(node) {
+	return [{ name: "Open", func: () => node.value()},
+			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
+			{ name:"Delete", func: ()=> node.parent.destoryChild(node.key) }];
+}
+
+let contextMenu = document.getElementById("contextMenu");
 document.addEventListener('contextmenu', function(e) {
-	let icon = e.target.closest(".icon");
-	if (icon) {console.log(icon.node);}
+	let div = e.target.closest(".hasContextMenu");
+	if (div) {
+		contextMenu.style.display = "flex";
+		contextMenu.style.top = event.pageY + "px";
+		contextMenu.style.left = event.pageX + "px";
+		contextMenu.innerHTML = "";
+
+		for (let button of div.contextMenu) {
+			let b = document.createElement("div");
+			b.classList.add("dropdown-btn");
+			b.onclick = button.func;
+			b.innerHTML = button.name;
+			contextMenu.appendChild(b);
+		}
+	}
     e.preventDefault();
   }, false);
+
+document.addEventListener("click", (e) => {
+	contextMenu.style.display= "none";
+}); 

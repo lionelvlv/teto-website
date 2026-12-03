@@ -23,6 +23,8 @@ widgetScripts["file-explorer"] = (widget) => {
 	generateDropdown("View", [], widget);
 	generateDropdown("Tools", [], widget);
 	generateDropdown("Help", [], widget);
+
+	fileExplorerBody.contextMenu = [ {name: "Create Folder", func: ()=> folderHistory[fileIndex].addChild(prompt("Folder Name?"))} ];	
   
 	addressBar.querySelector(".address-text").addEventListener("change", addressBarQuery);
 
@@ -56,13 +58,16 @@ widgetScripts["file-explorer"] = (widget) => {
 			elemName.innerHTML = currKey;
 			elemIcon.src = currFileNode.icon;
 			if (currFileNode.isFolder()) {
-				currElem.className = "folder selectable icon";
-				currElem.addEventListener("dblclick", () => { updateFileIndex(currFileNode); changeFolders(currFileNode); });
+				currElem.className = "folder selectable icon hasContextMenu";
+				let changeFileFunction =  () => { updateFileIndex(currFileNode); changeFolders(currFileNode); };
+				currElem.addEventListener("dblclick", changeFileFunction);
+				currElem.contextMenu = contextMenuFactory(currFileNode);
+				currElem.contextMenu[0].func = changeFileFunction;
 			} else {
-				currElem.className = "file selectable icon";
+				currElem.className = "file selectable icon hasContextMenu";
 				currElem.addEventListener("dblclick", currValue);
+				currElem.contextMenu = contextMenuFactory(currFileNode);
 			}
-			currElem.node = currFileNode;
 			currElem.appendChild(elemIcon);
 			currElem.appendChild(elemName);
 			folders.appendChild(currElem);
