@@ -47,8 +47,7 @@ body.surprise {
 }
 
 .dropdown {
-	margin-left: 8px;
-	margin-top: 2px;
+	padding: 2px;
 	font-size: 12px;
 }
 
@@ -82,7 +81,8 @@ body.surprise {
 }
 
 .dropdown-container {
-	background-color: #d6d3d6; 
+	background-color: #d6d3d6;
+	gap: 5px; 
 	display: flex; 
 	flex-direction: row;
 }
@@ -161,4 +161,17 @@ body.surprise {
 }
 .startMenuIcon {
 	color: black;
+}
+
+
+#contextMenu {
+	gap:5px;
+	padding:5px;
+	text-align: center;
+	font-size: 12px;
+	background-color: #d6d3d6;
+	flex-direction: column;
+	z-index: 1000;
+	display:none;
+	position:absolute;
 }

@@ -1,15 +1,79 @@
 var widgetScripts = [];
+const programs = [
+    { 
+        name: 'pears',
+        image: "assets/icons/pear.png",
+        id: 'pear-box',
+        width: 500,
+        height: 500,
+    },
+    {
+        name: 'player',
+        image: "assets/icons/player.png",
+        id: 'player', 
+        width: 500,
+        height: 500,
+    },
+    {
+        name: 'paint',
+        id: 'paint',
+        width: 500,
+        height: 500,
+        image: "assets/icons/paint.png",
+    },
+    {
+        name: 'wordle',
+        id: 'wordle',
+        width: 212.5,
+        height: 300,
+        image: "assets/icons/wordle.png", 
+    },
+    {
+        name: 'terminal',
+        id: 'terminal2',
+        width: 700,
+        height: 382,
+        image: "assets/icons/terminal.png",
+    },
+    {
+        name: 'notes',
+        id: 'notes',
+        width: 700,
+        height: 382,
+        image: "assets/icons/notes.png",
+    },
+    {
+        name: 'tetocraft',
+        id: 'tetocraft',
+        width: 500,
+        height: 500,
+        image: "assets/icons/tetocraft.png", 
+    },
+    {
+        name: 'file explorer',
+        id: 'file-explorer',
+        width: 500,
+        height: 500,
+        image: "assets/icons/folder.png",
+    },
+    {
+        name: 'polish cow',
+        id: 'polishcow',
+        width: 500,
+        height: 500,
+        image: "assets/icons/polishcow.jpg",
+    },
+    {
+        name: 'Steam',
+        id: 'steam',
+        width: 500,
+        height: 500,
+        image: "assets/icons/steamlogo.png",
+    }
+]
+var widgetHistory = []; 
 var widgetTemplate = document.getElementById("widgetTemplate");
 var desktop = document.getElementById("desktop");
-const WINDOWS_STARTUP_SOUND = new Audio("./assets/sounds/startupsound.mp3");
-desktop.addEventListener("click", startUpSound)
-
-function startUpSound() {
-	WINDOWS_STARTUP_SOUND.volume = 0.3;
-	// WINDOWS_STARTUP_SOUND.play();
-	// so this shit only plays once
-	desktop.removeEventListener("click", startUpSound);
-}
 
 function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, icon = "assets/icons/pear.png", data) {
 	// Grab contents of widget from <template id="$id"> and create a clone of it. 
@@ -80,3 +144,61 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
+var thisPC = new FileNode("C:");
+var apps = thisPC.addChild("Apps");
+var desktopFolder = thisPC.addChild("Desktop");
+thisPC.addChild("Users");
+thisPC.addChild("Program Files");
+apps.addChild("System");
+apps.addChild("Games");
+
+for (let program of programs) {
+	desktopFolder.addChild(program.name, () => makeWidget(program.id, program.name, program.width, program.height, 100, 100, program.image), program.image);
+}
+
+let startmenuleft = document.getElementById("startmenuleft");
+let startmenuIcon = document.getElementById("startMenuIconTemplate");
+let startmenuPrograms = ["c:\\Desktop\\notes", "c:\\Desktop\\terminal", "c:\\Desktop\\paint", "c:\\Desktop\\file explorer"]
+for (let smp of startmenuPrograms) {
+	let node = thisPC.parseYourMom(smp);
+
+	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
+	smIcon.querySelector(".startMenuIconImg").src = node.icon;
+	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
+	smIcon.onclick = () => {
+		unselect();
+		node.value(); 
+	};
+	// console.log(smIcon);
+	startmenuleft.prepend(smIcon);	
+}	
+
+function contextMenuFactory(node) {
+	return [{ name: "Open", func: () => node.value()},
+			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
+			{ name:"Delete", func: ()=> node.parent.destoryChild(node.key) }];
+}
+
+let contextMenu = document.getElementById("contextMenu");
+document.addEventListener('contextmenu', function(e) {
+	let div = e.target.closest(".hasContextMenu");
+	if (div) {
+		contextMenu.style.display = "flex";
+		contextMenu.style.top = event.pageY + "px";
+		contextMenu.style.left = event.pageX + "px";
+		contextMenu.innerHTML = "";
+
+		for (let button of div.contextMenu) {
+			let b = document.createElement("div");
+			b.classList.add("dropdown-btn");
+			b.onclick = button.func;
+			b.innerHTML = button.name;
+			contextMenu.appendChild(b);
+		}
+	}
+    e.preventDefault();
+  }, false);
+
+document.addEventListener("click", (e) => {
+	contextMenu.style.display= "none";
+}); 

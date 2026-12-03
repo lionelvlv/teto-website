@@ -3,122 +3,50 @@ var iconContainer = document.getElementsByClassName("iconContainer")[0];
 const WINDOWOFFSET = 100;
 const ICONSIZE = 100;
 const MAXVERTICALOFFSET = 1080 - 300;
-var horizontaloffset = 0
-var verticaloffset = 0;
-
-const icons = [
-    { 
-        name: 'pears',
-        image: "assets/icons/pear.png",
-        id: 'pear-box',
-        width: 500,
-        height: 500,
-    },
-    {
-        name: 'player',
-        image: "assets/icons/player.png",
-        id: 'player', 
-        width: 500,
-        height: 500,
-    },
-    {
-        name: 'paint',
-        id: 'paint',
-        width: 500,
-        height: 500,
-        image: "assets/icons/paint.png",
-    },
-    {
-        name: 'wordle',
-        id: 'wordle',
-        width: 212.5,
-        height: 300,
-        image: "assets/icons/wordle.png", 
-    },
-    {
-        name: 'terminal',
-        id: 'terminal2',
-        width: 700,
-        height: 382,
-        image: "assets/icons/terminal.png",
-    },
-    {
-        name: 'notes',
-        id: 'notes',
-        width: 700,
-        height: 382,
-        image: "assets/icons/notes.png",
-    },
-    {
-        name: 'tetocraft',
-        id: 'tetocraft',
-        width: 500,
-        height: 500,
-        image: "assets/icons/tetocraft.png", 
-    },
-    {
-        name: 'file explorer',
-        id: 'file-explorer',
-        width: 500,
-        height: 500,
-        image: "assets/icons/folder.png",
-    },
-    {
-        name: 'polish cow',
-        id: 'polishcow',
-        width: 500,
-        height: 500,
-        image: "assets/icons/Teto.jpg",
-    },
-    {
-        name: 'Steam',
-        id: 'steam',
-        width: 500,
-        height: 500,
-        image: "assets/icons/steamlogo.png",
-    }
-] 
-
-let startmenuleft = document.getElementById("startmenuleft");
-let startmenuIcon = document.getElementById("startMenuIconTemplate");
-
-for (let elem of icons) {
-	// populate startmenu icons
-	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
-	smIcon.querySelector(".startMenuIconImg").src = elem.image;
-	smIcon.querySelector(".startMenuIconText").innerHTML = elem.name;
-    smIcon.onclick = () => {
-		unselect(); 
-		makeWidget(elem.id, elem.name, elem.width, elem.height, WINDOWOFFSET, WINDOWOFFSET); 
-	};
-	startmenuleft.prepend(smIcon);		
 
 
-	// populate deskop icons
-    let icon = document.createElement("div");
-    icon.className = "icon selectable";
-    let imgElem = document.createElement("img");
-    imgElem.src = elem.image;
-    
-    imgElem.setAttribute("draggable", true);
-    let spanElem = document.createElement("span");
-    spanElem.innerHTML = elem.name;
 
-    icon.style.top = verticaloffset + "px";
-    icon.style.left = horizontaloffset + "px";
 
-    // icon.setAttribute("draggable", true);
-    icon.ondblclick = function() {makeWidget(elem.id, elem.name, elem.width, elem.height, WINDOWOFFSET, WINDOWOFFSET, elem.image)};
-    icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon));
-    icon.style.setProperty("position", "absolute");
-    verticaloffset += ICONSIZE;
-    if (verticaloffset > MAXVERTICALOFFSET) {
-        verticaloffset = 0;
-        horizontaloffset += ICONSIZE;
-    }
-    icon.appendChild(imgElem);
-    icon.appendChild(spanElem);
-    iconContainer.appendChild(icon);
+desktopFolder.addCallBack(updateDesktopIcons);
+updateDesktopIcons();
+
+
+function updateDesktopIcons () {
+	let horizontaloffset = 0
+	let verticaloffset = 0;
+	iconContainer.innerHTML = "";
+	for (let node of desktopFolder.children) {
+		// populate deskop icons
+      if (node == null) {
+          console.log("broken node", node);
+          continue;
+      }
+	    let icon = document.createElement("div");
+	    icon.className = "icon selectable hasContextMenu";
+	    let imgElem = document.createElement("img");
+	    imgElem.src = node.icon;
+	   	 
+		icon.contextMenu = contextMenuFactory(node);	
+	    imgElem.setAttribute("draggable", true);
+	    let spanElem = document.createElement("span");
+	    spanElem.innerHTML = node.key;
+	
+	    icon.style.top = verticaloffset + "px";
+	    icon.style.left = horizontaloffset + "px";
+	
+	    // icon.setAttribute("draggable", true);
+	    icon.ondblclick = node.value ?? (() => console.log("todo, open folder"));
+	    icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon));
+	    icon.style.setProperty("position", "absolute");
+	    verticaloffset += ICONSIZE;
+	    if (verticaloffset > MAXVERTICALOFFSET) {
+	        verticaloffset = 0;
+	        horizontaloffset += ICONSIZE;
+	    }
+	    icon.appendChild(imgElem);
+	    icon.appendChild(spanElem);
+	    iconContainer.appendChild(icon);
+	}
 }
 
 // Source - https://stackoverflow.com/a/6593467
@@ -127,12 +55,6 @@ for (let elem of icons) {
 function snapToGrid(val,gridSize) {
     var snap_candidate = gridSize * Math.floor(val/gridSize);
     return snap_candidate;
-    // if (Math.abs(val - snap_candidate) < 64) {
-    //     return snap_candidate;
-    // }
-    // else {
-    //     return null;
-    // }
 }
 
 icon_onmouseup = null;
@@ -192,7 +114,9 @@ function dragMouseDown(e, icon) {
         icon.style.left = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
         icon_onmouseup = null;
         icon_onmousemove = null;
-        icon.removeChild(currDiv);
+        if (icon && currDiv) {
+            icon.removeChild(currDiv);
+        }
         currDiv = null;
         currImage = null;
         currSpan = null;

@@ -1,2 +1,3 @@
 widgetScripts["steam"] = (widget) => {
-}
+};
+
