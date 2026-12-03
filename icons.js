@@ -68,7 +68,7 @@ const icons = [
         id: 'polishcow',
         width: 500,
         height: 500,
-        image: "assets/icons/polishcow.jpg",
+        image: "assets/icons/Teto.jpg",
     },
     {
         name: 'Steam',

@@ -1,8 +1,9 @@
 widgetScripts["polishcow"] = (widget) => {
 	let currTime = 0;
 	let timerDiv = widget.querySelector(".timer");
-	var audio = new Audio('./assets/music/polishcow.mp3');
+	var audio = new Audio('./assets/music/RickRoll.mp3');
 	audio.play();
+	audio.volume = 0.2;
 
 	widget.closeCallback = stopmusic;
 
