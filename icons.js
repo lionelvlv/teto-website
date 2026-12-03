@@ -18,6 +18,7 @@ function updateDesktopIcons () {
 	    let imgElem = document.createElement("img");
 	    imgElem.src = node.icon;
 	    
+		icon.node = node;	
 	    imgElem.setAttribute("draggable", true);
 	    let spanElem = document.createElement("span");
 	    spanElem.innerHTML = node.key;

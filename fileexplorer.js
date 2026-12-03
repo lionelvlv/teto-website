@@ -62,7 +62,7 @@ widgetScripts["file-explorer"] = (widget) => {
 				currElem.className = "file selectable icon";
 				currElem.addEventListener("dblclick", currValue);
 			}
-
+			currElem.node = currFileNode;
 			currElem.appendChild(elemIcon);
 			currElem.appendChild(elemName);
 			folders.appendChild(currElem);

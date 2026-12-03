@@ -162,7 +162,7 @@ let startmenuPrograms = ["c:\\Desktop\\notes", "c:\\Desktop\\terminal", "c:\\Des
 for (let smp of startmenuPrograms) {
 	let node = thisPC.parseYourMom(smp);
 
-	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");	
+	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
 	smIcon.querySelector(".startMenuIconImg").src = node.icon;
 	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
 	smIcon.onclick = () => {
@@ -172,3 +172,8 @@ for (let smp of startmenuPrograms) {
 	// console.log(smIcon);
 	startmenuleft.prepend(smIcon);	
 }	
+
+document.addEventListener('contextmenu', function(e) {
+	console.log(e.target.closest(".icon").node);
+    e.preventDefault();
+  }, false);
