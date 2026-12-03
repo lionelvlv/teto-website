@@ -174,6 +174,7 @@ for (let smp of startmenuPrograms) {
 }	
 
 document.addEventListener('contextmenu', function(e) {
-	console.log(e.target.closest(".icon").node);
+	let icon = e.target.closest(".icon");
+	if (icon) {console.log(icon.node);}
     e.preventDefault();
   }, false);
