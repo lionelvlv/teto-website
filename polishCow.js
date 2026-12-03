@@ -10,6 +10,8 @@ widgetScripts["polishcow"] = (widget) => {
 		audio.pause();
 	}
 
+	audio.loop = true;
+
 	function updateTime() {
 		timerDiv.innerHTML = currTime + " seconds.";
 		currTime++;
