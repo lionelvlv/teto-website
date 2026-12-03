@@ -110,7 +110,9 @@ function dragMouseDown(e, icon) {
         icon.style.left = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
         icon_onmouseup = null;
         icon_onmousemove = null;
-        icon.removeChild(currDiv);
+        if (icon && currDiv) {
+            icon.removeChild(currDiv);
+        }
         currDiv = null;
         currImage = null;
         currSpan = null;
