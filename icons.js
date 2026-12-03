@@ -13,6 +13,10 @@ function updateDesktopIcons () {
 	iconContainer.innerHTML = "";
 	for (let node of desktopFolder.children) {
 		// populate deskop icons
+      if (node == null) {
+          console.log("broken node", node);
+          continue;
+      }
 	    let icon = document.createElement("div");
 	    icon.className = "icon selectable";
 	    let imgElem = document.createElement("img");
