@@ -25,7 +25,7 @@ class FileNode {
 	}
 	setKey(key) {
 		this.key = key;
-		console.log(this.key);
+		// console.log(this.key);
 		this.parent.envokeCallBacks();
 	}
 	setValue(value) {
@@ -47,6 +47,11 @@ class FileNode {
 		return true;
 	}
 
+	updateVal(value) {
+		this.value = value;
+		this.envokeCallBacks();
+	}
+
 	addChild(key, value=null, icon=null) { 
 		var newFileNode = new FileNode(key, value, icon);
 		newFileNode.parent = this;
@@ -63,14 +68,25 @@ class FileNode {
 		return this.value == null;
 	}
 
+	// returns node
 	getChild(key) {
+		if (this.key == key) {
+			return this;
+		}
+
+		if (this.isLeaf()) {
+			return null;
+		}
+
 		for (let child of this.children) {
-			if (child.key == key) {
-				return child;
+			let tempchild = child.getChild(key);
+			if (tempchild && tempchild.key == key) {
+				return tempchild;
 			}
 		}
 	}
 
+	// returns value
 	get(key) {
 		if (this.key == key) {
 			return this.value;

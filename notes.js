@@ -1,10 +1,18 @@
 widgetScripts["notes"] = (widget) => {
 	var noteText = widget.querySelector(".noteText");
+	var noteName = widget.querySelector(".widgetName").innerHTML;
+	const DEFAULT = "Untitled";
+
+	console.log(noteName);
 
 	widget.willHePerform = willHePerform;
 
+	if (noteName == "notes") {
+		updateName(DEFAULT, widget);
+	}
 	if (widget.data) {
-		noteText.value = widget.data;
+		let text = widget.data;
+		noteText.value = text;
 	}
 
 	function build() {
@@ -18,8 +26,9 @@ widgetScripts["notes"] = (widget) => {
 	build();
 
 // HELPERS
+	// FIXME need to incorporate hidden version number for each widget
 	function unsavedChangesCheck() {
-		console.log("unsaved changes");
+		return noteName == DEFAULT;
 	}
 
 	function unsavedWarningPopup() {
@@ -45,15 +54,24 @@ widgetScripts["notes"] = (widget) => {
 				break;
 
 			case "save":
+				// this counts ANY file in the filetree with the same NAME as the same
+				// FIXME: this is wrong, needs to account for dir as well
+				let node = thisPC.getChild(noteName);
+				if (node) {
+					fileSystemSave(thisPC, noteName);
+				} else {
+					fileSystemSaveAs(thisPC);
+				}
 				break;
 
 			case "save as":
-				fileSystemSaveAs(thisPC, () => makeWidget("notes", "notes", 500, 500, 100, 100, "assets/icons/notes.png", noteText.value));
+				fileSystemSaveAs(thisPC);
 				break;
 
 		}
 	}
-	function fileSystemSaveAs(fs, value) {
+
+	function fileSystemSaveAs(fs) {
 			while (true) {
 				var dir = prompt("Where do you wanna save this file?", "c:\\");
 				var fileNode = fs.parseYourMom(dir.substring(0, dir.lastIndexOf("\\")));
@@ -62,9 +80,18 @@ widgetScripts["notes"] = (widget) => {
 				}
 				alert("try again!");
 			}
-
-			fileNode.addChild(dir.substring(dir.lastIndexOf("\\") + 1, dir.length), value, "assets/icons/notes.png");
+			let filename = dir.substring(dir.lastIndexOf("\\") + 1, dir.length);
+			if (filename.substring(filename.lastIndexOf("."), filename.length) != ".txt") {
+				filename += ".txt";
+			}
+			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", noteText.value)};
+			fileNode.addChild(filename, value, "assets/icons/notes.png");
+			updateName(filename, widget);
 		}
 
+	function fileSystemSave(notefileNodeToUpdate, filename) {
+			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", noteText.value)};
+			notefileNodeToUpdate.updateVal(value);
+		}
 }
 

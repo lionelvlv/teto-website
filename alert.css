@@ -1,4 +1,5 @@
 .alertbox {
+	margin-top: 16px;
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
@@ -6,8 +7,9 @@
 }
 
 .alertIcon {
-	width: 16px;
-	height: 16px;
+	width: 50px;
+	height: 50px;
+	position: relative;
 }
 
 .widgetContent .drawer {
@@ -15,3 +17,24 @@
 	justify-content: center;
 	align-items: center;
 }
+
+.dialogBtn {
+	position: relative;
+	top: -16px;
+	margin-top: 16px;
+	border-radius: 2px;
+	border-width: 2px;
+	border-color: #94b5e5;
+	width: 70px;
+	outline: black solid 1px;
+}
+
+.dialogBtn:hover {
+	border-color: #ffb84d;
+}
+
+.dialogBtn:active {
+	outline: dotted black 1px;
+	opacity: 0.8;
+}
+
