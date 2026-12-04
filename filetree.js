@@ -12,7 +12,14 @@ class FileNode {
 		
 		this.callbacks = []
     }
-	
+	open() {
+		if (this.isFolder()) {
+			return new Window("file-explorer", this.generateStrFilePath());
+		}
+		else {
+			return new Window(this.application, this.generateStrFilePath());
+		}
+	}	
 	addCallBack(func) {
 		this.callbacks.push(func);
 	}
@@ -27,7 +34,6 @@ class FileNode {
 	}
 	setKey(key) {
 		this.key = key;
-		// console.log(this.key);
 		this.parent.envokeCallBacks();
 	}
 	setValue(value) {

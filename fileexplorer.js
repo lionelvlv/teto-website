@@ -1,6 +1,11 @@
 const FOLDER_ICON = "./assets/icons/folder.png";
 //widgetScripts["file-explorer"] = (widget) => {
 let fileExplorerScript = (w) => {
+
+	let startFile = w.filepath;
+	if (w.filepath == "c:\\Desktop\\File Explorer") {
+		startFile = "c:";
+	}
 	let widget = w.element;
 	var fileExplorerBody = widget.querySelector(".file-explorer-body");
 	var actionBar = fileExplorerBody.querySelector(".action-bar");
@@ -9,7 +14,7 @@ let fileExplorerScript = (w) => {
 	var folders = main.querySelector(".folders")
 	var sidebar = main.querySelector(".sidebar");
 	var footer = fileExplorerBody.querySelector(".footer");
-	var folderHistory = [thisPC];
+	var folderHistory = [getFileFromPath(startFile)];
 	var backBtn = actionBar.querySelector(".back-btn"); 
 	var fwdBtn = actionBar.querySelector(".fwd-btn"); 
 	var fileIndex = 0;
@@ -30,7 +35,7 @@ let fileExplorerScript = (w) => {
   
 	addressBar.querySelector(".address-text").addEventListener("change", addressBarQuery);
 
-	changeFolders(thisPC);
+	changeFolders(getFileFromPath(startFile));
 
 	function changeFolders(fileNode) {
 		if (previousNode) {
@@ -67,12 +72,7 @@ let fileExplorerScript = (w) => {
 				currElem.contextMenu[0].func = changeFileFunction;
 			} else {
 				currElem.className = "file selectable icon hasContextMenu";
-				if (currValue) {
-					currElem.addEventListener("dblclick", currValue);
-				}
-				else {
-					currElem.addEventListener("dblclick", () => {new Window(currFileNode.application, currFileNode.generateStrFilePath())});
-				}
+				currElem.addEventListener("dblclick", () => {currFileNode.open()});
 				currElem.contextMenu = contextMenuFactory(currFileNode);
 			}
 			currElem.appendChild(elemIcon);
@@ -164,9 +164,8 @@ let fileExplorerScript = (w) => {
 					alert("no file found!");
 					return;
 				}
-				if (!openFileNode.isFolder) {
-					openFileNode.value();
-					close(widget);
+				if (!openFileNode.isFolder()) {
+					openFileNode.open();
 				} else {
 					updateFileIndex(openFileNode);
 					renderFolders(openFileNode);
