@@ -69,4 +69,4 @@ let terminalScript = (w) => {
 		}
 	});
 };
-registerProgram("terminal", terminalScript, "terminal", "assets/icons/terminal.png");
+registerProgram("terminal", terminalScript, "Command Terminal", "assets/icons/terminal.png");

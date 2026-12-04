@@ -49,7 +49,7 @@ function dragRect(e) {
 		let width = (newX - tempx);
 		let height = (newY - tempy);
 
-		console.log(width, height);
+		// console.log(width, height);
 
 		rect.style.width = width + "px";
 		rect.style.height = height + "px";

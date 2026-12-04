@@ -1,0 +1,22 @@
+.calculator button {
+	border: none;
+	outline: lightgray solid 1px;
+	color: blue;
+}
+
+.calculator button:hover {
+	opacity: 0.8;
+}
+
+.calculator button:active {
+	opacity: 0.4;
+}
+
+.calculator .buttonGrid {
+	height: 100%;
+}
+
+.calculator .row {
+	display: flex;
+	align-items: flex-start;
+}

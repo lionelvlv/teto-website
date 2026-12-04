@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="styles.css">
 	<link rel="stylesheet" href="widget.css">
 	<link rel="stylesheet" href="taskbar.css">
 	<link rel="stylesheet" href="desktop.css">
 	<link rel="stylesheet" href="folders.css">
 	<link rel="stylesheet" href="alert.css">
+	<link rel="stylesheet" href="calculator.css">
+
 	<title>Teto OS</title>
 </head>
 
@@ -119,6 +121,53 @@
 		<template id="wordle">
 			<div class="widgetContent">
 				<div class="wordle-rows">
+				</div>
+			</div>
+		</template>
+
+		<template id="calculator">
+			<div class="widgetContent calculator">
+				<div class="dropdownContainer"></div>
+				<textarea class="numberOutput"></textarea>
+				<div class="buttonGrid">
+					<div class="row">
+						<button class="backspace">Backspace</button>
+						<button class="CE">CE</button>
+						<button class="C">C</button>
+					</div>
+
+					<div class="row">
+						<button class="7">7</button>
+						<button class="8">8</button>
+						<button class="9">9</button>
+						<button class="/">/</button>
+						<button class="sqrt">sqrt</button>
+					</div>
+
+					<div class="row">
+						<button class="4">4</button>
+						<button class="5">5</button>
+						<button class="6">6</button>
+						<button class="*">*</button>
+						<button class="%">%</button>
+					</div>
+
+					<div class="row">
+						<button class="1">1</button>
+						<button class="2">2</button>
+						<button class="3">3</button>
+						<button class="-">-</button>
+						<button class="1/x">1/x</button>
+					</div>
+
+					<div class="row">
+						<button class="0">0</button>
+						<button class="+/-">+/-</button>
+						<button class=".">.</button>
+						<button class="+">+</button>
+						<button class="=">=</button>
+					</div>
+
 				</div>
 			</div>
 		</template>
@@ -266,9 +315,7 @@
 	<script src="taskbar.js"></script>
 	<script src="filetree.js"></script>
 	<script src="desktopMananger.js"></script>
-
 	<script src="selection.js"></script>
-	
 	<script src="fileexplorer.js"></script>
 	<script src="paint.js"></script>
 	<script src="teto-player.js"></script>
@@ -290,6 +337,7 @@
 	<script src="steam.js"></script>
 	<script src="alert.js"></script>
 	<script src="icons.js"></script>
+	<script src="calculator.js"></script>
 	<script src="rectangle-select.js"></script>
 	<!-- must be at bottom to populate desktop icons-->
 </body>

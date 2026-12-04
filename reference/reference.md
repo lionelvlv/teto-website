@@ -12,8 +12,8 @@ SPEC
 - space invaders
 - messenger app (peerjs)
 - calculator
-- recycle bin
-- file explorer
+- recycle bin☑
+- file explorer☑
 - settings
 - draggable desktop icons ☑
 - rhythm game
@@ -23,4 +23,5 @@ SPEC
 - loading screen
 - users
 - dropdown
-- right-click dropdown
+- right-click dropdown☑
+

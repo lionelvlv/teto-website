@@ -141,4 +141,4 @@ let playerScript = (w) => {
 	    currSong.audio.volume = this.value / 100;
 	}
 }
-registerProgram("player", playerScript, "player", "assets/icons/player.png", 200, 300);
+registerProgram("player", playerScript, "Media Player", "assets/icons/mediaplayer.png", 200, 300);

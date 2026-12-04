@@ -82,15 +82,27 @@ apps.addChild("Games");
 
 var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", "file-explorer")
 desktopFolder.addChild("Paint", null, "assets/icons/paint.png", "paint");
-desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
-desktopFolder.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
-desktopFolder.addChild("Terminal", null, "assets/icons/terminal.png", "terminal");
-desktopFolder.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
-desktopFolder.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
-desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
-desktopFolder.addChild("Player", null, "assets/icons/player.png", "player");
+desktopFolder.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
 desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
-desktopFolder.addChild("File Explorer", null, "assets/icons/folder.png", "file-explorer");
+desktopFolder.addChild("File Explorer", null, "./assets/icons/My Computer.png", "file-explorer");
+desktopFolder.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
+desktopFolder.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
+
+desktopFolder.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
+desktopFolder.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
+desktopFolder.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
+desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
+desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
+desktopFolder.addChild("2048", () => {createAlert("Not Implemented!")}, "./assets/icons/2048logo.png", null);
+desktopFolder.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
+desktopFolder.addChild("Internet Explorer", () => {createAlert("Not Implemented!")}, "./assets/icons/Internet Explorer 6.png", null);
+desktopFolder.addChild("Solitare", () => {createAlert("Not Implemented!")}, "./assets/icons/Solitaire.png", null);
+desktopFolder.addChild("Minesweeper", () => {createAlert("Not Implemented!")}, "./assets/icons/Minesweeper.png", null);
+desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./assets/icons/tetris.png", null);
+
+desktopFolder.addChild("test.html", () => {createAlert("Not Implemented!")}, "./assets/icons/HTML.png", null);
+desktopFolder.addChild("test.gif", () => {createAlert("Not Implemented!")}, "./assets/icons/GIF.png", null);
+desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./assets/icons/JPG.png", null);
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
