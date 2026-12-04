@@ -213,13 +213,15 @@ let fileExplorerScript = (w) => {
 }
 
 function deleteAll() {
-	for (let child of (desktopFolder.getChild("Recycle Bin").children)) {
+	let temp = Array.from(recycleBin.children);
+	for (let child of temp) {
 		child.suicide();
 	}
 }
 
 function restoreAll() {
-	for (let child of (desktopFolder.getChild("Recycle Bin").children)) {
+	let temp = Array.from(recycleBin.children);
+	for (let child of temp) {
 		desktopFolder.adopt(child);
 	}
 }
