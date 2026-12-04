@@ -164,9 +164,8 @@ let fileExplorerScript = (w) => {
 					alert("no file found!");
 					return;
 				}
-				if (!openFileNode.isFolder) {
-					openFileNode.value();
-					close(widget);
+				if (!openFileNode.isFolder()) {
+					new Window(openFileNode.application, dir);
 				} else {
 					updateFileIndex(openFileNode);
 					renderFolders(openFileNode);

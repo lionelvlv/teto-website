@@ -4,7 +4,9 @@ let notesScript = (w) => {
 	var tempnode = getFileFromPath(w.filepath); 
 	var noteText = w.element.querySelector(".noteText");
 	noteText.value = tempnode.data; 
-	w.title = tempnode.key;
+	if (tempnode.key != "Notes") {
+		w.title = tempnode.key;
+	}
 	var workingFile = w.filepath;	
 
 	function build() {

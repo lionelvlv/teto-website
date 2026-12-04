@@ -1,7 +1,6 @@
 var iconContainer = document.getElementsByClassName("iconContainer")[0];
 
-const WINDOWOFFSET = 100;
-const ICONSIZE = 100;
+const ICONSIZE = 110;
 const MAXVERTICALOFFSET = 1080 - 300;
 
 desktopFolder.addCallBack(updateDesktopIcons);
@@ -22,7 +21,7 @@ function updateDesktopIcons () {
 	    let imgElem = document.createElement("img");
 	    imgElem.src = node.icon;
 	   	 
-		icon.contextMenu = contextMenuFactory(node);	
+      icon.contextMenu = contextMenuFactory(node);	
 	    imgElem.setAttribute("draggable", true);
 	    let spanElem = document.createElement("span");
 	    spanElem.innerHTML = node.key;
@@ -106,7 +105,7 @@ function dragMouseDown(e, icon) {
     function elementTeleport(e) {
         e.preventDefault();
         icon.style.position = 'absolute';
-        icon.style.top = snapToGrid(Math.max(Math.min(e.clientY, 730), 0), ICONSIZE) + 'px';
+        icon.style.top = snapToGrid(Math.max(Math.min(e.clientY, 800), 0), ICONSIZE) + 'px';
         icon.style.left = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
         icon_onmouseup = null;
         icon_onmousemove = null;
