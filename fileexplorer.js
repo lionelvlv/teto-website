@@ -18,8 +18,8 @@ widgetScripts["file-explorer"] = (widget) => {
 
 	widget.willHePerform = willHePerform;
 	
-	generateDropdown("File", ["Open", "New", "Create Shortcut", "Delete", "Rename", "Properties", "Close"], widget);
-	generateDropdown("Edit", ["Undo", "Cut", "Copy", "Paste", "Paste Shortcut"], widget);
+	generateDropdown("File", ["Open", "New", "Delete", "Rename"], widget);
+	generateDropdown("Edit", ["Undo", "Cut", "Copy", "Paste"], widget);
 	// generateDropdown("View", [], widget);
 	// generateDropdown("Tools", [], widget);
 	// generateDropdown("Help", [], widget);
@@ -165,8 +165,33 @@ widgetScripts["file-explorer"] = (widget) => {
 					renderFolders(openFileNode);
 				}
 				break;
+
 			case "new":
 				folderHistory[fileIndex].addChild(prompt("Folder Name?"))
+				break;
+
+			case "delete":
+				createAlert("not implemented");
+				break;
+
+			case "rename":
+				createAlert("not implemented");
+				break;
+
+			case "copy":
+				createAlert("not implemented");
+				break;
+
+			case "cut":
+				createAlert("not implemented");
+				break;
+
+			case "undo":
+				createAlert("not implemented");
+				break;
+
+			case "paste":
+				createAlert("not implemented");
 				break;
 		}
 	}
