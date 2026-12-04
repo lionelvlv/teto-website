@@ -56,6 +56,17 @@ class FileNode {
 		return newFileNode;
 	}
 	
+	generateStrFilePath() {
+		let temp = this.parent;
+		let path = this.key;
+		while (temp && temp.key) {
+			console.log(temp);
+			path = temp.key + '\\' + path;
+			temp = temp.parent;
+		}
+		return path;
+	}
+
 	isLeaf() {
 		return this.children == [];
 	}
@@ -64,8 +75,15 @@ class FileNode {
 		return this.value == null;
 	}
 
-	// returns node
-	getChild(key) {
+	/**
+	 * Returns node including grandchildren, otherwise null
+	 * @memberof fileNode
+	 * @name getDescendant
+	 * @function
+	 * @param {FileNode} inputArg
+	 * @returns {FileNode || null}
+	*/
+	getDescendant(key) {
 		if (this.key == key) {
 			return this;
 		}
@@ -80,6 +98,24 @@ class FileNode {
 				return tempchild;
 			}
 		}
+		return null;
+	}
+
+	/**
+	 * Returns a child node only accounting for direct children
+	 * @memberof fileNode
+	 * @name getChild
+	 * @function
+	 * @param {key} inputArg
+	 * @returns {FileNode || null}
+	*/
+	getChild(key) {
+		for (let child of this.children) {
+			if (child.key == key) {
+				return child;
+			}
+		}
+		return null;
 	}
 
 	// returns value

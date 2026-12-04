@@ -2,15 +2,18 @@ widgetScripts["notes"] = (widget) => {
 	var noteText = widget.querySelector(".noteText");
 	var noteName = widget.querySelector(".widgetName").innerHTML;
 	const DEFAULT = "Untitled";
-
+	var notefilePath;
 	widget.willHePerform = willHePerform;
 
 	if (noteName == "Notepad") {
 		updateName(DEFAULT, widget);
 		noteName = DEFAULT;
 	}
+
 	if (widget.data) {
-		let text = widget.data;
+		let text = widget.data.text;
+		let filepath = widget.data.filepath;
+		notefilePath = filepath;
 		noteText.value = text;
 	}
 
@@ -48,7 +51,9 @@ widgetScripts["notes"] = (widget) => {
 				filename += ".txt";
 			}
 			let newText = widget.querySelector(".noteText").value;
-			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", newText)};
+			let valuePayload = {'text': newText, 'filepath': dir};
+			notefilePath = dir;
+			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", valuePayload)};
 			fileNode.addChild(filename, value, "assets/icons/notes.png");
 			updateName(filename, widget);
 		}
@@ -57,7 +62,8 @@ widgetScripts["notes"] = (widget) => {
 			console.log("save!!");
 			console.log(notefileNodeToUpdate, filename);
 			let newText = widget.querySelector(".noteText").value;
-			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", newText)};
+			let valuePayload = {'text': newText, 'filepath': notefilePath};
+			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", valuePayload)};
 			notefileNodeToUpdate.setValue(value);
 		}
 // ############################################################### 
@@ -82,8 +88,9 @@ widgetScripts["notes"] = (widget) => {
 			case "save":
 				// this counts ANY file in the filetree with the same NAME as the same
 				// FIXME: this is wrong, needs to account for dir as well
-				let node = thisPC.getChild(noteName);
-				if (node) {
+				if (notefilePath) {
+					let node = thisPC.parseYourMom(notefilePath);
+					console.log(notefilePath, node, "parse your mom");
 					fileSystemSave(node, noteName);
 				} else {
 					fileSystemSaveAs(thisPC);
