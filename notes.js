@@ -5,10 +5,6 @@ widgetScripts["notes"] = (widget) => {
 	var notefilePath;
 	widget.willHePerform = willHePerform;
 
-	if (noteName == "Notepad") {
-		updateName(DEFAULT, widget);
-		noteName = DEFAULT;
-	}
 
 	if (widget.data) {
 		let text = widget.data.text;
@@ -17,6 +13,10 @@ widgetScripts["notes"] = (widget) => {
 		noteText.value = text;
 	}
 
+	if (!notefilePath) {
+		updateName(DEFAULT, widget);
+		noteName = DEFAULT;
+	}
 	function build() {
 		generateDropdown('File', ["New", "Open", "Save", "Save As"], widget); 
 		generateDropdown('Edit', ["Undo", "Cut", "Copy", "Paste", "Delete"], widget); 
@@ -49,7 +49,9 @@ widgetScripts["notes"] = (widget) => {
 			let filename = dir.substring(dir.lastIndexOf("\\") + 1, dir.length);
 			if (filename.substring(filename.lastIndexOf("."), filename.length) != ".txt") {
 				filename += ".txt";
+				dir += ".txt";
 			}
+			console.log(filename, dir);
 			let newText = widget.querySelector(".noteText").value;
 			let valuePayload = {'text': newText, 'filepath': dir};
 			notefilePath = dir;

@@ -29,8 +29,8 @@ class FileNode {
 		this.parent.envokeCallBacks();
 	}
 	setValue(value) {
-		console.log(this.value, value);
 		this.value = value;
+		this.parent.envokeCallBacks();
 	}
 
 	suicide() {
