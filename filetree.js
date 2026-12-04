@@ -1,9 +1,11 @@
 // DESIGN CHOICE: a folder is a FileNode with no value
 // a file is a FileNode with a value
 class FileNode {
-    constructor(key, value=null, icon=null) {
+    constructor(key, value=null, icon=null, application, data) {
 		this.key = key;
 		this.value = value;
+		this.application = application;
+		this.data = data;
 		this.children = [];
 		this.parent = null;
 		this.icon = icon ?? "./assets/icons/folder.png";
@@ -48,8 +50,8 @@ class FileNode {
 		return true;
 	}
 
-	addChild(key, value=null, icon=null) { 
-		var newFileNode = new FileNode(key, value, icon);
+	addChild(key, value=null, icon=null, application, data) { 
+		var newFileNode = new FileNode(key, value, icon, application, data);
 		newFileNode.parent = this;
 		this.children.push(newFileNode);
 		this.envokeCallBacks();
@@ -60,7 +62,6 @@ class FileNode {
 		let temp = this.parent;
 		let path = this.key;
 		while (temp && temp.key) {
-			console.log(temp);
 			path = temp.key + '\\' + path;
 			temp = temp.parent;
 		}
@@ -72,7 +73,7 @@ class FileNode {
 	}
 	
 	isFolder() {
-		return this.value == null;
+		return this.value == null && this.application == null;
 	}
 
 	/**
@@ -135,6 +136,7 @@ class FileNode {
 			}
 		}
 	}
+
 	parseYourMom(str) {
 		let path = str.split("\\")
 		// FIXME this is stupid why the fuck is it like this
@@ -160,3 +162,6 @@ class FileNode {
 }
 
 
+function getFileFromPath(str) {
+	return thisPC.parseYourMom(str);
+}

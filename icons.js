@@ -31,7 +31,7 @@ function updateDesktopIcons () {
 	    icon.style.left = horizontaloffset + "px";
 	
 	    // icon.setAttribute("draggable", true);
-	    icon.ondblclick = node.value ?? (() => console.log("todo, open folder"));
+	    icon.ondblclick = node.value ?? (() => {new Window(node.application, node.generateStrFilePath())});
 	    icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon));
 	    icon.style.setProperty("position", "absolute");
 	    verticaloffset += ICONSIZE;

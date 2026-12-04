@@ -1,36 +1,25 @@
-widgetScripts["notes"] = (widget) => {
-	var noteText = widget.querySelector(".noteText");
-	var noteName = widget.querySelector(".widgetName").innerHTML;
-	const DEFAULT = "Untitled";
-	var notefilePath;
-	widget.willHePerform = willHePerform;
+//widgetScripts["notes"] = (widget) => {
+const DEFAULT = "Untitled";
+let notesScript = (w) => {
+	var noteText = w.element.querySelector(".noteText");
+	noteText.value = getFileFromPath(w.filepath).data; 
+	var workingFile = w.filepath;	
 
-
-	if (widget.data) {
-		let text = widget.data.text;
-		let filepath = widget.data.filepath;
-		notefilePath = filepath;
-		noteText.value = text;
-	}
-
-	if (!notefilePath) {
-		updateName(DEFAULT, widget);
-		noteName = DEFAULT;
-	}
 	function build() {
-		generateDropdown('File', ["New", "Open", "Save", "Save As"], widget); 
-		generateDropdown('Edit', ["Undo", "Cut", "Copy", "Paste", "Delete"], widget); 
+		generateDropdown('File', ["New", "Open", "Save", "Save As"], w.element); 
+		generateDropdown('Edit', ["Undo", "Cut", "Copy", "Paste", "Delete"], w.element); 
 		// generateDropdown('Format', ["Word Wrap", "Font"], [wordwrapNote, fontNote], dropdownContainer); 
 		// generateDropdown('View', ["Status Bar"], [noteStatusBar], dropdownContainer); 
 		// generateDropdown('Help', ["Help Topics", "About Notepad"], [helpTopicsNote, aboutNote], dropdownContainer); 
 	}
 
+	w.element.willHePerform = willHePerform;
 	build();
 
 // HELPERS
 	// FIXME need to incorporate hidden version number for each widget
 	function unsavedChangesCheck() {
-		return (noteName == DEFAULT && !emptyCheck());
+		return (w.title == DEFAULT && !emptyCheck());
 	}
 
 	function emptyCheck() {
@@ -49,24 +38,20 @@ widgetScripts["notes"] = (widget) => {
 				}
 				alert("try again!");
 			}
+
 			let filename = dir.substring(dir.lastIndexOf("\\") + 1, dir.length);
 			if (filename.substring(filename.lastIndexOf("."), filename.length) != ".txt") {
 				filename += ".txt";
 				dir += ".txt";
 			}
-			let newText = widget.querySelector(".noteText").value;
-			let valuePayload = {'text': newText, 'filepath': dir};
-			notefilePath = dir;
-			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", valuePayload)};
-			fileNode.addChild(filename, value, "assets/icons/notes.png");
-			updateName(filename, widget);
+
+			fileNode.addChild(filename, null, "assets/icons/notes.png", "notes", noteText.value);
+			workingFile = dir;
+			w.title = filename;
 		}
 
-	function fileSystemSave(notefileNodeToUpdate, filename) {
-			let newText = widget.querySelector(".noteText").value;
-			let valuePayload = {'text': newText, 'filepath': notefilePath};
-			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", valuePayload)};
-			notefileNodeToUpdate.setValue(value);
+	function fileSystemSave(notefileNodeToUpdate) {
+			notefileNodeToUpdate.data = noteText.value;
 		}
 
 	function load() {
@@ -77,9 +62,8 @@ widgetScripts["notes"] = (widget) => {
 			alert("your a bitch");
 			return;
 		}
-
-		currNode.value();
-		close(widget);
+		noteText.value = currNode.data;
+		w.title = currNode.key;
 	}
 // ############################################################### 
 	
@@ -91,9 +75,9 @@ widgetScripts["notes"] = (widget) => {
 					createAlert("You have unsaved changes!");
 					return;
 				}
-				updateName("Untitled", widget);
+				w.title = DEFAULT;
 				noteText.value = "";
-				notefilePath = undefined;
+				workingFile = "c:/";
 				break;
 
 			case "open":
@@ -101,9 +85,9 @@ widgetScripts["notes"] = (widget) => {
 				break;
 
 			case "save":
-				if (notefilePath) {
-					let node = thisPC.parseYourMom(notefilePath);
-					fileSystemSave(node, noteName);
+				if (w.title != DEFAULT) {
+					let node = thisPC.parseYourMom(workingFile);
+					fileSystemSave(node);
 				} else {
 					fileSystemSaveAs(thisPC);
 				}
@@ -137,4 +121,4 @@ widgetScripts["notes"] = (widget) => {
 	}
 
 }
-
+registerProgram("notes", notesScript, DEFAULT, "assets/icons/notes.png");
