@@ -15,8 +15,6 @@ function binCheck() {
     } else {
         recycleBin.icon = "./assets/icons/empty_recycle_bin.png";
     }
-    // FIXME bad encapsulation
-    desktopFolder.envokeCallBacks();
     updateDesktopIcons();
 }
 function updateDesktopIcons () {

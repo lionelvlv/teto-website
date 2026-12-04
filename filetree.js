@@ -8,10 +8,19 @@ class FileNode {
 		this.data = data;
 		this.children = [];
 		this.parent = null;
-		this.icon = icon ?? "./assets/icons/folder.png";
+		this._icon = icon ?? "./assets/icons/folder.png";
 		
 		this.callbacks = []
     }
+	set icon(path) {
+		this._icon = path;
+		this.parent.envokeCallBacks();
+	}
+	
+	get icon() {
+		return this._icon;
+	}
+	
 	open() {
 		if (this.isFolder()) {
 			return new Window("file-explorer", this.generateStrFilePath());
