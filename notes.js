@@ -51,7 +51,6 @@ widgetScripts["notes"] = (widget) => {
 				filename += ".txt";
 				dir += ".txt";
 			}
-			console.log(filename, dir);
 			let newText = widget.querySelector(".noteText").value;
 			let valuePayload = {'text': newText, 'filepath': dir};
 			notefilePath = dir;
@@ -61,8 +60,6 @@ widgetScripts["notes"] = (widget) => {
 		}
 
 	function fileSystemSave(notefileNodeToUpdate, filename) {
-			console.log("save!!");
-			console.log(notefileNodeToUpdate, filename);
 			let newText = widget.querySelector(".noteText").value;
 			let valuePayload = {'text': newText, 'filepath': notefilePath};
 			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", valuePayload)};
@@ -92,7 +89,6 @@ widgetScripts["notes"] = (widget) => {
 				// FIXME: this is wrong, needs to account for dir as well
 				if (notefilePath) {
 					let node = thisPC.parseYourMom(notefilePath);
-					console.log(notefilePath, node, "parse your mom");
 					fileSystemSave(node, noteName);
 				} else {
 					fileSystemSaveAs(thisPC);

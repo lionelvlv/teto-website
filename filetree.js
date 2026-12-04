@@ -137,6 +137,10 @@ class FileNode {
 	}
 	parseYourMom(str) {
 		let path = str.split("\\")
+		// FIXME this is stupid why the fuck is it like this
+		if (path[0] != "c:") {
+			return null;
+		}
 		path = path.slice(1, path.length);
 		if (path[path.length-1] == "" || path[path.length-1] == " ") {
 			path = path.slice(0, path.length-1);
