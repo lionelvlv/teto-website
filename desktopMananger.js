@@ -77,9 +77,10 @@ var apps = thisPC.addChild("Apps");
 var desktopFolder = thisPC.addChild("Desktop");
 thisPC.addChild("Users");
 thisPC.addChild("Program Files");
-apps.addChild("System");
+var System = apps.addChild("System");
 apps.addChild("Games");
 
+var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", "file-explorer")
 desktopFolder.addChild("Paint", null, "assets/icons/paint.png", "paint");
 desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
 desktopFolder.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
@@ -88,7 +89,7 @@ desktopFolder.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocra
 desktopFolder.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
 desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
 desktopFolder.addChild("Player", null, "assets/icons/player.png", "player");
-desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "Hello welcome to Teto OS!");
+desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
 desktopFolder.addChild("File Explorer", null, "assets/icons/folder.png", "file-explorer");
 
 let startmenuleft = document.getElementById("startmenuleft");

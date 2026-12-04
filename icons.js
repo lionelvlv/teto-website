@@ -4,8 +4,21 @@ const ICONSIZE = 110;
 const MAXVERTICALOFFSET = 1080 - 300;
 
 desktopFolder.addCallBack(updateDesktopIcons);
+recycleBin.addCallBack(binCheck);
+
 updateDesktopIcons();
 
+
+function binCheck() {
+    if (recycleBin.children.length > 0) {
+        recycleBin.icon = "./assets/icons/full_recycle_bin.png";
+    } else {
+        recycleBin.icon = "./assets/icons/empty_recycle_bin.png";
+    }
+    // FIXME bad encapsulation
+    desktopFolder.envokeCallBacks();
+    updateDesktopIcons();
+}
 function updateDesktopIcons () {
 	let horizontaloffset = 0
 	let verticaloffset = 0;

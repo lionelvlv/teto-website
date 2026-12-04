@@ -36,7 +36,7 @@
 			</div>
 		</template>
 
-		<div class ="iconContainer"></div>
+		<div style="height:100%;" class ="iconContainer"></div>
 
 		<!-- Player -->
 		<template id = "player">
@@ -168,18 +168,35 @@
 					</div>
 					<div class="main">
 						<div class="sidebar">
-							<div class="submenu"><span class="title">File and Folder Tasks</span>
-								<div class="item" onclick="createAlert('Not Implemented!')">Make a new folder</div>
-								<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
-								<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
+							<div class="normal">
+								<div class="submenu"><span class="title">File and Folder Tasks</span>
+									<div class="item" onclick="createAlert('Not Implemented!')">Make a new folder</div>
+									<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
+									<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
+								</div>
+								<div class="submenu"><span class="title">Other Places</span>
+									<div class="item">Desktop</div>
+									<div class="item">My Documents</div>
+									<div class="item">Recycle Bin</div>
+								</div>
+								<div class="submenu"><span class="title">Details</span>
+									<div class="item">Local Disc (C:)</div>
+								</div>
 							</div>
-							<div class="submenu"><span class="title">Other Places</span>
-								<div class="item">Desktop</div>
-								<div class="item">My Documents</div>
-								<div class="item">Recycle Bin</div>
-							</div>
-							<div class="submenu"><span class="title">Details</span>
-								<div class="item">Local Disc (C:)</div>
+							<div class="bin">
+								<div class="submenu"><span class="title">Recycle Bin Tasks</span>
+									<div class="item" onclick="deleteAll()">Empty the Recycle Bin</div>
+									<div class="item" onclick="restoreAll()">Restore all items</div>
+								</div>
+								<div class="submenu"><span class="title">Other Places</span>
+									<div class="item">Desktop</div>
+									<div class="item">My Documents</div>
+									<div class="item">My Computer</div>
+								</div>
+								<div class="submenu"><span class="title">Details</span>
+									<div class="item" style="font-weight:bold;">Recycle Bin</div>
+									<div class="item">System Folder</div>
+								</div>
 							</div>
 						</div>
 						<!-- FIXME: WHY DOES THIS WORK??? -->
@@ -272,7 +289,8 @@
 	<script src="polishCow.js"></script>
 	<script src="steam.js"></script>
 	<script src="alert.js"></script>
-	<!-- must be at bottom to populate desktop icons-->
 	<script src="icons.js"></script>
+	<script src="rectangle-select.js"></script>
+	<!-- must be at bottom to populate desktop icons-->
 </body>
 </html>

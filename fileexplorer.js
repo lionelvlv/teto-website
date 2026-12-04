@@ -51,6 +51,13 @@ let fileExplorerScript = (w) => {
 	}
 	
 	function renderFolders(fileNode) {
+		if (fileNode.key == "Recycle Bin") {
+			sidebar.querySelector(".normal").style.display = "none";
+			sidebar.querySelector(".bin").style.display = "block";
+		} else {
+			sidebar.querySelector(".normal").style.display = "block";
+			sidebar.querySelector(".bin").style.display = "none";
+		}
 		let children = fileNode.children;
 		folders.innerHTML = "";
 		let length = children.length;
@@ -205,4 +212,15 @@ let fileExplorerScript = (w) => {
 
 }
 
+function deleteAll() {
+	for (let child of (desktopFolder.getChild("Recycle Bin").children)) {
+		child.suicide();
+	}
+}
+
+function restoreAll() {
+	for (let child of (desktopFolder.getChild("Recycle Bin").children)) {
+		desktopFolder.adopt(child);
+	}
+}
 registerProgram("file-explorer", fileExplorerScript, "file explorer", "assets/icons/folder.png", 1000, 600);

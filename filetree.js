@@ -42,7 +42,16 @@ class FileNode {
 	}
 
 	suicide() {
-		parent.destoryChild(this.key);
+		this.parent.destoryChild(this.key);
+	}
+
+	adopt(child) {
+		let parent = child.parent;
+		parent.children.splice(parent.children.indexOf(child), 1);
+		this.children.push(child);
+		child.parent = this;
+		this.envokeCallBacks();
+		parent.envokeCallBacks();
 	}
 
 	destoryChild(key) {
