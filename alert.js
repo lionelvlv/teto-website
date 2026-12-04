@@ -1,9 +1,9 @@
-widgetScripts["alert"] = (widget) => {
+let alertScript = (w) => {
+	let widget = w.element;
 	var minimizeBtn = widget.querySelector(".minimize");
 	var fullscreenBtn = widget.querySelector(".fullscreen");
-
-	minimizeBtn.remove();
-	fullscreenBtn.remove();
+	w.disableTitleBarButton("maximize");
+	w.disableTitleBarButton("minimize");
 
 	var alertmsg = widget.querySelector(".alertspan");
 	var alertbox = widget.querySelector(".alertbox");
@@ -15,10 +15,6 @@ widgetScripts["alert"] = (widget) => {
 	alertIcon.src = ALERT_ICON;
 
 	ALERT_SOUND.play();
-
-	if (widget.data) {
-		alertmsg.innerHTML = widget.data;
-	}
 
 	// {btn: btn, event: event}
 	function populateDrawer(btnObjLst) {
@@ -47,9 +43,10 @@ widgetScripts["alert"] = (widget) => {
 
 	populateDrawer(basic);
 }
-
+registerProgram("alert", alertScript, "Windows", "assets/icons/windowsxplogo.png", 562, 131, 650, 330); 
 function createAlert(msg) {
-	makeWidget('alert', 'Windows', 562, 131, 650, 330, './assets/icons/windowsxplogo.png', msg);
+	let w = new Window("alert", "c:/");
+	var alertms = w.content.querySelector(".alertspan");
+	alertms.innerHTML = msg;
 }
 
-// createAlert('This is a test error :) bye bye computer');

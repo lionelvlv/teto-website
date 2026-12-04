@@ -11,7 +11,8 @@
 // var validWords = fetchJSONData();  
 // console.log(validWords);
 
-widgetScripts['wordle'] = (widget) => { 
+let wordleScript = (w) => {
+	let widget = w.element;
 	var wordlerows = widget.querySelector(".wordle-rows"); 
 	var word = "apple"
 	const MAX_GUESSES = 6;
@@ -230,7 +231,6 @@ widgetScripts['wordle'] = (widget) => {
 		div.style.setProperty("background-color", "yellow");
 	}
 }
-
-
+registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 210, 300);
 
 

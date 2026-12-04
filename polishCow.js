@@ -1,10 +1,10 @@
-widgetScripts["polishcow"] = (widget) => {
+let polishcowScript = (w) => {
 	let currTime = 0;
-	let timerDiv = widget.querySelector(".timer");
+	let timerDiv = w.content.querySelector(".timer");
 	var audio = new Audio('./assets/music/polishcow.mp3');
 	audio.play();
 
-	widget.closeCallback = stopmusic;
+	w.closeCallBack = stopmusic;
 
 	function stopmusic() {
 		audio.pause();
@@ -19,4 +19,4 @@ widgetScripts["polishcow"] = (widget) => {
 	window.setInterval(updateTime, 1000);
 
 };
-console.log("Hi i made this not lionel");
+registerProgram("polishcow", polishcowScript, "polishcow", "assets/icons/polishcow.jpg", 500, 500);

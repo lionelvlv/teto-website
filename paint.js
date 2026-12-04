@@ -1,4 +1,5 @@
-widgetScripts["paint"] = (widget) => {
+let paintScript = (w) => {
+	let widget = w.element;
 	var redButton = widget.querySelector(".paint_red");
 	var greenButton = widget.querySelector(".paint_green");
 	var blueButton = widget.querySelector(".paint_blue");
@@ -39,3 +40,4 @@ widgetScripts["paint"] = (widget) => {
 					mousePos = mousePosNew;
 	}
 }
+registerProgram("paint", paintScript, "paint", "assets/icons/paint.png", 600, 400);

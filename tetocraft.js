@@ -1,5 +1,7 @@
-widgetScripts["tetocraft"] = (widget) => {
-	var c = widget.querySelector(".tetocraft_canvas");
+let tetocraftScript = (w) => {
+
+	
+	var c = w.element.querySelector(".tetocraft_canvas");
 	var gl = c.getContext("webgl");
 	if (!gl) {
 		alert("Your browser does not support WebGL.");
@@ -14,3 +16,5 @@ widgetScripts["tetocraft"] = (widget) => {
 	gl.clearColor(1, 0, 0, 1);
 	gl.clear(gl.COLOR_BUFFER_BIT);		
 };
+
+registerProgram("tetocraft", tetocraftScript, "tetocraft", "assets/icons/tetocraft.png");
