@@ -97,6 +97,26 @@ let notesScript = (w) => {
 				fileSystemSaveAs(thisPC);
 				break;
 
+			case "undo":
+				document.execCommand("undo");
+				break;
+
+			case "cut":
+				document.execCommand("cut");
+				break;
+
+			case "copy":
+				document.execCommand("copy");
+				break;
+
+			case "paste":
+				document.execCommand("paste");
+				break;
+				
+			case "delete":
+				document.execCommand("delete");
+				break;
+
 		}
 	}
 
