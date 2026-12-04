@@ -22,7 +22,7 @@
 							<span class ="widgetName">Widget</span>
 						</div>
 						<div class="barButtons">
-							<img src="assets/close.png" class="barButton" onclick="closeWidget(this);">
+							<img src="assets/close.png" class="barButton close" onclick="closeWidget(this);">
 							<img src="assets/fullscreen.png" class="barButton fullscreen" onclick="maximizeWidget(this);">
 							<img src="assets/restore.png"class="barButton restore" onclick="restore(this.parentNode.parentNode.parentNode.parentNode);">
 							<img src="assets/minimize.png" class="barButton minimize" onclick="minimizeWidget(this);">
@@ -124,7 +124,7 @@
 		</template>
 
 		<!-- Terminal -->
-		<template id="terminal2">
+		<template id="terminal">
 			<div class="widgetContent" style="background-color: black; overflow: auto;">
 				<div style = "margin:2px;">
 				<p class="terminalHistory" style="margin: 0; color:white;"></p>
@@ -245,6 +245,7 @@
 	</div>
 
 	<script src="widget.js"></script>
+	<script src="window.js"></script>
 	<script src="taskbar.js"></script>
 	<script src="filetree.js"></script>
 	<script src="desktopMananger.js"></script>

@@ -1,4 +1,6 @@
-widgetScripts["pear-box"] = (widget) => {
+//widgetScripts["pear-box"] = (widget) => {
+let pearScript = (w) => {
+	widget = w.element;
 	var widgetBox = widget.querySelector(".widgetContent");
 	var spawnButton = widget.querySelector(".pear-box_spawn");
 	var deleteButton = widget.querySelector(".pear-box_delete");
@@ -97,3 +99,5 @@ widgetScripts["pear-box"] = (widget) => {
 	  return Math.random() * (max - min) + min;
 	}
 }
+
+registerProgram("pear-box", pearScript, "pears", "assets/icons/pear.png");

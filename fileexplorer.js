@@ -1,5 +1,7 @@
 const FOLDER_ICON = "./assets/icons/folder.png";
-widgetScripts["file-explorer"] = (widget) => {
+//widgetScripts["file-explorer"] = (widget) => {
+let fileExplorerScript = (w) => {
+	let widget = w.element;
 	var fileExplorerBody = widget.querySelector(".file-explorer-body");
 	var actionBar = fileExplorerBody.querySelector(".action-bar");
 	var addressBar = fileExplorerBody.querySelector(".address-bar");
@@ -65,7 +67,12 @@ widgetScripts["file-explorer"] = (widget) => {
 				currElem.contextMenu[0].func = changeFileFunction;
 			} else {
 				currElem.className = "file selectable icon hasContextMenu";
-				currElem.addEventListener("dblclick", currValue);
+				if (currValue) {
+					currElem.addEventListener("dblclick", currValue);
+				}
+				else {
+					currElem.addEventListener("dblclick", () => {new Window(currFileNode.application, currFileNode.generateStrFilePath())});
+				}
 				currElem.contextMenu = contextMenuFactory(currFileNode);
 			}
 			currElem.appendChild(elemIcon);
@@ -158,4 +165,5 @@ widgetScripts["file-explorer"] = (widget) => {
 
 }
 
+registerProgram("file-explorer", fileExplorerScript, "file explorer", "assets/icons/folder.png");
 // makeWidget('file-explorer', 'file explorer', 500, 500, 0, 0, FOLDER_ICON);

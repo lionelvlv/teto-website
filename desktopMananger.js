@@ -1,12 +1,5 @@
 var widgetScripts = [];
 const programs = [
-    { 
-        name: 'pears',
-        image: "assets/icons/pear.png",
-        id: 'pear-box',
-        width: 500,
-        height: 500,
-    },
     {
         name: 'player',
         image: "assets/icons/player.png",
@@ -29,32 +22,11 @@ const programs = [
         image: "assets/icons/wordle.png", 
     },
     {
-        name: 'terminal',
-        id: 'terminal2',
-        width: 700,
-        height: 382,
-        image: "assets/icons/terminal.png",
-    },
-    {
-        name: 'Notepad',
-        id: 'notes',
-        width: 700,
-        height: 382,
-        image: "assets/icons/notes.png",
-    },
-    {
         name: 'tetocraft',
         id: 'tetocraft',
         width: 500,
         height: 500,
         image: "assets/icons/tetocraft.png", 
-    },
-    {
-        name: 'File Explorer',
-        id: 'file-explorer',
-        width: 500,
-        height: 500,
-        image: "assets/icons/folder.png",
     },
     {
         name: 'polish cow',
@@ -144,7 +116,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-var thisPC = new FileNode("C:");
+var thisPC = new FileNode("c:");
 var apps = thisPC.addChild("Apps");
 var desktopFolder = thisPC.addChild("Desktop");
 thisPC.addChild("Users");
@@ -155,6 +127,10 @@ apps.addChild("Games");
 for (let program of programs) {
 	desktopFolder.addChild(program.name, () => makeWidget(program.id, program.name, program.width, program.height, 100, 100, program.image), program.image);
 }
+desktopFolder.addChild("pears", null, "assets/icons/pear.png", "pear-box");
+desktopFolder.addChild("Notepad", null, "assets/icons/notes.png", "notes", "hello world");
+desktopFolder.addChild("terminal", null, "assets/icons/terminal.png", "terminal");
+desktopFolder.addChild("File Explorer", null, "assets/icons/folder.png", "file-explorer");
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");

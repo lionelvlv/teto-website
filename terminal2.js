@@ -1,4 +1,5 @@
-widgetScripts["terminal2"] = (widget) => {
+let terminalScript = (w) => {
+	let widget = w.element;
 	var terminalHistory = widget.querySelector(".terminalHistory");
 	var inputField = widget.querySelector(".terminalInput");
 	var previousCommands = [""];
@@ -68,4 +69,4 @@ widgetScripts["terminal2"] = (widget) => {
 		}
 	});
 };
-
+registerProgram("terminal", terminalScript, "terminal", "assets/icons/terminal.png");
