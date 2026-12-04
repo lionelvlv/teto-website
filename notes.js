@@ -40,6 +40,9 @@ widgetScripts["notes"] = (widget) => {
 	function fileSystemSaveAs(fs) {
 			while (true) {
 				var dir = prompt("Where do you wanna save this file?", "c:\\");
+				if (dir == null) {
+					return;
+				}
 				var fileNode = fs.parseYourMom(dir.substring(0, dir.lastIndexOf("\\")));
 				if (fileNode != null) {
 					break;
@@ -65,6 +68,19 @@ widgetScripts["notes"] = (widget) => {
 			let value =  () => {makeWidget("notes", filename, 500, 500, 100, 100, "assets/icons/notes.png", valuePayload)};
 			notefileNodeToUpdate.setValue(value);
 		}
+
+	function load() {
+		var dir = prompt("what file do you want to open? specify the path", "c:\\");
+		var currNode = thisPC.parseYourMom(dir);
+
+		if (!currNode) {
+			alert("your a bitch");
+			return;
+		}
+
+		currNode.value();
+		close(widget);
+	}
 // ############################################################### 
 	
 	function willHePerform(id) {
@@ -75,18 +91,16 @@ widgetScripts["notes"] = (widget) => {
 					createAlert("You have unsaved changes!");
 					return;
 				}
-				console.log("new note");
 				updateName("Untitled", widget);
 				noteText.value = "";
+				notefilePath = undefined;
 				break;
 
 			case "open":
-				console.log("open");
+				load();
 				break;
 
 			case "save":
-				// this counts ANY file in the filetree with the same NAME as the same
-				// FIXME: this is wrong, needs to account for dir as well
 				if (notefilePath) {
 					let node = thisPC.parseYourMom(notefilePath);
 					fileSystemSave(node, noteName);

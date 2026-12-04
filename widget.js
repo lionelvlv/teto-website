@@ -5,7 +5,10 @@ function widgetFromButton(e) {
 
 function closeWidget(e) {
 		var widget = widgetFromButton(e);
+		close(widget);
+}
 
+function close(widget) {
 		if ("closeCallback" in widget) {
 			widget.closeCallback();
 		}
