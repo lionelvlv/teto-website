@@ -20,9 +20,9 @@ widgetScripts["file-explorer"] = (widget) => {
 	
 	generateDropdown("File", ["Open", "New", "Create Shortcut", "Delete", "Rename", "Properties", "Close"], widget);
 	generateDropdown("Edit", ["Undo", "Cut", "Copy", "Paste", "Paste Shortcut"], widget);
-	generateDropdown("View", [], widget);
-	generateDropdown("Tools", [], widget);
-	generateDropdown("Help", [], widget);
+	// generateDropdown("View", [], widget);
+	// generateDropdown("Tools", [], widget);
+	// generateDropdown("Help", [], widget);
 
 	fileExplorerBody.contextMenu = [ {name: "Create Folder", func: ()=> folderHistory[fileIndex].addChild(prompt("Folder Name?"))} ];	
   
@@ -148,10 +148,25 @@ widgetScripts["file-explorer"] = (widget) => {
 		id = id.toLowerCase();
 		switch(id) {
 			case "open":
-				console.log("open");
+				let dir = prompt("What did you want to open? specify the path", "c:\\");
+				if (dir == null) {
+					return;
+				}
+				let openFileNode = thisPC.parseYourMom(dir);
+				if (!openFileNode) {
+					alert("no file found!");
+					return;
+				}
+				if (!openFileNode.isFolder) {
+					openFileNode.value();
+					close(widget);
+				} else {
+					updateFileIndex(openFileNode);
+					renderFolders(openFileNode);
+				}
 				break;
 			case "new":
-				console.log("new");
+				folderHistory[fileIndex].addChild(prompt("Folder Name?"))
 				break;
 		}
 	}
