@@ -205,5 +205,4 @@ let fileExplorerScript = (w) => {
 
 }
 
-registerProgram("file-explorer", fileExplorerScript, "file explorer", "assets/icons/folder.png");
-// makeWidget('file-explorer', 'file explorer', 500, 500, 0, 0, FOLDER_ICON);
+registerProgram("file-explorer", fileExplorerScript, "file explorer", "assets/icons/folder.png", 1000, 600);

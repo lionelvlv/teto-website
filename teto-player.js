@@ -6,7 +6,8 @@
 // volume slider
 
 // https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement
-widgetScripts["player"] = (widget) => {
+let playerScript = (w) => {
+	let widget = w.element;
 	var albumArt = widget.querySelector(".player_albumArt");
 	
 	var songText = widget.querySelector(".player_songText");
@@ -140,3 +141,4 @@ widgetScripts["player"] = (widget) => {
 	    currSong.audio.volume = this.value / 100;
 	}
 }
+registerProgram("player", playerScript, "player", "assets/icons/player.png", 200, 300);

@@ -1,48 +1,4 @@
 var widgetScripts = [];
-const programs = [
-    {
-        name: 'player',
-        image: "assets/icons/player.png",
-        id: 'player', 
-        width: 500,
-        height: 500,
-    },
-    {
-        name: 'paint',
-        id: 'paint',
-        width: 500,
-        height: 500,
-        image: "assets/icons/paint.png",
-    },
-    {
-        name: 'wordle',
-        id: 'wordle',
-        width: 212.5,
-        height: 300,
-        image: "assets/icons/wordle.png", 
-    },
-    {
-        name: 'tetocraft',
-        id: 'tetocraft',
-        width: 500,
-        height: 500,
-        image: "assets/icons/tetocraft.png", 
-    },
-    {
-        name: 'polish cow',
-        id: 'polishcow',
-        width: 500,
-        height: 500,
-        image: "assets/icons/polishcow.jpg",
-    },
-    {
-        name: 'Steam',
-        id: 'steam',
-        width: 500,
-        height: 500,
-        image: "assets/icons/steamlogo.png",
-    }
-]
 var widgetHistory = []; 
 var widgetTemplate = document.getElementById("widgetTemplate");
 var desktop = document.getElementById("desktop");
@@ -124,12 +80,15 @@ thisPC.addChild("Program Files");
 apps.addChild("System");
 apps.addChild("Games");
 
-for (let program of programs) {
-	desktopFolder.addChild(program.name, () => makeWidget(program.id, program.name, program.width, program.height, 100, 100, program.image), program.image);
-}
-desktopFolder.addChild("pears", null, "assets/icons/pear.png", "pear-box");
-desktopFolder.addChild("Notepad", null, "assets/icons/notes.png", "notes", "hello world");
-desktopFolder.addChild("terminal", null, "assets/icons/terminal.png", "terminal");
+desktopFolder.addChild("Paint", null, "assets/icons/paint.png", "paint");
+desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
+desktopFolder.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
+desktopFolder.addChild("Terminal", null, "assets/icons/terminal.png", "terminal");
+desktopFolder.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
+desktopFolder.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
+desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
+desktopFolder.addChild("Player", null, "assets/icons/player.png", "player");
+desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "Hello welcome to Teto OS!");
 desktopFolder.addChild("File Explorer", null, "assets/icons/folder.png", "file-explorer");
 
 let startmenuleft = document.getElementById("startmenuleft");
@@ -137,17 +96,17 @@ let startmenuIcon = document.getElementById("startMenuIconTemplate");
 // FIXME wtf is this line bro
 let startmenuPrograms = ["c:\\Desktop\\Notepad", "c:\\Desktop\\terminal", "c:\\Desktop\\paint", "c:\\Desktop\\File Explorer"]
 for (let smp of startmenuPrograms) {
-	let node = thisPC.parseYourMom(smp);
-
-	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
-	smIcon.querySelector(".startMenuIconImg").src = node.icon;
-	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
-	smIcon.onclick = () => {
-		unselect();
-		node.value(); 
-	};
-	// console.log(smIcon);
-	startmenuleft.prepend(smIcon);	
+//	let node = thisPC.parseYourMom(smp);
+//
+//	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
+//	smIcon.querySelector(".startMenuIconImg").src = node.icon;
+//	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
+//	smIcon.onclick = () => {
+//		unselect();
+//		node.value(); 
+//	};
+//	// console.log(smIcon);
+//	startmenuleft.prepend(smIcon);	
 }	
 
 function contextMenuFactory(node) {

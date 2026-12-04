@@ -123,4 +123,4 @@ let notesScript = (w) => {
 	}
 
 }
-registerProgram("notes", notesScript, DEFAULT, "assets/icons/notes.png");
+registerProgram("notes", notesScript, DEFAULT, "assets/icons/notes.png", 500, 300);

@@ -1,5 +1,5 @@
-var programRegistry = []
-function registerProgram(id, script, title, icon, w = 600, h = 300, x = 100, y = 100) {
+var programRegistry = {};
+function registerProgram(id, script, title, icon, w = 500, h = 500, x = 100, y = 100) {
 	programRegistry[id] = { id: id,
 							script: script,
 							title: title,
@@ -20,9 +20,12 @@ class Window {
 		this._content = this.element.querySelector(".widgetContent");
 		this._title = reg.title;
 		this._filepath = filepath;
-		this.closeCallBack = undefined;
-
-		programRegistry[id].script(this); 
+		this._closeCallBack = undefined;
+		
+		let script = programRegistry[id].script;
+		if (script) {
+			script(this);
+		} 
 	}
 	
 	set title(t) {
@@ -43,18 +46,22 @@ class Window {
 	get filepath() {
 		return this._filepath;
 	}
-
+	
+	set closeCallBack(f) {
+		this.element.closeCallback = f;
+	}
+	
 	disableTitleBarButton(b) {
 		var button;
-		switch (button) {
+		switch (b) {
 			case "close":
-				button = querySelector(".close");
+				button = this.element.querySelector(".close");
 				break;
 			case "maximize":
-				button = querySelector(".fullscreen");
+				button = this.element.querySelector(".fullscreen");
 				break;
 			case "minimize":
-				button = querySelector(".minimize");
+				button = this.element.querySelector(".minimize");
 				break;
 		}
 		button.style.display = "none";
@@ -62,11 +69,6 @@ class Window {
 	
 	
 	close() {
-		if (this.closeCallBack) {
-			this.closeCallBack();
-		}
 		close(this.element);
 	}
-
-	
 }
