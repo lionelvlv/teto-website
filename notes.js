@@ -1,8 +1,10 @@
 //widgetScripts["notes"] = (widget) => {
 const DEFAULT = "Untitled";
 let notesScript = (w) => {
+	var tempnode = getFileFromPath(w.filepath); 
 	var noteText = w.element.querySelector(".noteText");
-	noteText.value = getFileFromPath(w.filepath).data; 
+	noteText.value = tempnode.data; 
+	w.title = tempnode.key;
 	var workingFile = w.filepath;	
 
 	function build() {
@@ -59,7 +61,7 @@ let notesScript = (w) => {
 		var currNode = thisPC.parseYourMom(dir);
 
 		if (!currNode) {
-			alert("your a bitch");
+			alert("file not found");
 			return;
 		}
 		noteText.value = currNode.data;
