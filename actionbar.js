@@ -2,9 +2,9 @@ class ActionBar {
 	constructor(parentElem, funcExec) {
 		this._histIndex = 0;
 		this._histList = [];
+		this.funcExec = funcExec;
 		this.element = this.initActionBar(parentElem);
-		let btnList = this.initBtns(this._histList, funcExec, this.element);
-		console.log(btnList);
+		let btnList = this.initBtns();
 		this.backBtn = btnList[1];
 		this.fwdBtn = btnList[0];
 	}
@@ -21,17 +21,17 @@ class ActionBar {
 		return this._histList;
 	}
 
-	updateHistIndex(elementToTrack, btnPress=false, btn=null, histList=this.histList) {
+	updateHistIndex(elementToTrack, btnPress=false, btn=null) {
 		if (!btnPress) { 
-			histList = histList.slice(0, this.histIndex + 1);
-			histList.push(elementToTrack);
-			this.histIndex++;
+			this._histList = this.histList.slice(0, this.histIndex + 1);
+			this._histList.push(elementToTrack);
+			this._histIndex++;
 		// backward
 		} else if (btnPress && btn == this.backBtn) {
-			this.histIndex--;
+			this._histIndex--;
 		//forward
 		} else if (btnPress && btn == this.fwdBtn) {
-			this.histIndex++;
+			this._histIndex++;
 		}
 		if (this.histIndex == 0) {
 			this.backBtn.querySelector(".back-btn-img").classList.add("disabled");
@@ -53,7 +53,7 @@ class ActionBar {
 	}
 
 
-	initBtns(histList, funcExec, actionBar) {
+	initBtns() {
 		let fwdBtn = document.createElement("div");
 		fwdBtn.className = "fwd-btn";
 		let fwdBtnImg = document.createElement("img");
@@ -70,28 +70,29 @@ class ActionBar {
 		let backSpan = document.createElement("span");
 		backSpan.innerHTML = "Back";
 		backBtn.appendChild(backSpan);
-
-		backBtn.addEventListener("click", backButton);
-		function backButton() {
+	  backBtn.addEventListener("click",() => { this.backButton()});
+		fwdBtn.addEventListener("click", () => {this.fwdButton()});
+		this.element.appendChild(backBtn);
+		this.element.appendChild(fwdBtn);
+		return [fwdBtn, backBtn];
+	}
+		
+		backButton() {
 			if (this.histList.length <= 0 || this.histIndex == 0) {
 				return;
 		}
-			this.updateHistIndex(null, true, backBtn);
-			let elementToTrack = histList[this.histIndex];
-			funcExec(elementToTrack);
+			this.updateHistIndex(null, true, this.backBtn);
+			let elementToTrack = this.histList[this.histIndex];
+			this.funcExec(elementToTrack);
 		}
 
-		fwdBtn.addEventListener("click", fwdButton);
-		function fwdButton() {
+		
+		fwdButton() {
 			if (this.histList.length <= 0 || (this.histIndex == this.histList.length - 1)) {
 				return;
 			}
-			this.updateHistIndex(null, true, fwdBtn);
-			let elementToTrack = histList[this.histIndex];
-			funcExec(elementToTrack);
+			this.updateHistIndex(null, true, this.fwdBtn);
+			let elementToTrack = this.histList[this.histIndex];
+			this.funcExec(elementToTrack);
 		}
-		actionBar.appendChild(backBtn);
-		actionBar.appendChild(fwdBtn);
-		return {fwdBtn, backBtn};
-	}
 }
