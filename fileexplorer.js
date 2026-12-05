@@ -8,16 +8,21 @@ let fileExplorerScript = (w) => {
 	}
 	let widget = w.element;
 	var fileExplorerBody = widget.querySelector(".file-explorer-body");
-	var actionBar = fileExplorerBody.querySelector(".action-bar");
+	var actionBar = new ActionBar(w.content, changeFolders);
+	var folderHistory = actionBar.histList;
+	var startElem = getFileFromPath(startFile);
+	var fileIndex = actionBar.histIndex;
+	folderHistory.push(startElem);
 	var addressBar = fileExplorerBody.querySelector(".address-bar");
 	var main = fileExplorerBody.querySelector(".main");
 	var folders = main.querySelector(".folders")
 	var sidebar = main.querySelector(".sidebar");
 	var footer = fileExplorerBody.querySelector(".footer");
-	var folderHistory = [getFileFromPath(startFile)];
-	var backBtn = actionBar.querySelector(".back-btn"); 
-	var fwdBtn = actionBar.querySelector(".fwd-btn"); 
-	var fileIndex = 0;
+
+	// var actionBar = fileExplorerBody.querySelector(".action-bar");
+	// var backBtn = actionBar.querySelector(".back-btn"); 
+	// var fwdBtn = actionBar.querySelector(".fwd-btn"); 
+	// var fileIndex = 0;
 	var lastSavedAddress;
 
 	var previousCallback;	
@@ -73,7 +78,7 @@ let fileExplorerScript = (w) => {
 			elemIcon.src = currFileNode.icon;
 			if (currFileNode.isFolder()) {
 				currElem.className = "folder selectable icon hasContextMenu";
-				let changeFileFunction =  () => { updateFileIndex(currFileNode); changeFolders(currFileNode); };
+				let changeFileFunction =  () => { actionBar.updateHistIndex(currFileNode); changeFolders(currFileNode); };
 				currElem.addEventListener("dblclick", changeFileFunction);
 				currElem.contextMenu = contextMenuFactory(currFileNode);
 				currElem.contextMenu[0].func = changeFileFunction;
@@ -90,50 +95,50 @@ let fileExplorerScript = (w) => {
 		updateAddressBar(fileNode);
 }
 
-	function updateFileIndex(fileNode, btnPress=false, btn=null) {
-		if (!btnPress) { 
-			folderHistory = folderHistory.slice(0, fileIndex + 1);
-			folderHistory.push(fileNode);
-			fileIndex++;
-		// backward
-		} else if (btnPress && btn == backBtn) {
-			fileIndex--;
-		//forward
-		} else if (btnPress && btn == fwdBtn) {
-			fileIndex++;
-		}
+	//function updateFileIndex(fileNode, btnPress=false, btn=null) {
+	//	if (!btnPress) { 
+	//		folderHistory = folderHistory.slice(0, fileIndex + 1);
+	//		folderHistory.push(fileNode);
+	//		fileIndex++;
+	//	// backward
+	//	} else if (btnPress && btn == backBtn) {
+	//		fileIndex--;
+	//	//forward
+	//	} else if (btnPress && btn == fwdBtn) {
+	//		fileIndex++;
+	//	}
 
-		if (fileIndex == 0) {
-			backBtn.querySelector(".back-btn-img").classList.add("disabled");
-		} else {
-			backBtn.querySelector(".back-btn-img").classList.remove("disabled");
-		}
-		if (fileIndex == folderHistory.length - 1) {
-			fwdBtn.querySelector(".fwd-btn-img").classList.add("disabled");
-		} else {
-			fwdBtn.querySelector(".fwd-btn-img").classList.remove("disabled");
-		}
-	}
+	//	if (fileIndex == 0) {
+	//		backBtn.querySelector(".back-btn-img").classList.add("disabled");
+	//	} else {
+	//		backBtn.querySelector(".back-btn-img").classList.remove("disabled");
+	//	}
+	//	if (fileIndex == folderHistory.length - 1) {
+	//		fwdBtn.querySelector(".fwd-btn-img").classList.add("disabled");
+	//	} else {
+	//		fwdBtn.querySelector(".fwd-btn-img").classList.remove("disabled");
+	//	}
+	//}
 
-	backBtn.addEventListener("click", () => backButton());
-	function backButton() {
-		if (folderHistory.length <= 0 || fileIndex == 0) {
-			return;
-		}
-		updateFileIndex(null, true, backBtn);
-		let currfileNode = folderHistory[fileIndex];
-		changeFolders(currfileNode);
-	}
+	//backBtn.addEventListener("click", () => backButton());
+	//function backButton() {
+	//	if (folderHistory.length <= 0 || fileIndex == 0) {
+	//		return;
+	//	}
+	//	updateFileIndex(null, true, backBtn);
+	//	let currfileNode = folderHistory[fileIndex];
+	//	changeFolders(currfileNode);
+	//}
 
-	fwdBtn.addEventListener("click", fwdButton);
-	function fwdButton() {
-		if (folderHistory.length <= 0 || (fileIndex == folderHistory.length - 1)) {
-			return;
-		}
-		updateFileIndex(null, true, fwdBtn);
-		let currfileNode = folderHistory[fileIndex];
-		changeFolders(currfileNode);
-	}
+	//fwdBtn.addEventListener("click", fwdButton);
+	//function fwdButton() {
+	//	if (folderHistory.length <= 0 || (fileIndex == folderHistory.length - 1)) {
+	//		return;
+	//	}
+	//	updateFileIndex(null, true, fwdBtn);
+	//	let currfileNode = folderHistory[fileIndex];
+	//	changeFolders(currfileNode);
+	//}
 	function updateAddressBar(fileNode) {
 		let string = fileNode.key;
 		let temp = fileNode.parent;
