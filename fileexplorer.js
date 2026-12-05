@@ -9,11 +9,9 @@ let fileExplorerScript = (w) => {
 	let widget = w.element;
 	var fileExplorerBody = widget.querySelector(".file-explorer-body");
 
-	var actionBar = new ActionBar(w.content, changeFolders);
-	var folderHistory = actionBar.histList;
-	var startElem = getFileFromPath(startFile);
-	var fileIndex = actionBar.histIndex;
-	folderHistory.push(startElem);
+	var currentNodeOpened = getFileFromPath(startFile) 
+	var actionBar = new ActionBar(w.content, changeFolders, currentNodeOpened);
+	console.log(actionBar.histIndex, actionBar.histList);
 
 	var addressBar = fileExplorerBody.querySelector(".address-bar");
 	var main = fileExplorerBody.querySelector(".main");
@@ -34,7 +32,7 @@ let fileExplorerScript = (w) => {
 	// generateDropdown("Tools", [], widget);
 	// generateDropdown("Help", [], widget);
 
-	fileExplorerBody.contextMenu = [ {name: "Create Folder", func: ()=> folderHistory[fileIndex].addChild(prompt("Folder Name?"))} ];	
+	fileExplorerBody.contextMenu = [ {name: "Create Folder", func: ()=> widget.willHePerform("new") } ];	
   
 	addressBar.querySelector(".address-text").addEventListener("change", addressBarQuery);
 
@@ -113,10 +111,12 @@ let fileExplorerScript = (w) => {
 			addressBar.querySelector(".address-text").value = lastSavedAddress;
 			return;
 		}
-		updateFileIndex(node);
+		actionBar.pushHistory(node);
 		changeFolders(node);
 	}
-// for dropdowns
+
+
+	// for dropdowns
 	function willHePerform(id) {
 		id = id.toLowerCase();
 		switch(id) {
@@ -131,16 +131,16 @@ let fileExplorerScript = (w) => {
 					return;
 				}
 				if (!openFileNode.isFolder()) {
-					// new Window(openFileNode.application, dir);
 					openFileNode.open();
 				} else {
-					updateFileIndex(openFileNode);
 					renderFolders(openFileNode);
+					actionBar.pushHistory(openFileNode);
 				}
 				break;
 
 			case "new":
-				folderHistory[fileIndex].addChild(prompt("Folder Name?"))
+				currentNodeOpened = actionBar.getRecentElem();
+				currentNodeOpened.addChild(prompt("Folder Name?"));
 				break;
 
 			case "delete":

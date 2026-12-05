@@ -1,7 +1,7 @@
 class ActionBar {
-	constructor(parentElem, funcExec) {
+	constructor(parentElem, funcExec, first=null) {
 		this._histIndex = 0;
-		this._histList = [];
+		this._histList = [first];
 		this.funcExec = funcExec;
 		this.element = this.initActionBar(parentElem);
 		let btnList = this.initBtns();
@@ -19,6 +19,10 @@ class ActionBar {
 
 	get histList() {
 		return this._histList;
+	}
+
+	pushHistory(elem) {
+		this.updateHistIndex(elem);
 	}
 
 	updateHistIndex(elementToTrack, btnPress=false, btn=null) {
@@ -52,6 +56,9 @@ class ActionBar {
 		return actionbar;
 	}
 
+	getRecentElem() {
+		return this.histList[this.histIndex];
+	}
 
 	initBtns() {
 		let fwdBtn = document.createElement("div");
