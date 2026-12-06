@@ -18,6 +18,7 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 	widget.data = data;
 	desktop.appendChild(widget);
 
+	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 	widget.style.width = w + "px";
 	widget.style.height = h + "px";
 	widget.style.left = x + "px";

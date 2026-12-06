@@ -68,7 +68,7 @@ var dragData = {
 	dragRight: false,
 	dragBottom: false,
 };
-
+let lastWidgetIndex = 0;
 
 function titleBarDrag(e, widget) {
 	// The buttons also have click listeners. This avoids a double invocation of restore. 
@@ -79,8 +79,8 @@ function titleBarDrag(e, widget) {
 	let contentMask = widget.querySelector(".contentMask");
 	contentMask.style.display="block";
 
-	widget.parentNode.appendChild(widget); // bring to foreground;
-
+//	widget.parentNode.appendChild(widget); // bring to foreground;
+	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 	// Restore to previous dimensions when dragged while maximized.
 	if (widget.classList.contains("maximized")) {
 			var rs = widget.restoreState;
