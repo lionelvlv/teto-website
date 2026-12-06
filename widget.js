@@ -156,8 +156,8 @@ function over(e, widget) {
 			widget.style.cursor = "ne-resize";
 		}
 	}
-	
 }
+
 function updateName(name, widget) {
 	updateTaskBar(widget, name);
 	var titleElement = widget.querySelector(".widgetName");
@@ -165,7 +165,8 @@ function updateName(name, widget) {
 }
 
 function click(event, widget) {
-//	widget.parentNode.appendChild(widget); // bring to foreground;
+	//widget.parentNode.appendChild(widget); // bring to foreground;
+	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 }
 
 function frameBufferGlitch(widget) {
