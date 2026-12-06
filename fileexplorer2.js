@@ -35,6 +35,10 @@ let fe2Script = (w) => {
 			oldNode.removeCallBack(callBack);
 		}
 		let node = getFileFromPath(newPath);
+		if (!node) {
+			createAlert("folder no longer exists");
+			return false;
+		}
 		callBack = () => {renderDirectory(node)}; 
 		node.addCallBack(callBack);
 	
@@ -52,6 +56,7 @@ let fe2Script = (w) => {
 		}
 
 		renderDirectory(node);
+		return true;
 	}
 		
 	function renderDirectory(folder) {	
@@ -170,7 +175,9 @@ class BackForwardBehavior {
 	fwdBtnPress() {
 		if (this.index != this.history.length - 1) {
 			this.index++;	
-			this.locationChange(this.history[this.index]);
+			if (!this.locationChange(this.history[this.index])) {
+				this.index--;
+			}
 		}
 		this.updateButtons();
 	}
@@ -178,7 +185,9 @@ class BackForwardBehavior {
 	bckBtnPress() {
 		if (this.index != 0) {
 			this.index--;	
-			this.locationChange(this.history[this.index]);
+			if (!this.locationChange(this.history[this.index])) {
+				this.index++;
+			}
 		}
 		this.updateButtons();
 	}
