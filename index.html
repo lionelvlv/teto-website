@@ -34,6 +34,7 @@
 					</div> 
 				</div>
 				<div class="widgetBox">
+					<div class = "contentMask" style="width:100%; height:100%; background-color: #00000000; position:absolute; top:0; left:0; display:none;"></div> 
 					<div class ="dropdown-container">
 					</div>
 				</div>
@@ -181,6 +182,12 @@
 				<p class="terminalHistory" style="margin: 0; color:white;"></p>
 				<input class="terminalInput" type="text" style="padding:0; background-color: black; color:white; border-width: 0; outline:none; font-size: 16px; width: 100%;"> </input>
 				<div/>
+			</div>
+		</template>
+		<!-- Internet Explorer -->
+		<template id="internetexplorer">
+			<div class="widgetContent">
+				<iframe src="https://en.wikipedia.org/wiki/Kasane_Teto" style="width:100%; height:100%"></iframe>
 			</div>
 		</template>
 
@@ -374,6 +381,7 @@
 	<script src="desktopMananger.js"></script>
 	<script src="selection.js"></script>
 	<script src="fileexplorer.js"></script>
+	<script src="internetexplorer.js"></script>
 	<script src="fileexplorer2.js"></script>
 	<script src="paint.js"></script>
 	<script src="teto-player.js"></script>

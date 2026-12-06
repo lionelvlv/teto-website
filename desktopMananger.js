@@ -55,6 +55,10 @@ function mouseDown(ev) {
 }
 
 function mouseUp(ev) {
+	if (dragData.selected) {
+		let contentMask = dragData.selected.querySelector(".contentMask");
+		contentMask.style.display="none";
+	}
 	dragData.selected = null;
 	document.body.style.cursor = "initial";
 	mouseState = "up";
@@ -96,7 +100,7 @@ desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polish
 desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
 desktopFolder.addChild("2048", () => {createAlert("Not Implemented!")}, "./assets/icons/2048logo.png", null);
 desktopFolder.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
-desktopFolder.addChild("Internet Explorer", () => {createAlert("Not Implemented!")}, "./assets/icons/Internet Explorer 6.png", null);
+desktopFolder.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer");
 desktopFolder.addChild("Solitare", () => {createAlert("Not Implemented!")}, "./assets/icons/Solitaire.png", null);
 desktopFolder.addChild("Minesweeper", () => {createAlert("Not Implemented!")}, "./assets/icons/Minesweeper.png", null);
 desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./assets/icons/tetris.png", null);

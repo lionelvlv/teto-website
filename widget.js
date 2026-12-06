@@ -76,6 +76,9 @@ function titleBarDrag(e, widget) {
 		return;
 	}
 
+	let contentMask = widget.querySelector(".contentMask");
+	contentMask.style.display="block";
+
 	widget.parentNode.appendChild(widget); // bring to foreground;
 
 	// Restore to previous dimensions when dragged while maximized.
@@ -102,6 +105,7 @@ function drag(e, widget) {
 	dragData.dragLeft = false;
 	dragData.dragRight = false;
 	dragData.dragBottom = false;
+
 	if (e.target.closest(".widgetBar")) {
 		dragData.dragTitle = true;
 		titleBarDrag(e, widget);
@@ -114,6 +118,10 @@ function drag(e, widget) {
 	}
 	if (dragData.clickY > widget.offsetHeight - 20) {
 		dragData.dragBottom = true;
+	}
+	if (dragData.dragLeft || dragData.dragRight || dragData.dragUp) {
+		let contentMask = widget.querySelector(".contentMask");
+		contentMask.style.display="block";
 	}
 }
 function over(e, widget) {
