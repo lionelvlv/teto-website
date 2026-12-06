@@ -101,12 +101,12 @@ desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polish
 desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
 desktopFolder.addChild("2048", () => {createAlert("Not Implemented!")}, "./assets/icons/2048logo.png", null);
 desktopFolder.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
-desktopFolder.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer");
+desktopFolder.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer", "https://en.wikipedia.org/wiki/Kasane_Teto");
 desktopFolder.addChild("Solitare", () => {createAlert("Not Implemented!")}, "./assets/icons/Solitaire.png", null);
 desktopFolder.addChild("Minesweeper", () => {createAlert("Not Implemented!")}, "./assets/icons/Minesweeper.png", null);
 desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./assets/icons/tetris.png", null);
 
-desktopFolder.addChild("test.html", () => {createAlert("Not Implemented!")}, "./assets/icons/HTML.png", null);
+desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
 desktopFolder.addChild("test.gif", () => {createAlert("Not Implemented!")}, "./assets/icons/GIF.png", null);
 desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./assets/icons/JPG.png", null);
 
