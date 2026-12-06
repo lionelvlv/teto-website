@@ -59,6 +59,8 @@ function mouseUp(ev) {
 	if (dragData.selected) {
 		let contentMask = dragData.selected.querySelector(".contentMask");
 		contentMask.style.display="none";
+		let desktopMark = document.getElementById("contentMask");
+		desktopMark.style.display="none";
 	}
 	dragData.selected = null;
 	document.body.style.cursor = "initial";
