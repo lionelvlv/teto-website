@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="stylesheet" href="widget.css">
+	<link rel="stylesheet" href="taskbar.css">
+	<link rel="stylesheet" href="desktop.css">
+	<link rel="stylesheet" href="folders.css">
+	<link rel="stylesheet" href="alert.css">
+	<link rel="stylesheet" href="calculator.css">
+	<link rel="stylesheet" href="actionBar.css">
+	
+
+	<title>Teto OS</title>
+</head>
+
+<body>
+	<div id="contextMenu" class="dropdown-content"></div>
+	<div id ="desktop">
+		<template id="widgetTemplate">
+			<div class="widget selectable" style="left: 80px; top: 20px; width: 250px; height: 250px;"> 
+				<div class="widgetUI"> 
+					<div class="widgetBar">
+						<div style="flex-grow:1; display:flex; flex-direction: row; align-items: center; gap: 5px; margin-left: 5px;">
+							<img height="15px">
+							<span class ="widgetName">Widget</span>
+						</div>
+						<div class="barButtons">
+							<img src="assets/close.png" class="barButton close" onclick="closeWidget(this);">
+							<img src="assets/fullscreen.png" class="barButton fullscreen" onclick="maximizeWidget(this);">
+							<img src="assets/restore.png"class="barButton restore" onclick="restore(this.parentNode.parentNode.parentNode.parentNode);">
+							<img src="assets/minimize.png" class="barButton minimize" onclick="minimizeWidget(this);">
+						</div>
+					</div> 
+				</div>
+				<div class="widgetBox">
+					<div class = "contentMask" style="width:100%; height:100%; background-color: #00000000; position:absolute; top:0; left:0; display:none;"></div> 
+					<div class ="dropdown-container">
+					</div>
+				</div>
+			</div>
+		</template>
+
+		<div style="height:100%;" class ="iconContainer"></div>
+
+		<!-- Player -->
+		<template id = "player">
+			<div class="widgetContent">
+				<img src="assets/art/album/TETODEOGOALBUMART.jpg" alt="album art" class="player_albumArt" style="visibility:hidden">
+				<p class="player_songText">no song playing :(</p>
+	  				<button type="button" class="player_playbutton">play</button>
+	  				<button type="button" class="player_stopbutton">stop</button>
+	  				<button type="button" class="player_nextbutton">next</button>
+	  				<button type="button" class="player_prevbutton">prev</button>
+				<div class="player_timetext">
+					<p class="player_trackTimetext">0:00</p> 
+					<p>/</p>
+					<p class="player_totalDuration">0:00</p>
+				</div>
+				<input type="range" value="0" class="slider player_seeker">
+				<input min="0" max="100" type="range" value="100" class="slider player_volumeSlider">
+			</div>
+		</template>
+
+		<!-- Alert -->
+		<template id="alert">
+			<div class="widgetContent" style="width:562px; height: 131px;">
+				<div class="alertbox">
+					<img class="alertIcon">
+					<span class="alertspan"></span>
+				</div>
+				<div class="drawer">
+				</div>
+			</div>
+		</template>
+
+		<!-- Steam -->
+		<template id="steam">
+			<div class="widgetContent" style="background-color: white; display:flex; align-items: center; flex-direction: column; justify-content: center;">
+				<img class="steamMachine" style="width: 256px; height: 256px; " src="./assets/art/steam.jpg">
+			</div>
+		</template>
+
+		<!-- Cow -->
+		<template id="polishcow">
+			<div class="widgetContent" style="background-color: white; display:flex; align-items: center; flex-direction: column;">
+				<img class="polishCow" style="width: 256px; height: 256px;" src="https://media.tenor.com/FY-Gu9lp8lUAAAAj/dancing-polish.gif">
+				<span>You've been here for...</span>
+				<div class="timer"></div>
+			</div>
+		</template>
+		
+		<!-- Demo -->
+		<template id="demo">
+			<div class="widgetContent">
+				<p>Demo text! I am WIDGET!</p>
+			</div>
+		</template>
+		
+		<!-- Teto craft -->
+		<template id="tetocraft">
+			<div class="widgetContent">
+				<canvas class="tetocraft_canvas" width="500" height="500"></canvas>	
+			</div>
+		</template>
+		
+		<!-- Notes -->
+		<template id="notes">
+			<div class="widgetContent">
+				<textarea class="noteText" spellcheck="false" style="width:100%; height:100%; overflow:none; outline: none;"></textarea>
+			</div>
+		</template>
+		
+		<!-- Pear box -->
+		<template id="pear-box">
+			<div class="widgetContent pear-box_content">
+				<button class="pear-box_spawn">pear</button>
+				<button class="pear-box_delete">delete</button>
+				<input type="range" class="pear-box_slider" min="1" max="1000", value="1">
+			</div>
+		</template>
+
+		<!-- Worldle -->
+		<template id="wordle">
+			<div class="widgetContent">
+				<div class="wordle-rows">
+				</div>
+			</div>
+		</template>
+
+		<template id="calculator">
+			<div class="widgetContent calculator">
+				<div class="dropdownContainer"></div>
+				<textarea class="numberOutput"></textarea>
+				<div class="buttonGrid">
+					<div class="row">
+						<button class="backspace">Backspace</button>
+						<button class="CE">CE</button>
+						<button class="C">C</button>
+					</div>
+
+					<div class="row">
+						<button class="7">7</button>
+						<button class="8">8</button>
+						<button class="9">9</button>
+						<button class="/">/</button>
+						<button class="sqrt">sqrt</button>
+					</div>
+
+					<div class="row">
+						<button class="4">4</button>
+						<button class="5">5</button>
+						<button class="6">6</button>
+						<button class="*">*</button>
+						<button class="%">%</button>
+					</div>
+
+					<div class="row">
+						<button class="1">1</button>
+						<button class="2">2</button>
+						<button class="3">3</button>
+						<button class="-">-</button>
+						<button class="1/x">1/x</button>
+					</div>
+
+					<div class="row">
+						<button class="0">0</button>
+						<button class="+/-">+/-</button>
+						<button class=".">.</button>
+						<button class="+">+</button>
+						<button class="=">=</button>
+					</div>
+
+				</div>
+			</div>
+		</template>
+
+		<!-- Terminal -->
+		<template id="terminal">
+			<div class="widgetContent" style="background-color: black; overflow: auto;">
+				<div style = "margin:2px;">
+				<p class="terminalHistory" style="margin: 0; color:white;"></p>
+				<input class="terminalInput" type="text" style="padding:0; background-color: black; color:white; border-width: 0; outline:none; font-size: 16px; width: 100%;"> </input>
+				<div/>
+			</div>
+		</template>
+
+		<!-- Internet Explorer -->
+		<template id="internetexplorer">
+			<div class="widgetContent">
+				<iframe class ="internetexplorer-Iframe" src="https://en.wikipedia.org/wiki/Kasane_Teto" style="width:100%; height:100%"></iframe>
+			</div>
+		</template>
+
+		<!-- Paint -->
+		<template id="paint">
+			<div class="widgetContent">
+				<button style="background-color:red; height: 20px; width: 20px;"  class="paint_red"> </button>
+				<button style="background-color:blue; height: 20px; width: 20px;" class="paint_blue"> </button>
+				<button style="background-color:green; height: 20px; width: 20px;"class="paint_green"> </button>
+				<button style="background-color:white; height: 20px; width: 20px;"class="paint_white"> </button>
+				<button style="background-color:black; height: 20px; width: 20px;"class="paint_black"> </button>
+				<input type="range" min="1" max="100" value="3" class="slider paint_range">
+				<canvas class="paint_canvas" width="1920" height="1080" style="background-color:white;"></canvas>
+			</div>
+		</template>
+
+		<!-- File Explorer -->
+		<template id="file-explorer">
+			<div class="widgetContent">
+				<div class="file-explorer-body hasContextMenu">
+					<!-- <div class="action-bar"> -->
+					<!-- 	<button class="back-btn"> -->
+					<!-- 		<img class="back-btn-img disabled" src="./assets/fileexplorer/backbtn.png"> -->
+					<!-- 		<span>Back</span> -->
+					<!-- 	</button> -->
+					<!-- 	<button class="fwd-btn"> -->
+					<!-- 		<img class="fwd-btn-img disabled" src="./assets/fileexplorer/fwdbtn.png"> -->
+					<!-- 	</button> -->
+					<!-- </div> -->
+					<div class="address-bar">
+						<span>Address</span>
+						<div class="address-box">
+							<img class="address-bar-icon" src="assets/icons/folder.png">
+							<input type="text" class="address-text"></input>
+						</div>
+					</div>
+					<div class="main">
+						<div class="sidebar">
+							<div class="normal">
+								<div class="submenu"><span class="title">File and Folder Tasks</span>
+									<div class="item" onclick="createAlert('Not Implemented!')">Make a new folder</div>
+									<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
+									<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
+								</div>
+								<div class="submenu"><span class="title">Other Places</span>
+									<div class="item">Desktop</div>
+									<div class="item">My Documents</div>
+									<div class="item">Recycle Bin</div>
+								</div>
+								<div class="submenu"><span class="title">Details</span>
+									<div class="item">Local Disc (C:)</div>
+								</div>
+							</div>
+							<div class="bin">
+								<div class="submenu"><span class="title">Recycle Bin Tasks</span>
+									<div class="item" onclick="deleteAll()">Empty the Recycle Bin</div>
+									<div class="item" onclick="restoreAll()">Restore all items</div>
+								</div>
+								<div class="submenu"><span class="title">Other Places</span>
+									<div class="item">Desktop</div>
+									<div class="item">My Documents</div>
+									<div class="item">My Computer</div>
+								</div>
+								<div class="submenu"><span class="title">Details</span>
+									<div class="item" style="font-weight:bold;">Recycle Bin</div>
+									<div class="item">System Folder</div>
+								</div>
+							</div>
+						</div>
+						<!-- FIXME: WHY DOES THIS WORK??? -->
+						<div><div class="folders"></div></div>
+					</div>
+					<div class="footer"></div>
+				</div>
+			</div>
+		</template>
+		<template id="file-explorer2">
+			<div class="widgetContent">
+				<div class="file-explorer-body hasContextMenu">
+					<div class="action-bar">
+						<img class="back-btn-img", src="assets/fileexplorer/backbtn.png">
+					 	<span>Back</span>
+						<img class="fwd-btn-img", src="assets/fileexplorer/fwdbtn.png">
+					</div>
+					<div class="address-bar">
+						<span>Address</span>
+						<div class="address-box">
+							<img class="address-bar-icon" src="assets/icons/folder.png">
+							<input type="text" class="address-text"></input>
+						</div>
+					</div>
+					<div class="main">
+						<div class="sidebar">
+							<div class="normal">
+								<div class="submenu"><span class="title">File and Folder Tasks</span>
+									<div class="item" onclick="createAlert('Not Implemented!')">Make a new folder</div>
+									<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
+									<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
+								</div>
+								<div class="submenu"><span class="title">Other Places</span>
+									<div class="item">Desktop</div>
+									<div class="item">My Documents</div>
+									<div class="item">Recycle Bin</div>
+								</div>
+								<div class="submenu"><span class="title">Details</span>
+									<div class="item">Local Disc (C:)</div>
+								</div>
+							</div>
+							<div class="bin">
+								<div class="submenu"><span class="title">Recycle Bin Tasks</span>
+									<div class="item" onclick="deleteAllRecycleBin()">Empty the Recycle Bin</div>
+									<div class="item" onclick="restoreAllRecycleBin()">Restore all items</div>
+								</div>
+								<div class="submenu"><span class="title">Other Places</span>
+									<div class="item">Desktop</div>
+									<div class="item">My Documents</div>
+									<div class="item">My Computer</div>
+								</div>
+								<div class="submenu"><span class="title">Details</span>
+									<div class="item" style="font-weight:bold;">Recycle Bin</div>
+									<div class="item">System Folder</div>
+								</div>
+							</div>
+						</div>
+						<!-- FIXME: WHY DOES THIS WORK??? -->
+						<div><div class="folders"></div></div>
+					</div>
+					<div class="footer"></div>
+				</div>
+			</div>
+		</template>
+	</div>
+	<div class = "taskbar">
+		<template id="taskTemplate">
+			<div class = "task"> 
+				<img src="assets/icon23x23.png" width=25 height=25> <span class="widgetName">Task</span>
+			</div>
+		</template>
+
+		<template id="startMenuIconTemplate">
+			<div style="display:flex; align-items: center; padding: 2.5px; margin: 2.5px;" class="startMenuIcon">
+				<img style="display:inline-block; width:40px;" class="startMenuIconImg">
+				<span style="margin-left: 10px; font-size: 11px;" class="startMenuIconText"><span>
+			</div>
+		</template>
+		<div class="selectable mustClick" id="startbutton">
+			<div id="startmenu" style="flex-direction: column;">
+				<div id="startmenutop" style="flex-basis:60px; flex-shrink: 0;">
+					<img src="assets/tetopfp.png" id="pfp">
+					<b>Kasane Teto</b>	
+				</div>
+				<div style="flex-grow: 1; display:flex;" id="startmenumiddle">
+					<div style="background-color: blue; width: 2px;"> </div>	
+					<div id="startmenuleft" style="background-color: white;flex-basis: 50%;">
+						<div style ="background-image: linear-gradient(to left, #ffffff00 10%, #88888888 40% 60%, #ffffff00 90%); height:1px;"></div>
+					</div>	
+					<div style="background-color: #97aabe;	width: 2px;"> </div>	
+					<div style="background-color: #d3e5fa; flex-basis: 50%;"> </div>	
+					<div style="background-color: blue; width: 2px;"> </div>	
+				</div>
+				<div style="flex-basis:40px; flex-shrink: 0;" id="startmenubottom">
+					<div style="font-size: 12px; padding:7.5px; display:flex; flex-direction:row-reverse; align-items: end; gap: 5px;">
+						<span> Turn Off Computer </span>	
+						<img class="button" src="assets/poweroff.png" width=20px onclick="window.location='off.html'">	
+						<span style="margin-right: 10px;"> Log Off </span>	
+						<img  class="button" src="assets/logoff.png" height=20px onclick="window.location='logoff.html'">
+					</div>
+				</div>
+				<div></div>
+			</div>
+			<div id="startbuttoncontent">
+				<div style ="position:absolute; left:0px; display:flex;">
+					<img src="assets/icon23x23.png"> 
+					<b>Start</b>
+				</div>
+			</div>
+		</div>
+		<div style ="background-image: linear-gradient(#00000000 10%, #ffffffAA 40% 60%, #00000000 90%); width:1px; margin-left: 1px; margin-right:4px;"></div>
+		<div id= "taskbarlist"></div>
+		<div style ="background-image: linear-gradient(#00000000 10%, #ffffffAA 40% 60%, #00000000 90%); width:1px; margin-left: 4px; margin-right:1px;"></div>
+		<div style="background-color: #333333; width: 1px;"> </div>
+		<div id = "taskbarTray">
+			<span id="clock"><span>
+		</div>
+	</div>
+
+	<script src="widget.js"></script>
+	<script src="window.js"></script>
+	<script src="taskbar.js"></script>
+	<script src="filetree.js"></script>
+	<script src="desktopMananger.js"></script>
+	<script src="selection.js"></script>
+	<script src="fileexplorer.js"></script>
+	<script src="internetexplorer.js"></script>
+	<script src="fileexplorer2.js"></script>
+	<script src="paint.js"></script>
+	<script src="teto-player.js"></script>
+	<script src="dvd.js"></script>
+
+	<script src="word-bank.js"></script>
+	<script src="valid-words.js"></script>
+	<script src="wordle.js"></script>
+	<script src="terminal2.js"></script>
+	<script src="notes.js"></script>
+	<script src="dropdown.js"></script>
+	<script
+  		src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js"
+  		integrity="sha512-zhHQR0/H5SEBL3Wn6yYSaTTZej12z0hVZKOv3TwCUXT1z5qeqGcXJLLrbERYRScEDDpYIJhPC1fk31gqR783iQ=="
+  		crossorigin="anonymous"
+  		defer></script>
+	<script src="tetocraft.js"></script>
+	<script src="polishCow.js"></script>
+	<script src="steam.js"></script>
+	<script src="alert.js"></script>
+	<script src="icons.js"></script>
+	<script src="calculator.js"></script>
+	<script src="rectangle-select.js"></script>
+	<script src="actionbar.js"></script>
+	<!-- must be at bottom to populate desktop icons-->
+</body>
+</html>
