@@ -80,11 +80,12 @@ thisPC.addChild("Program Files");
 var System = apps.addChild("System");
 apps.addChild("Games");
 
-var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", "file-explorer")
+var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null);
+desktopFolder.addChild("File Explorer2", null, "./assets/icons/folder.png", "file-explorer2", "c:");
 desktopFolder.addChild("Paint", null, "assets/icons/paint.png", "paint");
 desktopFolder.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
 desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
-desktopFolder.addChild("File Explorer", null, "./assets/icons/My Computer.png", "file-explorer");
+//desktopFolder.addChild("File Explorer", null, "./assets/icons/My Computer.png", "file-explorer");
 desktopFolder.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
 desktopFolder.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
 
