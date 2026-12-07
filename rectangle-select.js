@@ -1,7 +1,7 @@
 let ico = desktop.querySelector(".iconContainer");
 ico.addEventListener("mousedown", mousedownRect);
 ico.addEventListener("mousemove", dragRect);
-ico.addEventListener("mouseup", mouseUpRect);
+document.addEventListener("mouseup", mouseUpRect);
 
 var startX;
 var startY;
@@ -57,6 +57,7 @@ function dragRect(e) {
 		rect.style.height = height + "px";
 		rect.style.left = tempx + "px";
 		rect.style.top = tempy + "px";
+		desktopSelectionCheck();
 	}
 }
 
@@ -80,9 +81,9 @@ function touching(div1,div2){
 }
 
 function desktopSelectionCheck() {
-	for (let child of desktopFolder.children) {
+	for (let child of iconContainer.children) {
 		if (touching(child, rect)) {
-			console.log("test");
+			child.classList.add("highlighted");
 		}
 	}
 }
