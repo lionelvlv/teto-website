@@ -57,7 +57,7 @@ function updateDesktopIcons () {
 	    icon.ondblclick = node.value ?? (() => {node.open()});
 	    icon.style.setProperty("position", "absolute");
 	    iconContainer.appendChild(icon);
-
+      icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon, node.generateStrFilePath()));
       if (node.generateStrFilePath() in iconDict) {
           let iconInst = iconDict[node.generateStrFilePath()];
           icon.style.left = iconInst.xCoord;
@@ -67,7 +67,6 @@ function updateDesktopIcons () {
           iconDict[node.generateStrFilePath()] = new IconObj(icon.style.left, icon.style.top)
           // set its position
           verticaloffset += ICONSIZE;
-          icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon, node.generateStrFilePath()));
           if (verticaloffset > MAXVERTICALOFFSET) {
               verticaloffset = 0;
               horizontaloffset += ICONSIZE;
@@ -134,6 +133,7 @@ function dragMouseDown(e, icon, filepath) {
         currDiv.style.left = currDiv.offsetLeft - newX + 'px';
     }
 
+    // onmouseup
     function elementTeleport(e) {
         e.preventDefault();
         icon_onmouseup = null;
@@ -147,13 +147,25 @@ function dragMouseDown(e, icon, filepath) {
         icon.style.position = 'absolute';
         let y = snapToGrid(Math.max(Math.min(e.clientY, 800), 0), ICONSIZE) + 'px';
         let x = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
-        for (const [key, value] of Object.entries(iconDict)) {
-            // ICON EXISTS SO KILL IT WITH FIRE
-            console.log(key, value, filepath, x, value.xCoord, y, value.yCoord);
+        let dictCopy = {...iconDict};
+        for (const [key, value] of Object.entries(dictCopy)) {
+            let targetIconNode = getFileFromPath(key);
             if ((key != filepath) && (x == value.xCoord) && (y == value.yCoord)) {
-                console.log("not allowed grrr");
-                return;
+                // IF IT'S A FOLDER IT SHOULD BECOME IT'S CHILD
+                // BLOOD FOR THE FOLDER
+                console.log(targetIconNode);
+                if (targetIconNode.isFolder()) {
+                    delete iconDict.filepath;
+                    targetIconNode.adopt(getFileFromPath(filepath));
+                }
+                // ICON EXISTS SO KILL IT WITH FIRE
+                else if (key != filepath) {
+                    console.log("not allowed grrr");
+                    return;
+                }
             }
+
+            
         }
         icon.style.left = x;
         icon.style.top = y;
