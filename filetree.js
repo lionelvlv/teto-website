@@ -23,7 +23,7 @@ class FileNode {
 	
 	open() {
 		if (this.isFolder()) {
-			return new Window("file-explorer", this.generateStrFilePath());
+			return new Window("file-explorer2", this.generateStrFilePath());
 		}
 		else {
 			return new Window(this.application, this.generateStrFilePath());

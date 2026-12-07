@@ -68,7 +68,7 @@ var dragData = {
 	dragRight: false,
 	dragBottom: false,
 };
-
+let lastWidgetIndex = 0;
 
 function titleBarDrag(e, widget) {
 	// The buttons also have click listeners. This avoids a double invocation of restore. 
@@ -76,8 +76,15 @@ function titleBarDrag(e, widget) {
 		return;
 	}
 
-	widget.parentNode.appendChild(widget); // bring to foreground;
+	let contentMask = widget.querySelector(".contentMask");
+	contentMask.style.display="block";
+	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 
+	let desktopMark = document.getElementById("contentMask");
+	desktopMark.style.display="block";
+	desktopMark.style.setProperty("z-index", String(lastWidgetIndex++)); 
+
+//	widget.parentNode.appendChild(widget); // bring to foreground;
 	// Restore to previous dimensions when dragged while maximized.
 	if (widget.classList.contains("maximized")) {
 			var rs = widget.restoreState;
@@ -102,9 +109,13 @@ function drag(e, widget) {
 	dragData.dragLeft = false;
 	dragData.dragRight = false;
 	dragData.dragBottom = false;
+
 	if (e.target.closest(".widgetBar")) {
 		dragData.dragTitle = true;
 		titleBarDrag(e, widget);
+	}
+	if (dragData.clickY < 20) {
+		return;
 	}
 	if (dragData.clickX < 20) {
 		dragData.dragLeft = true;
@@ -114,6 +125,12 @@ function drag(e, widget) {
 	}
 	if (dragData.clickY > widget.offsetHeight - 20) {
 		dragData.dragBottom = true;
+	}
+	if (dragData.dragLeft || dragData.dragRight || dragData.dragUp) {
+		let contentMask = widget.querySelector(".contentMask");
+		contentMask.style.display="block";
+		let desktopMark = document.getElementById("contentMask");
+		desktopMark.style.display="block";
 	}
 }
 function over(e, widget) {
@@ -148,8 +165,8 @@ function over(e, widget) {
 			widget.style.cursor = "ne-resize";
 		}
 	}
-	
 }
+
 function updateName(name, widget) {
 	updateTaskBar(widget, name);
 	var titleElement = widget.querySelector(".widgetName");
@@ -157,7 +174,7 @@ function updateName(name, widget) {
 }
 
 function click(event, widget) {
-//	widget.parentNode.appendChild(widget); // bring to foreground;
+	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 }
 
 function frameBufferGlitch(widget) {
