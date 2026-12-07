@@ -75,8 +75,8 @@ function mouseUpRect(event) {
 function touching(div1,div2){
 	let d1 = div1.getBoundingClientRect();
 	let d2 = div2.getBoundingClientRect();
-	let ox = Math.abs(d1.x - d2.x) < (d1.x < d2.x ? d2.width : d1.width);
-	let oy = Math.abs(d1.y - d2.y) < (d1.y < d2.y ? d2.height : d1.height);
+	let ox = Math.abs(d1.x - d2.x) < (d1.x < d2.x ? d1.width : d2.width);
+	let oy = Math.abs(d1.y - d2.y) < (d1.y < d2.y ? d1.height : d2.height);
 	return ox && oy;
 }
 
