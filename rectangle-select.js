@@ -67,4 +67,23 @@ function mouseUpRect(event) {
 }
 
 
+// Source - https://stackoverflow.com/a/58828569
+// Posted by Matthias Southwick, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-06, License - CC BY-SA 4.0
+
+function touching(div1,div2){
+	let d1 = div1.getBoundingClientRect();
+	let d2 = div2.getBoundingClientRect();
+	let ox = Math.abs(d1.x - d2.x) < (d1.x < d2.x ? d2.width : d1.width);
+	let oy = Math.abs(d1.y - d2.y) < (d1.y < d2.y ? d2.height : d1.height);
+	return ox && oy;
+}
+
+function desktopSelectionCheck() {
+	for (let child of desktopFolder.children) {
+		if (touching(child, rect)) {
+			console.log("test");
+		}
+	}
+}
 

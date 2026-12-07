@@ -1,7 +1,6 @@
 var currentlySelected = document.body;
 
 function unselect() {
-	console.log("test");
 	if (currentlySelected != null) {
 		currentlySelected.classList.remove("highlighted");
 	}

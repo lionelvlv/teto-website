@@ -1,14 +1,23 @@
 var iconContainer = document.getElementsByClassName("iconContainer")[0];
-
 const ICONSIZE = 110;
 const MAXVERTICALOFFSET = 1080 - 300;
+var iconArr = [];
 
+class IconObj {
+    constructor(xCoord, yCoord, divStored, filePath) {
+        this.xCoord = xCoord;
+        this.yCoord = yCoord;
+        this.divStored = divStored;
+        this.filePath = filePath;
+    }
+}
 desktopFolder.addCallBack(updateDesktopIcons);
 recycleBin.addCallBack(binCheck);
 
 updateDesktopIcons();
 
 
+    
 function binCheck() {
     if (recycleBin.children.length > 0) {
         recycleBin.icon = "./assets/icons/full_recycle_bin.png";
@@ -52,6 +61,8 @@ function updateDesktopIcons () {
 	    icon.appendChild(imgElem);
 	    icon.appendChild(spanElem);
 	    iconContainer.appendChild(icon);
+      let iconInst = new IconObj(icon.style.left, icon.style.top, icon, node.generateStrFilePath());
+      iconArr.push(iconInst);
 	}
 }
 
