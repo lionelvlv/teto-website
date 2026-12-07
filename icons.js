@@ -153,10 +153,10 @@ function dragMouseDown(e, icon, filepath) {
             if ((key != filepath) && (x == value.xCoord) && (y == value.yCoord)) {
                 // IF IT'S A FOLDER IT SHOULD BECOME IT'S CHILD
                 // BLOOD FOR THE FOLDER
-                console.log(targetIconNode);
                 if (targetIconNode.isFolder()) {
-                    delete iconDict.filepath;
+                    delete iconDict[filepath];
                     targetIconNode.adopt(getFileFromPath(filepath));
+                    return;
                 }
                 // ICON EXISTS SO KILL IT WITH FIRE
                 else if (key != filepath) {
