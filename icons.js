@@ -1,14 +1,12 @@
 var iconContainer = document.getElementsByClassName("iconContainer")[0];
 const ICONSIZE = 110;
 const MAXVERTICALOFFSET = 1080 - 300;
-var iconArr = [];
+var iconDict = {};
 
 class IconObj {
-    constructor(xCoord, yCoord, divStored, filePath) {
+    constructor(xCoord, yCoord) {
         this.xCoord = xCoord;
         this.yCoord = yCoord;
-        this.divStored = divStored;
-        this.filePath = filePath;
     }
 }
 desktopFolder.addCallBack(updateDesktopIcons);
@@ -17,7 +15,6 @@ recycleBin.addCallBack(binCheck);
 updateDesktopIcons();
 
 
-    
 function binCheck() {
     if (recycleBin.children.length > 0) {
         recycleBin.icon = "./assets/icons/full_recycle_bin.png";
@@ -26,6 +23,11 @@ function binCheck() {
     }
     updateDesktopIcons();
 }
+
+// iconArr. if an Icon exists in iconArr, move it to that position IF the file still exists
+// if the file does not exist, skip
+//
+// if an icon is not in icons arr, make the object
 function updateDesktopIcons () {
 	let horizontaloffset = 0
 	let verticaloffset = 0;
@@ -36,33 +38,41 @@ function updateDesktopIcons () {
           console.log("broken node", node);
           continue;
       }
+
+      // make a new icon
 	    let icon = document.createElement("div");
 	    icon.className = "icon selectable hasContextMenu";
 	    let imgElem = document.createElement("img");
 	    imgElem.src = node.icon;
+	    icon.appendChild(imgElem);
 	   	 
       icon.contextMenu = contextMenuFactory(node);	
 	    imgElem.setAttribute("draggable", true);
 	    let spanElem = document.createElement("span");
 	    spanElem.innerHTML = node.key;
+	    icon.appendChild(spanElem);
 	
 	    icon.style.top = verticaloffset + "px";
 	    icon.style.left = horizontaloffset + "px";
-	
-	    // icon.setAttribute("draggable", true);
 	    icon.ondblclick = node.value ?? (() => {node.open()});
-	    icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon));
 	    icon.style.setProperty("position", "absolute");
-	    verticaloffset += ICONSIZE;
-	    if (verticaloffset > MAXVERTICALOFFSET) {
-	        verticaloffset = 0;
-	        horizontaloffset += ICONSIZE;
-	    }
-	    icon.appendChild(imgElem);
-	    icon.appendChild(spanElem);
 	    iconContainer.appendChild(icon);
-      let iconInst = new IconObj(icon.style.left, icon.style.top, icon, node.generateStrFilePath());
-      iconArr.push(iconInst);
+
+      if (node.generateStrFilePath() in iconDict) {
+          let iconInst = iconDict[node.generateStrFilePath()];
+          icon.style.left = iconInst.xCoord;
+          icon.style.top = iconInst.yCoord;
+      } else {
+          // add it to the arr
+          iconDict[node.generateStrFilePath()] = new IconObj(icon.style.left, icon.style.top)
+          // set its position
+          verticaloffset += ICONSIZE;
+          icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon, node.generateStrFilePath()));
+          if (verticaloffset > MAXVERTICALOFFSET) {
+              verticaloffset = 0;
+              horizontaloffset += ICONSIZE;
+          }
+      }
 	}
 }
 
@@ -80,7 +90,7 @@ let currImage = null;
 let currSpan = null;
 let currDiv = null;
 
-function dragMouseDown(e, icon) {
+function dragMouseDown(e, icon, filepath) {
     e.preventDefault();
     // get the mouse cursor position at startup:
    icon_onmouseup = elementTeleport;
@@ -126,9 +136,6 @@ function dragMouseDown(e, icon) {
 
     function elementTeleport(e) {
         e.preventDefault();
-        icon.style.position = 'absolute';
-        icon.style.top = snapToGrid(Math.max(Math.min(e.clientY, 800), 0), ICONSIZE) + 'px';
-        icon.style.left = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
         icon_onmouseup = null;
         icon_onmousemove = null;
         if (icon && currDiv) {
@@ -137,6 +144,20 @@ function dragMouseDown(e, icon) {
         currDiv = null;
         currImage = null;
         currSpan = null;
+        icon.style.position = 'absolute';
+        let y = snapToGrid(Math.max(Math.min(e.clientY, 800), 0), ICONSIZE) + 'px';
+        let x = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
+        for (const [key, value] of Object.entries(iconDict)) {
+            // ICON EXISTS SO KILL IT WITH FIRE
+            console.log(key, value, filepath, x, value.xCoord, y, value.yCoord);
+            if ((key != filepath) && (x == value.xCoord) && (y == value.yCoord)) {
+                console.log("not allowed grrr");
+                return;
+            }
+        }
+        icon.style.left = x;
+        icon.style.top = y;
+        iconDict[filepath] = new IconObj(x, y);
     }
 }
 
