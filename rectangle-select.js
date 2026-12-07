@@ -18,6 +18,9 @@ rect.style.opacity = 0.4;
 ico.appendChild(rect);
 
 function mousedownRect(e) {
+	if (e.target.closest(".selectable") != null) {
+		return;
+	}
 	e.preventDefault();
 	startX = e.clientX;
 	startY = e.clientY;
@@ -28,6 +31,7 @@ function dragRect(e) {
 	e.preventDefault();
 
 	if (mouseDown) {
+		console.log;
 		rect.style.display = "block";
 		newX = e.clientX;
 		newY = e.clientY;
@@ -49,14 +53,10 @@ function dragRect(e) {
 		let width = (newX - tempx);
 		let height = (newY - tempy);
 
-		// console.log(width, height);
-
 		rect.style.width = width + "px";
 		rect.style.height = height + "px";
 		rect.style.left = tempx + "px";
 		rect.style.top = tempy + "px";
-
-		// console.log(rect);
 	}
 }
 
