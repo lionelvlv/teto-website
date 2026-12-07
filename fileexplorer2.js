@@ -79,7 +79,14 @@ let fe2Script = (w) => {
 				currElem.contextMenu = contextMenuFactory(file);
 				currElem.contextMenu[0].func = func;
 			} else {
-				let func = () => { file.open(); };
+				let func = () => { 
+					if (file.application) {
+						file.open(); 	
+					}
+					if (file.value) {
+						file.value();
+					}
+				};
 				currElem.addEventListener("dblclick", func);
 				currElem.contextMenu = contextMenuFactory(file);
 				currElem.contextMenu[0].func = func;
