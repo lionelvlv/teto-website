@@ -9,15 +9,23 @@ var newX;
 var newY;
 var mouseDown = false;
 
-rect = document.createElement("div");
-rect.className = "fuckingrectangle";
-rect.style.position = "absolute";
-rect.style.display = "none";
-rect.style.setProperty("background-color", "cyan");
-rect.style.opacity = 0.4;
-ico.appendChild(rect);
+let rect;  
+// Rect gets destroyed when icons clears iconcontainer. 
+// Putting the rect elsewhere seems to be causing issues.  
+function createRect() {
+ 	rect = document.createElement("div");
+	rect.className = "fuckingrectangle";
+	rect.style.position = "absolute";
+	rect.style.display = "none";
+	rect.style.setProperty("background-color", "cyan");
+	rect.style.opacity = 0.4;
+	ico.appendChild(rect);
+}
 
 function mousedownRect(e) {
+	if (!document.contains(rect)) {
+		createRect();		
+	}
 	if (e.target.closest(".selectable") != null) {
 		return;
 	}
@@ -84,7 +92,12 @@ function desktopSelectionCheck() {
 	for (let child of iconContainer.children) {
 		if (touching(child, rect)) {
 			child.classList.add("highlighted");
+			selectedList.push(child);
 		}
+		else {
+			child.classList.remove("highlighted");
+			selectedList.filter(item => item !== child);
+		}	
 	}
 }
 

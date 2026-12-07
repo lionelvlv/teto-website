@@ -1,18 +1,22 @@
 var currentlySelected = document.body;
 
-function unselect() {
-	if (currentlySelected != null) {
+var selectedList = []
+
+function unselect(event) {
+	if (!currentlySelected) {
 		currentlySelected.classList.remove("highlighted");
+		currentlySelected = document.body;
 	}
-	currentlySelected = document.body;
+	if (!selectedList.includes(event.target.closest(".selectable"))) {
+		for (let x of selectedList) {
+			x.classList.remove("highlighted");
+		}
+	}
 }
 
 
 document.body.addEventListener("mousedown", (event) => {
-	if (!currentlySelected) {
-		currentlySelected = document.body;
-	}
-	
+	unselect(event);	
  	// finds widget or icon. neccessary if a sub element is clicked such as text
 	var x = event.target.closest(".selectable");
 	if (x != null) {

@@ -135,6 +135,7 @@ function contextMenuFactory(node) {
 			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
 			{ name:"Delete", func: ()=> node.parent.destoryChild(node.key) }];
 }
+desktop.contextMenu = [ {name: "Create Folder", func: ()=> {desktopFolder.addChild(prompt("Folder Name?"));} } ];
 
 let contextMenu = document.getElementById("contextMenu");
 document.addEventListener('contextmenu', function(e) {
