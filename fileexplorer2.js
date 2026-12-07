@@ -14,7 +14,7 @@ let fe2Script = (w) => {
 	addressBarText.addEventListener("change", addressBarQuery);
 	w.element.willHePerform = willHePerform;
 	fileExplorerBody.contextMenu = [ {name: "Create Folder", func: ()=> w.element.willHePerform("new") } ];
-	generateDropdown("File", ["Open", "New", "Delete", "Rename"], w.element);
+	generateDropdown("File", ["Open", "New", "Delete", "Rename", "Upload"], w.element);
 	generateDropdown("Edit", ["Undo", "Cut", "Copy", "Paste"], w.element);
 
 	changeDirectory(workingDirectory);
@@ -115,6 +115,16 @@ let fe2Script = (w) => {
 
 			case "delete":
 				createAlert("not implemented");
+				break;
+	
+			case "upload":
+				var input = document.createElement('input');
+				input.type = 'file';
+				input.onchange = e => { 
+					var file = e.target.files[0]; 
+					directory.addChild(file.name, null, "./assets/icons/HTML.png", "internetexplorer", URL.createObjectURL(file));
+				}
+				input.click();
 				break;
 
 			case "rename":
