@@ -137,7 +137,7 @@ for (let smp of startmenuPrograms) {
 function contextMenuFactory(node) {
 	return [{ name: "Open", func: () => node.value()},
 			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
-			{ name:"Delete", func: ()=> node.parent.destoryChild(node.key) }];
+			{ name:"Delete", func: () => recycleBin.adopt(node)}];
 }
 desktop.contextMenu = [ {name: "Create Folder", func: ()=> {desktopFolder.addChild(prompt("Folder Name?"));} } ];
 
