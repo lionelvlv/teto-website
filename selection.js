@@ -115,14 +115,18 @@ function touching(div1,div2){
 
 function desktopSelectionCheck() {
 	for (let child of iconContainer.children) {
-		if (touching(child, rect)) {
-			child.classList.add("highlighted");
-			selectedList.push(child);
+		if (child.classList.contains("icon")) {
+			if (touching(child, rect)) {
+				if (!child.classList.contains("highlighted")) {
+					selectedList.push(child);
+					child.classList.add("highlighted");
+				}
+			}
+			else {
+				child.classList.remove("highlighted");
+				selectedList = selectedList.filter(item => item !== child);
+			}	
 		}
-		else {
-			child.classList.remove("highlighted");
-			selectedList.filter(item => item !== child);
-		}	
 	}
 }
 

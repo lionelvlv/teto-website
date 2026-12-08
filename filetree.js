@@ -80,7 +80,7 @@ class FileNode {
 		return true;
 	}
 
-	addChild(key, value=null, icon=null, application, data) { 
+	addChild(key, value=null, icon=null, application, data) {
 		var newFileNode = new FileNode(key, value, icon, application, data);
 		newFileNode.parent = this;
 		this.children.push(newFileNode);

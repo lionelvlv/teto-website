@@ -4,9 +4,10 @@ const MAXVERTICALOFFSET = 1080 - 300;
 var iconDict = {};
 
 class IconObj {
-    constructor(xCoord, yCoord) {
+    constructor(xCoord, yCoord, icon) {
         this.xCoord = xCoord;
         this.yCoord = yCoord;
+		this.icon = icon;
     }
 }
 desktopFolder.addCallBack(updateDesktopIcons);
@@ -29,8 +30,6 @@ function binCheck() {
 //
 // if an icon is not in icons arr, make the object
 function updateDesktopIcons () {
-	let horizontaloffset = 0
-	let verticaloffset = 0;
 	iconContainer.innerHTML = "";
 	for (let node of desktopFolder.children) {
 		// populate deskop icons
@@ -51,26 +50,21 @@ function updateDesktopIcons () {
 	    let spanElem = document.createElement("span");
 	    spanElem.innerHTML = node.key;
 	    icon.appendChild(spanElem);
-	
-	    icon.style.top = verticaloffset + "px";
-	    icon.style.left = horizontaloffset + "px";
+		let slot = findEmptySlot(icon, 0, 0);
+	    icon.style.top = slot[1] + "px";
+	    icon.style.left = slot[0] + "px";
 	    icon.ondblclick = () => {node.open()};
 	    icon.style.setProperty("position", "absolute");
 	    iconContainer.appendChild(icon);
       icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon, node.generateStrFilePath()));
+		 icon.filepath = node.generateStrFilePath();
       if (node.generateStrFilePath() in iconDict) {
           let iconInst = iconDict[node.generateStrFilePath()];
-          icon.style.left = iconInst.xCoord;
-          icon.style.top = iconInst.yCoord;
+          icon.style.left = iconInst.xCoord + "px";
+          icon.style.top = iconInst.yCoord + "px";
       } else {
           // add it to the arr
-          iconDict[node.generateStrFilePath()] = new IconObj(icon.style.left, icon.style.top)
-          // set its position
-          verticaloffset += ICONSIZE;
-          if (verticaloffset > MAXVERTICALOFFSET) {
-              verticaloffset = 0;
-              horizontaloffset += ICONSIZE;
-          }
+          iconDict[node.generateStrFilePath()] = new IconObj(parseInt(icon.style.left), parseInt(icon.style.top), icon)
       }
 	}
 }
@@ -98,6 +92,10 @@ function dragMouseDown(e, icon, filepath) {
     // where mouse is currently is when first clicked
     let startX = e.clientX;
     let startY = e.clientY;
+
+	let trueStartX = e.clientX;
+	let trueStartY = e.clientY;
+	
     function elementDrag(e) {
         if (currSpan == null) {
             let refSpan = icon.children[1];
@@ -135,41 +133,63 @@ function dragMouseDown(e, icon, filepath) {
 
     // onmouseup
     function elementTeleport(e) {
-        e.preventDefault();
-        icon_onmouseup = null;
-        icon_onmousemove = null;
-        if (icon && currDiv) {
-            icon.removeChild(currDiv);
-        }
-        currDiv = null;
-        currImage = null;
-        currSpan = null;
-        icon.style.position = 'absolute';
-        let y = snapToGrid(Math.max(Math.min(e.clientY, 800), 0), ICONSIZE) + 'px';
-        let x = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE) + 'px';
-        let dictCopy = {...iconDict};
-        for (const [key, value] of Object.entries(dictCopy)) {
-            let targetIconNode = getFileFromPath(key);
-            if ((key != filepath) && (x == value.xCoord) && (y == value.yCoord)) {
+       e.preventDefault();
+       icon_onmouseup = null;
+       icon_onmousemove = null;
+       if (icon && currDiv) {
+           icon.removeChild(currDiv);
+      	}
+      	currDiv = null;
+      	currImage = null;
+      	currSpan = null;
+		let folder;
+      	 let clickX = snapToGrid(Math.max(Math.min(e.clientX, 1800), 0), ICONSIZE);
+      	 let clickY = snapToGrid(Math.max(Math.min(e.clientY, 800), 0), ICONSIZE);
+    	for (const [key, value] of Object.entries(iconDict)) {
+			let targetIconNode = getFileFromPath(key);
+            if ((key != filepath) && (clickX == value.xCoord) && (clickY == value.yCoord)) {
                 // IF IT'S A FOLDER IT SHOULD BECOME IT'S CHILD
                 // BLOOD FOR THE FOLDER
                 if (targetIconNode.isFolder()) {
-                    delete iconDict[filepath];
-                    targetIconNode.adopt(getFileFromPath(filepath));
+					for (let icon of selectedList) {
+                    	delete iconDict[icon.filepath];
+						targetIconNode.adopt(getFileFromPath(icon.filepath));
+					}
                     return;
-                }
-                // ICON EXISTS SO KILL IT WITH FIRE
-                else if (key != filepath) {
-                    console.log("not allowed grrr");
-                    return;
-                }
-            }
-
-            
-        }
-        icon.style.left = x;
-        icon.style.top = y;
-        iconDict[filepath] = new IconObj(x, y);
+                }	
+			}
+		}
+		for (let icon of selectedList) {
+			let relY = parseInt(icon.style.top) - trueStartY;
+			let relX = parseInt(icon.style.left) - trueStartX;
+      	 	icon.style.position = 'absolute';
+      	 	let x = snapToGrid(Math.max(Math.min(e.clientX + relX + (ICONSIZE / 2), 1800), 0), ICONSIZE);
+      	 	let y = snapToGrid(Math.max(Math.min(e.clientY + relY + (ICONSIZE / 2), 800), 0), ICONSIZE);
+			
+			let slot = findEmptySlot(icon, x, y);
+			x = slot[0];
+			y = slot[1];
+			
+      	  	icon.style.left = x + "px";
+      	  	icon.style.top = y + "px";
+      	  	iconDict[icon.filepath] = new IconObj(x, y, icon);
+		}
     }
 }
 
+function findEmptySlot(icon, x, y) {
+    for (const [key, value] of Object.entries(iconDict)) {
+    	if ((x == value.xCoord) && (y == value.yCoord)) {
+			if (value.icon === icon) {
+				break;
+			}
+			if (y + ICONSIZE > 800) {
+				return findEmptySlot(icon, x + ICONSIZE, 0);
+			}
+			else  {
+				return findEmptySlot(icon, x, y + ICONSIZE);
+			}
+		}
+	}
+	return [x, y]
+}
