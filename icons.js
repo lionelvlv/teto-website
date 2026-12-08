@@ -160,6 +160,9 @@ function dragMouseDown(e, icon, filepath) {
 			}
 		}
 		for (let icon of selectedList) {
+			delete iconDict[icon.filepath];	
+		}
+		for (let icon of selectedList) {
 			let relY = parseInt(icon.style.top) - trueStartY;
 			let relX = parseInt(icon.style.left) - trueStartX;
       	 	icon.style.position = 'absolute';
