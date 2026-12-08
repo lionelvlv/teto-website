@@ -26,7 +26,7 @@ let wordleScript = (w) => {
 
 	document.addEventListener("keydown", function(event) {
 		// console.log("key " + event.key + " pressed!")
-		if (!widget.classList.contains("highlighted")) {
+		if (!w.isForeground) {
 			return;
 		}
 		var key = event.key;

@@ -19,7 +19,7 @@ let terminalScript = (w) => {
 		inputField.select();	
 	});
 	document.addEventListener("keydown", (event) => {
-		if (!widget.classList.contains("highlighted")) {
+		if (!w.isForeground) {
 			return;
 		}
 		if (previousSelected != previousCommands.length - 1) {

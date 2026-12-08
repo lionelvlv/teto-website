@@ -76,13 +76,14 @@ function titleBarDrag(e, widget) {
 		return;
 	}
 
-	let contentMask = widget.querySelector(".contentMask");
-	contentMask.style.display="block";
-	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 
 	let desktopMark = document.getElementById("contentMask");
 	desktopMark.style.display="block";
-	desktopMark.style.setProperty("z-index", String(lastWidgetIndex++)); 
+	desktopMark.style.setProperty("z-index", String(lastWidgetIndex++));
+ 
+	let contentMask = widget.querySelector(".contentMask");
+	contentMask.style.display="block";
+	widget.style.setProperty("z-index", String(lastWidgetIndex++));
 
 //	widget.parentNode.appendChild(widget); // bring to foreground;
 	// Restore to previous dimensions when dragged while maximized.
@@ -101,6 +102,7 @@ function titleBarDrag(e, widget) {
 }
 
 function drag(e, widget) {
+	unselect(e);
 	var rect = widget.getBoundingClientRect();
 	dragData.clickX = e.pageX - rect.left;
 	dragData.clickY = e.pageY - rect.top;

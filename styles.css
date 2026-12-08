@@ -106,19 +106,19 @@ body.surprise {
 	z-index: -1;
 }
 
-.highlighted > #startmenu {
+.startmenuhighlighted > #startmenu {
 	display: flex;
 }
 
-#startbutton:not(.highlighted):hover #startbuttoncontent::before{
+#startbutton:not(.startmenuhighlighted):hover #startbuttoncontent::before{
 	filter: brightness(1.2);	
 }
 
-#startbutton:not(.highlighted):active #startbuttoncontent::before{
+#startbutton:not(.startmenuhighlighted):active #startbuttoncontent::before{
 	filter: brightness(0.5);
 }
 
-#startbutton.highlighted #startbuttoncontent::before {
+#startbutton.startmenuhighlighted #startbuttoncontent::before {
 	filter: brightness(0.7);
 }
 

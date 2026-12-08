@@ -26,7 +26,13 @@ class FileNode {
 			return new Window("file-explorer2", this.generateStrFilePath());
 		}
 		else {
-			return new Window(this.application, this.generateStrFilePath());
+			if (this.application) {
+				return new Window(this.application, this.generateStrFilePath());
+			}
+			else {
+				this.value();
+				return true;
+			}
 		}
 	}	
 	addCallBack(func) {

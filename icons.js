@@ -54,7 +54,7 @@ function updateDesktopIcons () {
 	
 	    icon.style.top = verticaloffset + "px";
 	    icon.style.left = horizontaloffset + "px";
-	    icon.ondblclick = node.value ?? (() => {node.open()});
+	    icon.ondblclick = () => {node.open()};
 	    icon.style.setProperty("position", "absolute");
 	    iconContainer.appendChild(icon);
       icon.addEventListener("mousedown", (event) => dragMouseDown(event, icon, node.generateStrFilePath()));

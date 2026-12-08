@@ -3,6 +3,10 @@ var widgetHistory = [];
 var widgetTemplate = document.getElementById("widgetTemplate");
 var desktop = document.getElementById("desktop");
 
+let startButton = document.getElementById("startbutton");
+document.body.addEventListener("click", (event) => {
+	startButton.classList.toggle("startmenuhighlighted", (event.target.closest("#startbutton") && !event.target.closest(".startMenuIcon")));
+});
 function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, icon = "assets/icons/pear.png", data) {
 	// Grab contents of widget from <template id="$id"> and create a clone of it. 
 	var contents = document.getElementById(id).content.cloneNode(true);
@@ -114,20 +118,20 @@ desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./a
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
+
 // FIXME wtf is this line bro
-let startmenuPrograms = ["c:\\Desktop\\Notepad", "c:\\Desktop\\terminal", "c:\\Desktop\\paint", "c:\\Desktop\\File Explorer"]
+let startmenuPrograms = ["c:\\Desktop\\Notes", "c:\\Desktop\\Command Prompt", "c:\\Desktop\\Paint", "c:\\Desktop\\File Explorer", "c:\\Desktop\\Internet Explorer"]
 for (let smp of startmenuPrograms) {
-//	let node = thisPC.parseYourMom(smp);
-//
-//	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
-//	smIcon.querySelector(".startMenuIconImg").src = node.icon;
-//	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
-//	smIcon.onclick = () => {
-//		unselect();
-//		node.value(); 
-//	};
-//	// console.log(smIcon);
-//	startmenuleft.prepend(smIcon);	
+	let node = thisPC.parseYourMom(smp);
+
+	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
+	smIcon.querySelector(".startMenuIconImg").src = node.icon;
+	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
+	smIcon.onclick = () => { 
+		startButton.classList.remove("startmenuhighlighted");
+		node.open(); 
+	};
+	startmenuleft.prepend(smIcon);	
 }	
 
 function contextMenuFactory(node) {

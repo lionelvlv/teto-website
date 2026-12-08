@@ -27,7 +27,11 @@ class Window {
 			script(this);
 		} 
 	}
-	
+
+	get isForeground() {
+		return parseInt(this._element.style.getPropertyValue("z-index")) == lastWidgetIndex -1;
+	}
+		
 	set title(t) {
 		updateName(t, this.element);	
 		this._title = t;
