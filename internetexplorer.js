@@ -17,8 +17,14 @@ let internetExplorerScript = (w) => {
 	function locationChange(url) {
 		input.value = url;
 		iframe.src = url;
-		let u = new URL(url);
-		favicon.src = u.protocol + "//" + u.hostname + "/favicon.ico";	
+		try {
+			let u = new URL(url);
+			favicon.src = u.protocol + "//" + u.hostname + "/favicon.ico";	
+		}
+		catch {
+			
+		}
+	
 		return true;
 	}	
 };
