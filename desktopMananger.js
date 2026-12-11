@@ -167,7 +167,7 @@ let getrecked = () => {
 	}
 	Next(1000);
 };
-desktopFolder.addChild("notavirus", getrecked, "./assets/icons/pear.png", null);
+desktopFolder.addChild("notavirus", getrecked, "./assets/icons/virus.png", null);
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
