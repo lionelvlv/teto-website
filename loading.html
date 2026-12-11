@@ -5,13 +5,31 @@
     <title>Teto OS Loading</title>
 </head>
 
-<body style="background-color:black;color:white; align-items:center; justify-content: center; display:flex; flex-direction: column; user-select:none;">
-    <img draggable="false" src="./assets/loadingscreen/tetooslogo.png" style="width:384px">
-    <img draggable="false" src="./assets/loadingscreen/loadingbar.gif">
-    <p style="position: fixed; left:0; bottom: 0; margin:8px;">Copyright © Teto Corporation</p>
-    <img draggable="false" src="./assets/loadingscreen/tetocorp.png" style="position: fixed; right:0; bottom: 0; height:20px; margin:8px;">
-</body>
+<body style="background-color:black;">
+    <div id="toggleMe" style="color:white; align-items:center; justify-content: center; display:none; flex-direction: column; user-select:none;">
+        <img draggable="false" src="./assets/loadingscreen/tetooslogo.png" style="width:384px">
+        <img draggable="false" src="./assets/loadingscreen/loadingbar.gif">
+        <p style="position: fixed; left:0; bottom: 0; margin:8px;">Copyright © Teto Corporation</p>
+        <img draggable="false" src="./assets/loadingscreen/tetocorp.png" style="position: fixed; right:0; bottom: 0; height:20px; margin:8px;">
+    </div>
+    <script>
+        async function switchWeb() {
+            window.location='logoff.html'
+        }
 
+        async function proceedWeb() {
+            document.getElementById("toggleMe").style.setProperty("display", "none");
+            setTimeout(switchWeb, 1500);
+        }
+
+        async function startWeb() {
+            document.getElementById("toggleMe").style.setProperty("display", "flex");
+            setTimeout(proceedWeb, 10000);
+        }
+
+        setTimeout(startWeb, 1000);
+    </script>
+</body>
 
 </style>
 </html>

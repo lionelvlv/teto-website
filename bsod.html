@@ -44,6 +44,9 @@
     </p>
 
     <script>
+async function end() {
+    window.location='loading.html'
+}
 async function loop() {
         let errorName = document.querySelector(".errorName");
 
@@ -59,7 +62,13 @@ async function loop() {
             dumpNum.innerHTML = originalDumpMsg + currNum
             currNum += num;
             if (currNum > 100) {
+                const myBody = document.body;
                 dumpNum.innerHTML = originalDumpMsg + 100
+                setTimeout(end, 3000);
+                let newDiv = document.createElement("p");
+                newDiv.innerHTML = "Loading Complete! Starting Teto XP...";
+                newDiv.style.color = "white";
+                myBody.appendChild(newDiv);
             }
         }
 }
