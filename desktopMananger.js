@@ -1,5 +1,6 @@
 var desktop = document.getElementById("desktop");
 const STARTUPSOUND = new Audio("./assets/sounds/startupsound.mp3");
+STARTUPSOUND.volume = 0.4;
 desktop.addEventListener("click", playStartupSound);
 
 function playStartupSound() {
