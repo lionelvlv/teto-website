@@ -1,3 +1,10 @@
+let audioPool = [];
+const POOL_SIZE = 80;
+for (let i = 0; i < POOL_SIZE; i++) {
+	audioPool.push(new Audio("./assets/sounds/error.mp3"));
+}
+let index = 0;
+//const ALERT_SOUND = new Audio('./assets/sounds/error.mp3')
 let alertScript = (w) => {
 	let widget = w.element;
 	var minimizeBtn = widget.querySelector(".minimize");
@@ -9,12 +16,11 @@ let alertScript = (w) => {
 	var alertbox = widget.querySelector(".alertbox");
 	var alertIcon = widget.querySelector(".alertIcon");
 	var drawerElem = widget.querySelector(".drawer")
-
-	const ALERT_SOUND = new Audio('./assets/sounds/error.mp3')
+	audioPool[index].currentTime = 0;
+	audioPool[index].play();
+	index = (index + 1) % POOL_SIZE;
 	const ALERT_ICON = 'assets/icons/error.png'
 	alertIcon.src = ALERT_ICON;
-
-	ALERT_SOUND.play();
 
 	// {btn: btn, event: event}
 	function populateDrawer(btnObjLst) {
