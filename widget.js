@@ -128,7 +128,7 @@ function drag(e, widget) {
 	if (dragData.clickY > widget.offsetHeight - 20) {
 		dragData.dragBottom = true;
 	}
-	if (dragData.dragLeft || dragData.dragRight || dragData.dragUp) {
+	if (dragData.dragLeft || dragData.dragRight || dragData.dragBottom) {
 		let contentMask = widget.querySelector(".contentMask");
 		contentMask.style.display="block";
 		let desktopMark = document.getElementById("contentMask");
