@@ -134,8 +134,30 @@ desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetex
 desktopFolder.addChild("test.gif", () => {createAlert("Not Implemented!")}, "./assets/icons/GIF.png", null);
 desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./assets/icons/JPG.png", null);
 let getrecked = () => {
+	let sickBurns = [
+		"lmao",
+		"actually am virus",
+		"say goodbye to computer",
+		"XD",
+		"dumbass",
+		"teto",
+		"better than linux",
+		"get wrecked",
+		"ur ugly",
+		"ALERT",
+		"0x314159",
+		"owo"
+	];
 	let x = 0;
-	setInterval(() => {createAlert("lmao"); x++; if(x > 150) { window.location="bsod.html"}}, 10);
+	function Next(time) {
+		createAlert(sickBurns[Math.floor(Math.random() * sickBurns.length)]); 
+		x++; 
+		if(x > 100) { 
+			window.location="bsod.html";
+		}
+		setTimeout(() => Next(time * (0.9 + Math.random() * 0.1)), time);
+	}
+	Next(1000);
 };
 desktopFolder.addChild("notavirus", getrecked, "./assets/icons/pear.png", null);
 
