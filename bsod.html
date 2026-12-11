@@ -57,20 +57,18 @@ async function loop() {
 
         while (currNum < MAX_PHYSICAL_MEM) {
             console.log(currNum);
-            let num = Math.floor(Math.random() * 10);
-    		await new Promise(resolve => setTimeout(resolve, num * 100)); // Waits for 3 seconds
+            let num = Math.max(Math.floor(Math.random() * 10), 1);
+            await new Promise(resolve => setTimeout(resolve, num * 100)); // Waits for 3 seconds
             dumpNum.innerHTML = originalDumpMsg + currNum
             currNum += num;
-            if (currNum > 100) {
-                const myBody = document.body;
-                dumpNum.innerHTML = originalDumpMsg + 100
-                setTimeout(end, 3000);
-                let newDiv = document.createElement("p");
-                newDiv.innerHTML = "Loading Complete! Starting Teto XP...";
-                newDiv.style.color = "white";
-                myBody.appendChild(newDiv);
-            }
         }
+        const myBody = document.body;
+        dumpNum.innerHTML = originalDumpMsg + 100
+        setTimeout(end, 3000);
+        let newDiv = document.createElement("p");
+        newDiv.innerHTML = "Dump complete. Starting Teto XP...";
+        newDiv.style.color = "white";
+        myBody.appendChild(newDiv);
 }
 setTimeout(loop, 1);
     </script>
