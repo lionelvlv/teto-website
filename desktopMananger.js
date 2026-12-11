@@ -7,7 +7,11 @@ let startButton = document.getElementById("startbutton");
 document.body.addEventListener("click", (event) => {
 	startButton.classList.toggle("startmenuhighlighted", (event.target.closest("#startbutton") && !event.target.closest(".startMenuIcon")));
 });
-function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, icon = "assets/icons/pear.png", data) {
+
+let previousID = "";
+let pX = 0;
+let pY = 0;
+function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, icon = "assets/icons/pear.png", findEmptySpace = true) {
 	// Grab contents of widget from <template id="$id"> and create a clone of it. 
 	var contents = document.getElementById(id).content.cloneNode(true);
 	// Similarly grab widget template and clone it.
@@ -19,7 +23,6 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 	titleElement.innerHTML = name; 
 	widget.title = name; // Used by taskbar.js
 	widget.image = icon; 	
-	widget.data = data;
 	desktop.appendChild(widget);
 
 	widget.style.setProperty("z-index", String(lastWidgetIndex++));
@@ -38,10 +41,25 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 	if (id in widgetScripts) {
 		 widgetScripts[id](widget); // A function should be added to this for each widget.
 	}
-
+	
+	if (findEmptySpace) {
+		if(previousID == id) {
+			if (pX + w / 2 > desktop.clientWidth) {
+				pX = 0;
+			}
+			if (pY + h / 2 > desktop.clientHeight) {
+				pY = 0;
+			}
+			widget.style.left = pX + 25 + "px";
+			widget.style.top = pY + 25 + "px";
+		}
+	}
+	previousID = id;
+	pX = parseInt(widget.style.left);
+	pY = parseInt(widget.style.top);
 	addTask(widget);
 	updateTaskBar();
-
+	widgets.push(widget);
 	return widget;
 }
 
@@ -115,7 +133,11 @@ desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./ass
 desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
 desktopFolder.addChild("test.gif", () => {createAlert("Not Implemented!")}, "./assets/icons/GIF.png", null);
 desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./assets/icons/JPG.png", null);
-desktopFolder.addChild("notavirus", () => {window.location='bsod.html'}, "./assets/icons/pear.png", null);
+let getrecked = () => {
+	let x = 0;
+	setInterval(() => {createAlert("lmao"); x++; if(x > 150) { window.location="bsod.html"}}, 10);
+};
+desktopFolder.addChild("notavirus", getrecked, "./assets/icons/pear.png", null);
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");

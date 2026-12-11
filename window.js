@@ -15,7 +15,7 @@ class Window {
 									reg.title, 
 									reg.width, reg.height, 
 									reg.x, reg.y, 
-									reg.icon);
+									reg.icon, true);
 
 		this._content = this.element.querySelector(".widgetContent");
 		this._title = reg.title;
