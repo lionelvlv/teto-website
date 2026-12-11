@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Teto OS has crashed :(</title>
+</head>
+
+<body style="background-color:#0000ad">
+    <p style="color:white">
+        A problem has been detected and Windows has been shut down to prevent damage to your computer.
+    </p>
+    <p style="color:white" class="errorName">
+        DPC_WATHCDOG_VIOLATION
+    </p>
+    <p style="color:white">
+        If this is the first time you've seen this Stop error screen, restart your computer. If this screen appears again, follow these steps:
+    </p>    
+
+    <p style="color:white">
+        Check to make sure any new hardware of software is properly installed. If this is a new installation, ask your hardware or software manufacturere for any Windows updates you might need.
+    </p>
+    <p style="color:white">
+        If problems continue, disable or remove any newly installed hardware or software. Disable BIOS memory options such as caching or shadowing. If you need to use Safe Mode to remove or disable components, restart your computer. Press F8 to select Advanced Startup Options, and then select Safe Mode.
+    </p>
+    
+    <p style="color:white">
+        Technical information:
+    </p>
+
+
+    <p style="color:white" class="technicalInfo">
+    *** STOP: 0x0000000A (0x00000000, 0x00000002, 0x00000000, 0x804E47B7)
+    </p>
+    
+    <p style="color:white" class="technicalInfo">
+    *** ntoskrnl.exe - Address 0x804E47B7 base at 0x80400000, DateStamp 0x4802a4e7
+    </p>
+
+    <p style="color:white">
+        Beginning dump of physical memory
+    </p>
+    <p style="color:white" class="dumpNum">
+        Dumping physical memory to disk: 
+    </p>
+
+    <script>
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function wait(ms) {
+    await sleep(ms);  // Waits for 3 seconds
+    console.log(ms + " ms");
+}
+        let errorName = document.querySelector(".errorName");
+
+        let dumpNum = document.querySelector(".dumpNum");
+        let originalDumpMsg = dumpNum.innerHTML; 
+        let currNum = 0;
+        const MAX_PHYSICAL_MEM = 100;
+
+        while (currNum < MAX_PHYSICAL_MEM) {
+            console.log(currNum);
+            let num = Math.floor(Math.random() * 10);
+            wait(num * 1000);
+            dumpNum.innerHTML = originalDumpMsg + currNum
+            currNum += num;
+            if (currNum > 100) {
+                dumpNum.innerHTML = originalDumpMsg + 100
+            }
+        }
+
+    </script>
+</body>
+
+</html>

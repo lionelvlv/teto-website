@@ -115,6 +115,7 @@ desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./ass
 desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
 desktopFolder.addChild("test.gif", () => {createAlert("Not Implemented!")}, "./assets/icons/GIF.png", null);
 desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./assets/icons/JPG.png", null);
+desktopFolder.addChild("notavirus", () => {window.location='bsod.html'}, "./assets/icons/pear.png", null);
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
