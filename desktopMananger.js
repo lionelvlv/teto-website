@@ -1,7 +1,15 @@
+var desktop = document.getElementById("desktop");
+const STARTUPSOUND = new Audio("./assets/sounds/startupsound.mp3");
+desktop.addEventListener("click", playStartupSound);
+
+function playStartupSound() {
+	STARTUPSOUND.play();
+	desktop.removeEventListener("click", playStartupSound);
+}
+
 var widgetScripts = [];
 var widgetHistory = []; 
 var widgetTemplate = document.getElementById("widgetTemplate");
-var desktop = document.getElementById("desktop");
 
 let startButton = document.getElementById("startbutton");
 document.body.addEventListener("click", (event) => {
