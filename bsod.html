@@ -44,14 +44,7 @@
     </p>
 
     <script>
-function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-async function wait(ms) {
-    await sleep(ms);  // Waits for 3 seconds
-    console.log(ms + " ms");
-}
+async function loop() {
         let errorName = document.querySelector(".errorName");
 
         let dumpNum = document.querySelector(".dumpNum");
@@ -62,14 +55,15 @@ async function wait(ms) {
         while (currNum < MAX_PHYSICAL_MEM) {
             console.log(currNum);
             let num = Math.floor(Math.random() * 10);
-            wait(num * 1000);
+    		await new Promise(resolve => setTimeout(resolve, num * 100)); // Waits for 3 seconds
             dumpNum.innerHTML = originalDumpMsg + currNum
             currNum += num;
             if (currNum > 100) {
                 dumpNum.innerHTML = originalDumpMsg + 100
             }
         }
-
+}
+setTimeout(loop, 1);
     </script>
 </body>
 
