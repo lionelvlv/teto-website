@@ -1,16 +1,3 @@
-
-// 		.then(response => {
-// 				if (!response.ok) {
-// 						throw new Error(`HTTP error! Status: ${response.status}`);
-// 				}
-// 				return response.json();  
-// 		})
-// 		.then(data => console.log(data))  
-// 		.catch(error => console.error('Failed to fetch data:', error)); 
-// }
-// var validWords = fetchJSONData();  
-// console.log(validWords);
-
 let wordleScript = (w) => {
 	let widget = w.element;
 	var wordlerows = widget.querySelector(".wordle-rows"); 
@@ -35,7 +22,7 @@ let wordleScript = (w) => {
 		if (isBackspace(event)) {
 			if (guess.text.length > 0 && colIndex > 0) {
 				var currElem = getElem(colIndex - 1, currRowIndex);
-				currElem.children[0].innerHTML = "";
+				currElem.innerHTML = "";
 				currElem.correct = false;
 				currGuessLen -= 1;
 				// string pop here 
@@ -46,7 +33,7 @@ let wordleScript = (w) => {
 
 		if ((currGuessLen < ROW_LENGTH) && (isValidInput(key)) && !(gameOver.over)) {
 			var currElem = getElem(colIndex, currRowIndex);
-			currElem.children[0].innerHTML = key;
+			currElem.innerHTML = key;
 			guess.text = guess.text + key;
 			currElem.correct = word[colIndex] == guess.text[colIndex];
 			currGuessLen++;
@@ -134,21 +121,20 @@ let wordleScript = (w) => {
 		gameOver.over = true;
 		var tetosound = new Audio("./assets/sounds/teto.mp3");
 		tetosound.play();
-		var div = document.createElement("div");
-		div.className = "wordle-button-container";
-		var button = document.createElement("div")
-		button.innerHTML = '<button type="button" class="wordle-button">play again?</button>';
+		var button = document.createElement("button")
+		button.className = "wordle-button";
+		button.innerHTML = "play again?";
 		button.addEventListener("click", () => endGame());
-		div.appendChild(button);
-		wordlerows.appendChild(div);
+		wordlerows.appendChild(button);
 	}
+
 	function resetRows() {
 		for (let i=0; i<ROW_LENGTH; i++) {
 			for (let j=0; j<MAX_GUESSES; j++) {
 				// console.log(i,j);dd
 				var elem = getElem(i, j);
 				// console.log(elem);
-				elem.children[0].innerHTML = "";
+				elem.innerHTML = "";
 				elem.style.setProperty("background-color", "grey");
 			}
 		}
@@ -158,23 +144,10 @@ let wordleScript = (w) => {
 		word = pullWord();
 		for (let i = 0; i < MAX_GUESSES; i++) {
 			var row = document.createElement("div");
-			row.className = "wordle-row-" + i;
-			row.style.setProperty("display", "flex");
-			row.style.setProperty("flex-direction", "row");
+			row.className = "wordle-row";
 			for (let j = 0; j < ROW_LENGTH; j++) {
-				var elem = document.createElement("div");
+				var elem = document.createElement("p");
 				elem.className = "wordle-elem";
-				elem.style.setProperty("background-color", "grey");
-				elem.style.setProperty("width", "20px");
-				elem.style.setProperty("margin", "5px");
-				elem.style.setProperty("padding", "5px");
-				elem.style.setProperty("height", "20px");
-				// decision: each elem knows it's correct letter
-				elem.letter = word[i];
-				var text = document.createElement('div');
-				//text.innerHTML = '<input type="text" id="wordle-row-' + (i+1) + '-elem-' + (j+1) +'"'+ ' style="width: 20px; margin: 5px;">'
-				text.innerHTML = '<p class="wordle-row-' + (i+1) + '-elem-' + (j+1) +'"'+ ' style="width:20px; height:20px;"></p>'
-				elem.appendChild(text);
 				row.appendChild(elem);
 			}
 			wordlerows.appendChild(row);
@@ -206,7 +179,7 @@ let wordleScript = (w) => {
 		for (let i = 0; i < ROW_LENGTH; i++) {
 			// console.log(i, j);
 			var elem = getElem(i, currRowIndex); 
-			elem.children[0].innerHTML = "";
+			elem.innerHTML = "";
 			elem.correct = false;
 			elem.style.setProperty("background-color", "grey");
 		}

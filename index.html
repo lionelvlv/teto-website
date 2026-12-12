@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+	<link rel="stylesheet" href="wordle.css">
 	<link rel="stylesheet" href="styles.css">
 	<link rel="stylesheet" href="widget.css">
 	<link rel="stylesheet" href="taskbar.css">
@@ -125,6 +126,32 @@
 		<template id="wordle">
 			<div class="widgetContent">
 				<div class="wordle-rows">
+				</div>
+				<div class="letters">
+					<div class="row1">
+						<div class="q">Q</div>
+						<div class="w">W</div>
+						<div class="e">E</div>
+						<div class="r">R</div>
+						<div class="t">T</div>
+						<div class="y">Y</div>
+						<div class="u">U</div>
+						<div class="i">I</div>
+						<div class="o">O</div>
+						<div class="p">P</div>
+					</div>
+					<div class="row2">
+						<div class="q">Q</div>
+						<div class="w">W</div>
+						<div class="e">E</div>
+						<div class="r">R</div>
+						<div class="t">T</div>
+						<div class="y">Y</div>
+						<div class="u">U</div>
+						<div class="i">I</div>
+						<div class="o">O</div>
+						<div class="p">P</div>
+					</div>
 				</div>
 			</div>
 		</template>
@@ -297,7 +324,7 @@
 						<div class="sidebar">
 							<div class="normal">
 								<div class="submenu"><span class="title">File and Folder Tasks</span>
-									<div class="item" onclick="createAlert('Not Implemented!')">Make a new folder</div>
+									<div class="item" onclick="this.closest('.widget').willHePerform('new')">Make a new folder</div>
 									<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
 									<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
 								</div>
