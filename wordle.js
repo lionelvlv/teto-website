@@ -135,7 +135,8 @@ let wordleScript = (w) => {
 				var elem = getElem(i, j);
 				// console.log(elem);
 				elem.innerHTML = "";
-				elem.style.setProperty("background-color", "grey");
+				elem.style.setProperty("background-color", "white");
+				elem.style.setProperty("outline-color", "grey");
 			}
 		}
 	}
@@ -194,16 +195,19 @@ let wordleScript = (w) => {
 	// wrong letter? grey
 	function wrongLetter(div) {
 		div.style.setProperty("background-color", "red");
+		div.style.setProperty("outline", "none");
 	}
 
 	function rightLetter(div) {
 		div.style.setProperty("background-color", "green");
+		div.style.setProperty("outline", "none");
 	}
 
 	function wrongBox(div) {
 		div.style.setProperty("background-color", "yellow");
+		div.style.setProperty("outline", "none");
 	}
 }
-registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 258, 344);
+registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 281, 379);
 
 
