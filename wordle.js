@@ -204,6 +204,6 @@ let wordleScript = (w) => {
 		div.style.setProperty("background-color", "yellow");
 	}
 }
-registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 210, 300);
+registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 258, 344);
 
 
