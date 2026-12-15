@@ -1,9 +1,15 @@
 .wordle-elem {
-	background-color: grey;
+	text-transform: capitalize;
+	font-weight: bold;
+	outline: darkgrey solid 1px;
 	width: 20px;
 	margin: 5px;
 	padding: 5px;
 	height: 20px;
+}
+
+.wordle-elem .active {
+	outline: gray solid 1px;
 }
 
 .wordle-row {
@@ -11,3 +17,16 @@
 	flex-direction: row;
 }
 
+.letter {
+	border-radius: 2px;
+	background-color: grey;
+	margin: 3px;
+	padding: 2px;
+}
+
+.keyboard {
+	display:flex; 
+	flex-direction:row;
+	align-items: center;
+	justify-content: center;
+}
