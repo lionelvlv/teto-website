@@ -17,8 +17,6 @@
 <body>
 	<div id="contextMenu" class="dropdown-content"></div>
 	<div id ="desktop" class="hasContextMenu">
-		<div id = "contentMask" style="width:100%; height:100%; background-color: #00000000; position:absolute; top:0; left:0; display:none;"></div> 
-
 		<template id="widgetTemplate">
 			<div class="widget" style="left: 80px; top: 20px; width: 250px; height: 250px;"> 
 				<div class="widgetUI"> 
@@ -43,7 +41,10 @@
 			</div>
 		</template>
 
-		<div style="height:100%;" class ="iconContainer"></div>
+		<div id = "contentMask" style="width:100%; height:100%; background-color: #00000000; position:absolute; top:0; left:0; display:none;"></div> 
+		<div class="fuckingrectangle" style="position:absolute; display:none; background-color: cyan; opacity:0.4;"></div>
+		<div style="height:100%;" class ="iconContainer box-select-region">
+		</div>
 
 		<!-- Player -->
 		<template id = "player">
@@ -245,66 +246,6 @@
 			</div>
 		</template>
 
-		<!-- File Explorer -->
-		<template id="file-explorer">
-			<div class="widgetContent">
-				<div class="file-explorer-body hasContextMenu">
-					<!-- <div class="action-bar"> -->
-					<!-- 	<button class="back-btn"> -->
-					<!-- 		<img class="back-btn-img disabled" src="./assets/fileexplorer/backbtn.png"> -->
-					<!-- 		<span>Back</span> -->
-					<!-- 	</button> -->
-					<!-- 	<button class="fwd-btn"> -->
-					<!-- 		<img class="fwd-btn-img disabled" src="./assets/fileexplorer/fwdbtn.png"> -->
-					<!-- 	</button> -->
-					<!-- </div> -->
-					<div class="address-bar">
-						<span>Address</span>
-						<div class="address-box">
-							<img class="address-bar-icon" src="assets/icons/folder.png">
-							<input type="text" class="address-text"></input>
-						</div>
-					</div>
-					<div class="main">
-						<div class="sidebar">
-							<div class="normal">
-								<div class="submenu"><span class="title">File and Folder Tasks</span>
-									<div class="item" onclick="createAlert('Not Implemented!')">Make a new folder</div>
-									<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
-									<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
-								</div>
-								<div class="submenu"><span class="title">Other Places</span>
-									<div class="item">Desktop</div>
-									<div class="item">My Documents</div>
-									<div class="item">Recycle Bin</div>
-								</div>
-								<div class="submenu"><span class="title">Details</span>
-									<div class="item">Local Disc (C:)</div>
-								</div>
-							</div>
-							<div class="bin">
-								<div class="submenu"><span class="title">Recycle Bin Tasks</span>
-									<div class="item" onclick="deleteAll()">Empty the Recycle Bin</div>
-									<div class="item" onclick="restoreAll()">Restore all items</div>
-								</div>
-								<div class="submenu"><span class="title">Other Places</span>
-									<div class="item">Desktop</div>
-									<div class="item">My Documents</div>
-									<div class="item">My Computer</div>
-								</div>
-								<div class="submenu"><span class="title">Details</span>
-									<div class="item" style="font-weight:bold;">Recycle Bin</div>
-									<div class="item">System Folder</div>
-								</div>
-							</div>
-						</div>
-						<!-- FIXME: WHY DOES THIS WORK??? -->
-						<div><div class="folders"></div></div>
-					</div>
-					<div class="footer"></div>
-				</div>
-			</div>
-		</template>
 		<template id="file-explorer2">
 			<div class="widgetContent">
 				<div class="file-explorer-body hasContextMenu">
@@ -353,8 +294,7 @@
 								</div>
 							</div>
 						</div>
-						<!-- FIXME: WHY DOES THIS WORK??? -->
-						<div><div class="folders"></div></div>
+						<div class="folders box-select-region" style="position:relative; overflow: hidden;"></div>
 					</div>
 					<div class="footer"></div>
 				</div>
@@ -421,7 +361,6 @@
 	<script src="filetree.js"></script>
 	<script src="desktopMananger.js"></script>
 	<script src="selection.js"></script>
-	<script src="fileexplorer.js"></script>
 	<script src="backForwardBehavior.js"></script>
 	<script src="addressBar.js"></script>
 	<script src="fileexplorer2.js"></script>
@@ -447,7 +386,5 @@
 	<script src="alert.js"></script>
 	<script src="icons.js"></script>
 	<script src="calculator.js"></script>
-	<script src="actionbar.js"></script>
-	<!-- must be at bottom to populate desktop icons-->
 </body>
 </html>

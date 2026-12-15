@@ -102,7 +102,6 @@ function titleBarDrag(e, widget) {
 }
 
 function drag(e, widget) {
-	unselect(e);
 	var rect = widget.getBoundingClientRect();
 	dragData.clickX = e.pageX - rect.left;
 	dragData.clickY = e.pageY - rect.top;

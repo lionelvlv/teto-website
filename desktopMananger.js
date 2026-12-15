@@ -140,6 +140,7 @@ desktopFolder.addChild("Minesweeper", () => {createAlert("Not Implemented!")}, "
 desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./assets/icons/tetris.png", null);
 
 desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
+desktopFolder.addChild("pepe.png", null, "./assets/icons/HTML.png", "internetexplorer", "assets/art/pepe.png");
 desktopFolder.addChild("test.gif", () => {createAlert("Not Implemented!")}, "./assets/icons/GIF.png", null);
 desktopFolder.addChild("test.jpg", () => {createAlert("Not Implemented!")}, "./assets/icons/JPG.png", null);
 let getrecked = () => {
