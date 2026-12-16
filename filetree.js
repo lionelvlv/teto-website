@@ -62,6 +62,9 @@ class FileNode {
 
 	adopt(child) {
 		let parent = child.parent;
+		if (parent == this) {
+			return;
+		}
 		parent.children.splice(parent.children.indexOf(child), 1);
 		this.children.push(child);
 		child.parent = this;

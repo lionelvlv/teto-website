@@ -61,6 +61,7 @@ let fe2Script = (w) => {
 		
 	function renderDirectory(folder) {	
 		folders.innerHTML = "";
+		folders.filepath = folder.generateStrFilePath();
 		for (let file of folder.children) {
 			let currElem = document.createElement("div");
 			let elemName = document.createElement("span");
@@ -73,6 +74,7 @@ let fe2Script = (w) => {
 			folders.appendChild(currElem);
 
 			let currFilePath = file.generateStrFilePath();
+			currElem.filepath = currFilePath;
 			if (file.isFolder()) {
 				let func = () => { backForwardBehavior.rebase(currFilePath); };
 				currElem.addEventListener("dblclick", func);

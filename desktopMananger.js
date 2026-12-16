@@ -74,9 +74,6 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 
 document.onmousemove = (e) => {
 	mouseMove(e);
-	if (icon_onmousemove) {
-		icon_onmousemove(e);
-	}
 };
 
 document.onmousedown = mouseDown;
@@ -96,9 +93,6 @@ function mouseUp(ev) {
 	dragData.selected = null;
 	document.body.style.cursor = "initial";
 	mouseState = "up";
-	if (icon_onmouseup) {
-		icon_onmouseup(ev);
-	}
 }
 
 function updateClock() {
