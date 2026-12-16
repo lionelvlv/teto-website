@@ -33,7 +33,8 @@ document.addEventListener("mousedown", (e) => {
 		startX = e.clientX - arRect.left;
 		startY = e.clientY - arRect.top;
 	}
-	else {
+	else if (!e.target.closest("#contextMenu")) {
+		console.log(e.target.id);
 		unselect();
 	}
 });

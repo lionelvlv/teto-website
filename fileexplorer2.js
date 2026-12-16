@@ -13,7 +13,6 @@ let fe2Script = (w) => {
 
 	addressBarText.addEventListener("change", addressBarQuery);
 	w.element.willHePerform = willHePerform;
-	fileExplorerBody.contextMenu = [ {name: "Create Folder", func: ()=> w.element.willHePerform("new") } ];
 	generateDropdown("File", ["Open", "New", "Delete", "Rename", "Upload"], w.element);
 	generateDropdown("Edit", ["Undo", "Cut", "Copy", "Paste"], w.element);
 
@@ -61,6 +60,8 @@ let fe2Script = (w) => {
 		
 	function renderDirectory(folder) {	
 		folders.innerHTML = "";
+		fileExplorerBody.contextMenu = [{name: "Create Folder", func: ()=> w.element.willHePerform("new") }, 
+									    {name: "Paste", func: ()=> paste(folder)}];
 		folders.filepath = folder.generateStrFilePath();
 		for (let file of folder.children) {
 			let currElem = document.createElement("div");

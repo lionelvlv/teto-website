@@ -65,6 +65,17 @@ function updateDesktopIcons () {
           iconDict[node.generateStrFilePath()] = new IconObj(parseInt(icon.style.left), parseInt(icon.style.top), icon)
       }
 	}
+	
+	// This needs to be done if the file was moved via cut/paste;
+	let toRemove = [];
+    for (const [key, value] of Object.entries(iconDict)) {
+		if (getFileFromPath(key) == null) {
+			toRemove.push(key);
+		}
+	}
+	for (let path of toRemove) {
+		delete iconDict[path];
+	}
 }
 
 // Source - https://stackoverflow.com/a/6593467

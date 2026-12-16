@@ -183,12 +183,34 @@ for (let smp of startmenuPrograms) {
 	startmenuleft.prepend(smIcon);	
 }	
 
+let cutFiles = []
+
 function contextMenuFactory(node) {
 	return [{ name: "Open", func: () => node.value()},
+			{ name: "Cut", func: cut},
 			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
 			{ name:"Delete", func: () => recycleBin.adopt(node)}];
 }
-desktop.contextMenu = [ {name: "Create Folder", func: ()=> {desktopFolder.addChild(prompt("Folder Name?"));} } ];
+function cut() {
+	cutFiles = [];
+	console.log(selectedList);
+	selectedList.forEach((i)=> cutFiles.push(i.filepath));
+	console.log(cutFiles);
+}
+
+function paste(folder) {
+	console.log(cutFiles);
+	for (let x of cutFiles) {
+		let node = getFileFromPath(x);
+		if (node) {
+			folder.adopt(node);
+		}
+			
+	}
+	cutFiles = [];
+}
+desktop.contextMenu = [ {name: "Create Folder", func: ()=> {desktopFolder.addChild(prompt("Folder Name?"));}}, 
+						{name: "Paste", func: ()=> {paste(desktopFolder);}}];
 
 let contextMenu = document.getElementById("contextMenu");
 document.addEventListener('contextmenu', function(e) {
@@ -203,9 +225,11 @@ document.addEventListener('contextmenu', function(e) {
 			let b = document.createElement("div");
 			b.classList.add("dropdown-btn");
 			b.onclick = button.func;
+			b.addEventListener("mousedown", (e) => {e.preventDefault();});
 			b.innerHTML = button.name;
 			contextMenu.appendChild(b);
 		}
+//		div.appendChild(contextMenu);
 	}
     e.preventDefault();
   }, false);
