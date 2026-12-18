@@ -189,7 +189,7 @@ function contextMenuFactory(node) {
 	return [{ name: "Open", func: () => node.value()},
 			{ name: "Cut", func: cut},
 			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
-			{ name:"Delete", func: () => recycleBin.adopt(node)}];
+			{ name:"Delete", func: del}];
 }
 function cut() {
 	cutFiles = [];
@@ -198,8 +198,18 @@ function cut() {
 	console.log(cutFiles);
 }
 
+function del() {
+	selectedListFilePath = []
+	selectedList.forEach((i)=> selectedListFilePath.push(i.filepath));
+	for (let x of selectedListFilePath) {
+		let node = getFileFromPath(x);
+		if (node) {
+			recycleBin.adopt(node);
+		}
+	}
+}
+
 function paste(folder) {
-	console.log(cutFiles);
 	for (let x of cutFiles) {
 		let node = getFileFromPath(x);
 		if (node) {
