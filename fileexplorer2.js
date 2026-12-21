@@ -124,8 +124,21 @@ let fe2Script = (w) => {
 				var input = document.createElement('input');
 				input.type = 'file';
 				input.onchange = e => { 
-					var file = e.target.files[0]; 
-					directory.addChild(file.name, null, "./assets/icons/HTML.png", "internetexplorer", URL.createObjectURL(file));
+					var file = e.target.files[0];
+					let type = file.type.split("/")[0];
+					let subtype = file.type.split("/").pop();
+					console.log(type);
+					let icon = "./assets/icons/HTML.png";
+					let program = "internetexplorer";
+					if (type == "image") {
+						icon = "./assets/icons/JPG.png";
+						if (subtype == "gif") {
+							icon = "./assets/icons/GIF.png";
+						} 
+						program = "imageviewer";
+					}
+					directory.addChild(file.name, null, icon, program, URL.createObjectURL(file));
+					
 				}
 				input.click();
 				break;
