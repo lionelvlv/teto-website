@@ -27,12 +27,13 @@ class FileNode {
 		}
 		else {
 			if (this.application) {
-				return new Window(this.application, this.generateStrFilePath());
+				let w = new Window(this.application, this.generateStrFilePath());
+				if (this.value) {
+					this.value(w);
+				}
+				return w;
 			}
-			else {
-				this.value();
-				return true;
-			}
+			return false;
 		}
 	}	
 	addCallBack(func) {

@@ -136,6 +136,21 @@ desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./ass
 desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
 desktopFolder.addChild("pepe.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/art/pepe.png");
 desktopFolder.addChild("loadingbar.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/loadingscreen/loadingbar.gif");
+let credits = "Everything on this website was made by hand, by humans, for the pure love of the game.\n\nDevelopers: Lionel Vernao, Ian Hyshiver" +
+				"\n\nContent \"barrowed\":\nPepe Image, Otaku-Vs: youtu.be/WrkzTrHf2S4 0:53";
+
+function addIconToReadMe(w) {
+	let div = document.createElement("img");
+	div.style.position = "absolute";
+	div.style.right = "0";
+	div.style.bottom = "0";
+	div.style.width = "50px";
+	div.style.padding = "10px";
+	div.style.setProperty("pointer-events", "none");
+	div.src = "./assets/Organic.png";
+	w.content.appendChild(div)
+}
+desktopFolder.addChild("README.txt", addIconToReadMe, "./assets/icons/notes.png", "notes", credits);
 let getrecked = () => {
 	let sickBurns = [
 		"lmao",
