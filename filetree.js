@@ -1,7 +1,7 @@
 // DESIGN CHOICE: a folder is a FileNode with no value
 // a file is a FileNode with a value
 class FileNode {
-    constructor(key, value=null, icon=null, application, data) {
+    constructor(key, value=null, icon=null, application, data, mutable = true) {
 		this.key = key;
 		this.value = value;
 		this.application = application;
@@ -9,7 +9,7 @@ class FileNode {
 		this.children = [];
 		this.parent = null;
 		this._icon = icon ?? "./assets/icons/folder.png";
-		
+		this.mutable = mutable;
 		this.callbacks = []
     }
 	set icon(path) {
@@ -33,6 +33,10 @@ class FileNode {
 				}
 				return w;
 			}
+			else if (this.value) {
+				this.value(this);
+				return true;
+			}
 			return false;
 		}
 	}	
@@ -49,19 +53,31 @@ class FileNode {
 		}
 	}
 	setKey(key) {
+		if (!this.mutable) {
+			return;
+		}
 		this.key = key;
 		this.parent.envokeCallBacks();
 	}
 	setValue(value) {
+		if (!this.mutable) {
+			return;
+		}
 		this.value = value;
 		this.parent.envokeCallBacks();
 	}
 
 	suicide() {
+		if (!this.mutable) {
+			return;
+		}
 		this.parent.destoryChild(this.key);
 	}
 
 	adopt(child) {
+		if (!child.mutable) {
+			return;
+		}
 		let parent = child.parent;
 		if (parent == this) {
 			return;
@@ -78,14 +94,17 @@ class FileNode {
 		if (!child) {
 			return false;
 		}
+		if (!child.mutable) {
+			return false;
+		}	
 		let parent = child.parent;
 		parent.children.splice(parent.children.indexOf(child), 1);
 		this.envokeCallBacks();
 		return true;
 	}
 
-	addChild(key, value=null, icon=null, application, data) {
-		var newFileNode = new FileNode(key, value, icon, application, data);
+	addChild(key, value=null, icon=null, application, data, mutable) {
+		var newFileNode = new FileNode(key, value, icon, application, data, mutable);
 		newFileNode.parent = this;
 		this.children.push(newFileNode);
 		this.envokeCallBacks();
@@ -198,4 +217,11 @@ class FileNode {
 
 function getFileFromPath(str) {
 	return thisPC.parseYourMom(str);
+}
+
+function openFromPath(path) {
+	let file = getFileFromPath(path);
+	if (file) {
+		file.open();
+	}
 }
