@@ -60,7 +60,8 @@ let fe2Script = (w) => {
 		
 	function renderDirectory(folder) {	
 		folders.innerHTML = "";
-		fileExplorerBody.contextMenu = [{name: "Create Folder", func: ()=> w.element.willHePerform("new") }, 
+		fileExplorerBody.contextMenu = [{name: "Create Folder", func: ()=> w.element.willHePerform("new") },
+										{name: "Upload", func:() => {upload(folder);}}, 
 									    {name: "Paste", func: ()=> paste(folder)}];
 		folders.filepath = folder.generateStrFilePath();
 		for (let file of folder.children) {
@@ -108,7 +109,7 @@ let fe2Script = (w) => {
 					openFileNode.open();
 				} 
 				else {
-					changeDirectory(dir);	
+					changeDirectory(directory);	
 				}
 				break;
 
@@ -121,26 +122,7 @@ let fe2Script = (w) => {
 				break;
 	
 			case "upload":
-				var input = document.createElement('input');
-				input.type = 'file';
-				input.onchange = e => { 
-					var file = e.target.files[0];
-					let type = file.type.split("/")[0];
-					let subtype = file.type.split("/").pop();
-					console.log(type);
-					let icon = "./assets/icons/HTML.png";
-					let program = "internetexplorer";
-					if (type == "image") {
-						icon = "./assets/icons/JPG.png";
-						if (subtype == "gif") {
-							icon = "./assets/icons/GIF.png";
-						} 
-						program = "imageviewer";
-					}
-					directory.addChild(file.name, null, icon, program, URL.createObjectURL(file));
-					
-				}
-				input.click();
+				upload(workingDirectory);
 				break;
 
 			case "rename":

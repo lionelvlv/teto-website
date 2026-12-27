@@ -127,7 +127,7 @@ desktopFolder.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocra
 desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
 desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
 
-desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Desktop\\Wordle");
+//desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Desktop\\Wordle");
 
 desktopFolder.addChild("2048", () => {createAlert("Not Implemented!")}, "./assets/icons/2048logo.png", null);
 desktopFolder.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
@@ -236,7 +236,38 @@ function paste(folder) {
 	}
 	cutFiles = [];
 }
-desktop.contextMenu = [ {name: "Create Folder", func: ()=> {desktopFolder.addChild(prompt("Folder Name?"));}}, 
+
+function upload(folder) {
+	var input = document.createElement('input');
+	input.type = 'file';
+	input.onchange = async (e) => { 
+		var file = e.target.files[0];
+		let type = file.type.split("/")[0];
+		let subtype = file.type.split("/").pop();
+		let icon = "./assets/icons/HTML.png";
+		let program = "internetexplorer";
+	 	let data = URL.createObjectURL(file);
+		if (type == "image") {
+			icon = "./assets/icons/JPG.png";
+			if (subtype == "gif") {
+				icon = "./assets/icons/GIF.png";
+			} 
+			program = "imageviewer";
+		}
+	
+		if (type == "text" && subtype == "plain") {
+			program = "notes";
+			data = await file.text().then();
+			icon = "./assets/icons/notes.png"
+		}
+		folder.addChild(file.name, null, icon, program, data);
+		
+	}
+	input.click();
+}
+
+desktop.contextMenu = [ {name: "Create Folder", func: ()=> {desktopFolder.addChild(prompt("Folder Name?"));}},
+						{name: "Upload", func: ()=> {upload(desktopFolder);}}, 
 						{name: "Paste", func: ()=> {paste(desktopFolder);}}];
 
 let contextMenu = document.getElementById("contextMenu");
