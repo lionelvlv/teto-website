@@ -33,6 +33,7 @@ let wordleScript = (w) => {
 			if (guess.text.length > 0 && colIndex > 0) {
 				var currElem = getElem(colIndex - 1, currRowIndex);
 				currElem.innerHTML = "";
+				currElem.classList.remove("active");
 				currElem.correct = false;
 				currGuessLen -= 1;
 				// string pop here 
@@ -44,6 +45,7 @@ let wordleScript = (w) => {
 		if ((currGuessLen < ROW_LENGTH) && (isValidInput(key)) && !(gameOver.over)) {
 			var currElem = getElem(colIndex, currRowIndex);
 			currElem.innerHTML = key;
+			currElem.classList.add("active");
 			guess.text = guess.text + key;
 			currElem.correct = word[colIndex] == guess.text[colIndex];
 			currGuessLen++;
@@ -60,6 +62,10 @@ let wordleScript = (w) => {
 					letterMap[currChar] += 1;
 				}
 			}
+			
+			// UPDATE COLORS HERE
+			flipAnimRow(currRowIndex);
+
 			for (let i=0; i < ROW_LENGTH; i++) {
 				var currElem = getElem(i, currRowIndex);
 				if (guess.text[i] == word[i]) {
@@ -78,6 +84,7 @@ let wordleScript = (w) => {
 					letterMap[guess.text[i]] -= 1;
 				}
 			}
+
 			if ((guess.text == word) && !gameOver.over) {
 				addPromptButton();
 				return;
@@ -94,6 +101,16 @@ let wordleScript = (w) => {
 			alert("the word was " + word);
 			addPromptButton();
 			return;
+		}
+	}
+
+	function flipAnimRow(rowIndex, colIndex=0) {
+		if (colIndex == ROW_LENGTH) {
+			return;
+		}
+		if (colIndex < ROW_LENGTH) {
+			getElem(colIndex, rowIndex).classList.add("flip");
+			setTimeout(() => {flipAnimRow(rowIndex, colIndex + 1)}, 200); 
 		}
 	}
 
@@ -115,7 +132,7 @@ let wordleScript = (w) => {
 
 	function endGame() {
 		gameOver.over = false;
-		var goodbye = widget.querySelector(".wordle-button-container");
+		var goodbye = widget.querySelector(".wordle-button");
 		goodbye.remove();
 		resetRows();
 		currGuess = 0;
@@ -143,8 +160,7 @@ let wordleScript = (w) => {
 				var elem = getElem(i, j);
 				// console.log(elem);
 				elem.innerHTML = "";
-				elem.style.setProperty("background-color", "white");
-				elem.style.setProperty("outline-color", "grey");
+				elem.classList.remove("correct", "wrong", "flip", "active", "yellow");
 			}
 		}
 	}
@@ -182,18 +198,6 @@ let wordleScript = (w) => {
 		currGuessLen=0;
 	}
 
-	function resetRow() {
-		guess.text="";
-		currGuessLen=0;
-		for (let i = 0; i < ROW_LENGTH; i++) {
-			// console.log(i, j);
-			var elem = getElem(i, currRowIndex); 
-			elem.innerHTML = "";
-			elem.correct = false;
-			elem.style.setProperty("background-color", "white");
-			elem.style.setProperty("outline-color", "grey");
-		}
-	}
 	function isValidInput(str) {
 		// @SOURCE: https://stackoverflow.com/questions/9862761/how-to-check-if-character-is-a-letter-in-javascript
 		return str.length === 1 && str.match(/[a-z]/i);
@@ -203,18 +207,15 @@ let wordleScript = (w) => {
 	// right letter in wrong spot? yellow
 	// wrong letter? grey
 	function wrongLetter(div) {
-		div.style.setProperty("background-color", "red");
-		div.style.setProperty("outline", "none");
+		div.classList.add("wrong");
 	}
 
 	function rightLetter(div) {
-		div.style.setProperty("background-color", "green");
-		div.style.setProperty("outline", "none");
+		div.classList.add("correct");
 	}
 
 	function wrongBox(div) {
-		div.style.setProperty("background-color", "yellow");
-		div.style.setProperty("outline", "none");
+		div.classList.add("yellow");
 	}
 }
 registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 281, 379);
