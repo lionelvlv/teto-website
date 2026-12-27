@@ -6,7 +6,6 @@
 	margin: 5px;
 	padding: 5px;
 	height: 20px;
-	filter: saturate(0);
 }
 
 .correct {
@@ -68,11 +67,6 @@
 	animation-duration: 0.15s;
 }
 
-.flip {
-	animation-name: flip;
-	animation-duration: 0.5s;
-	animation-fill-mode: forwards;
-}
 
 @keyframes bounce {
   0%   {
@@ -83,15 +77,55 @@
 	}
 }
 
+.flip {
+	animation-name: flip;
+	animation-duration: 0.6s;
+	animation-fill-mode: backwards;
+}
+
+.flip.correct {
+	animation-name: correctflip;
+}
+.flip.yellow {
+	animation-name: yellowflip;
+}
+
+
 @keyframes flip {
-  0%   {
-		filter: saturate(0);
-		transform: scale(1, 0);
-	}
-  50%  {
-	}
-  100% {
-		transform: scale(1, 1);
-		filter: saturate(100%);
-	}
+  0% {
+		transform: rotate3d(0,0,0,0);
+		background-color: grey;
+  }
+  49% {
+		background-color: grey;
+  }
+  50% {
+		transform: rotate3d(1,0,0,90deg);
+  }
+}
+@keyframes correctflip {
+  0% {
+		transform: rotate3d(0,0,0,0);
+		background-color: grey;
+  }
+  49% {
+		background-color: grey;
+  }
+  50% {
+		background-color: green;
+		transform: rotate3d(1,0,0,90deg);
+  }
+}
+@keyframes yellowflip {
+  0% {
+		transform: rotate3d(0,0,0,0);
+		background-color: grey;
+  }
+  49% {
+		background-color: grey;
+  }
+  50% {
+		background-color: yellow;
+		transform: rotate3d(1,0,0,90deg);
+  }
 }

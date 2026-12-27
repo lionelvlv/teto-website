@@ -105,13 +105,18 @@ let wordleScript = (w) => {
 	}
 
 	function flipAnimRow(rowIndex, colIndex=0) {
-		if (colIndex == ROW_LENGTH) {
-			return;
+		for (let i = 0; i < ROW_LENGTH; i++) {
+			let elem = getElem(colIndex + i, rowIndex);	
+			elem.classList.add("flip");
+			elem.style.setProperty("animation-delay", (200 * i) + "ms");
 		}
-		if (colIndex < ROW_LENGTH) {
-			getElem(colIndex, rowIndex).classList.add("flip");
-			setTimeout(() => {flipAnimRow(rowIndex, colIndex + 1)}, 200); 
-		}
+//		if (colIndex == ROW_LENGTH) {
+//			return;
+//		}
+//		if (colIndex < ROW_LENGTH) {
+//			getElem(colIndex, rowIndex).classList.add("flip");
+//			setTimeout(() => {flipAnimRow(rowIndex, colIndex + 1)}, 200); 
+//		}
 	}
 
 	function isEnter(key) {
