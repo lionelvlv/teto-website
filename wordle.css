@@ -30,21 +30,25 @@
 
 .letter {
 	border-radius: 2px;
-	background-color: darkgrey;
+	background-color: #a7afb9;
 	margin: 3px;
 	padding: 2px;
+	color: black;
 }
 
 .letter.wrong {
-	background-color: grey;
+	background-color: #59595a;
+	color: white;
 }
 
 .letter.correct {
 	background-color: green;
+	color: white;
 }
 
 .letter.yellow {
 	background-color: yellow;
+	color: white;
 }
 
 .letters {
