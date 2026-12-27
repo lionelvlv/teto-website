@@ -25,7 +25,7 @@ let wordleScript = (w) => {
 	function handleInput(key) {
 		if (key == '⌫') {
 			key = 'Backspace';
-		} else if (key == "ENTER") {
+		} else if (key == 'ENTER') {
 			key = 'Enter';
 		}
 		var colIndex = currGuessLen;
@@ -34,24 +34,21 @@ let wordleScript = (w) => {
 				var currElem = getElem(colIndex - 1, currRowIndex);
 				currElem.innerHTML = "";
 				currElem.classList.remove("active");
-				currElem.correct = false;
 				currGuessLen -= 1;
 				// string pop here 
 				guess.text = guess.text.substring(0, guess.text.length - 1);
 			}
 			return;
 		}
-
-		if ((currGuessLen < ROW_LENGTH) && (isValidInput(key)) && !(gameOver.over)) {
+		if ((colIndex < ROW_LENGTH) && (isValidInput(key)) && !(gameOver.over)) {
 			var currElem = getElem(colIndex, currRowIndex);
 			currElem.innerHTML = key;
 			currElem.classList.add("active");
-			guess.text = guess.text + key;
-			currElem.correct = word[colIndex] == guess.text[colIndex];
+			guess.text = guess.text + key.toLowerCase();
 			currGuessLen++;
 		} 
 		// @SOURCE: https://stackoverflow.com/questions/7060750/detect-the-enter-key-in-a-text-input-field
-		if ((isEnter(key)) && currGuessLen >= ROW_LENGTH && isValidWord(guess)) {
+		if ((isEnter(key)) && colIndex >= ROW_LENGTH && isValidWord(guess)) {
 			// process row here
 			letterMap = new Map();
 			for (let z = 0; z < word.length; z++) {
@@ -93,7 +90,7 @@ let wordleScript = (w) => {
 				currGuess++;
 				nextRow();
 			}
-		} else if (currGuessLen >= (ROW_LENGTH) && isEnter(key)) {
+		} else if (colIndex >= (ROW_LENGTH) && isEnter(key)) {
 			// INVALID INPUT HANDLED HERE
 		} 
 
@@ -156,7 +153,7 @@ let wordleScript = (w) => {
 		button.className = "wordle-button";
 		button.innerHTML = "play again?";
 		button.addEventListener("click", () => endGame());
-		wordlerows.appendChild(button);
+		widget.querySelector(".widgetContent").appendChild(button);
 	}
 
 	function resetRows() {
@@ -224,19 +221,22 @@ let wordleScript = (w) => {
 	// wrong letter? grey
 	function wrongLetter(div) {
 		div.classList.add("wrong");
-		let currLetterelem = letters.querySelector(".letter." + div.innerHTML);
+		div.classList.remove("active");
+		let currLetterelem = letters.querySelector(".letter." + div.innerHTML.toLowerCase());
 		currLetterelem.classList.add("wrong");
 	}
 
 	function rightLetter(div) {
 		div.classList.add("correct");
-		let currLetterelem = letters.querySelector(".letter." + div.innerHTML);
+		div.classList.remove("active");
+		let currLetterelem = letters.querySelector(".letter." + div.innerHTML.toLowerCase());
 		currLetterelem.classList.add("correct");
 	}
 
 	function wrongBox(div) {
 		div.classList.add("yellow");
-		let currLetterelem = letters.querySelector(".letter." + div.innerHTML);
+		div.classList.remove("active");
+		let currLetterelem = letters.querySelector(".letter." + div.innerHTML.toLowerCase());
 		currLetterelem.classList.add("yellow");
 	}
 }

@@ -47,6 +47,10 @@
 	background-color: yellow;
 }
 
+.letters {
+	display: flex;
+	flex-direction: column;
+}
 .keyboard {
 	display:flex; 
 	flex-direction:row;
@@ -129,3 +133,13 @@
 		transform: rotate3d(1,0,0,90deg);
   }
 }
+
+.wordle-button {
+	left: 0;
+	right: 0;
+	width: fit-content;
+	margin: auto;
+	align-self: center;
+	justify-content: center;
+}
+
