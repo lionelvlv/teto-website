@@ -106,7 +106,7 @@ let wordleScript = (w) => {
 
 	function flipAnimRow(rowIndex, colIndex=0) {
 		for (let i = 0; i < ROW_LENGTH; i++) {
-			let elem = getElem(colIndex + i, rowIndex);	
+			let elem = getElem(i, rowIndex);	
 			elem.classList.add("flip");
 			elem.style.setProperty("animation-delay", (200 * i) + "ms");
 		}
@@ -167,6 +167,7 @@ let wordleScript = (w) => {
 				// console.log(elem);
 				elem.innerHTML = "";
 				elem.classList.remove("correct", "wrong", "flip", "active", "yellow");
+				elem.style.setProperty("animation-delay", "0ms");
 			}
 		}
 		resetKeyboard();
