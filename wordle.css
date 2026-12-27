@@ -8,6 +8,7 @@
 	height: 20px;
 }
 
+
 .wordle-elem .active {
 	outline: gray solid 1px;
 }
@@ -28,5 +29,12 @@
 	display:flex; 
 	flex-direction:row;
 	align-items: center;
+	justify-content: center;
+}
+
+.wordle.widgetContent {
+	display: flex; 
+	flex-direction: column; 
+	align-items: center; 
 	justify-content: center;
 }
