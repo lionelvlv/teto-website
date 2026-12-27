@@ -50,9 +50,11 @@ let alertScript = (w) => {
 	populateDrawer(basic);
 }
 registerProgram("alert", alertScript, "Windows", "assets/icons/windowsxplogo.png", 562, 131, 650, 330); 
+
 function createAlert(msg) {
 	let w = new Window("alert", "c:/");
 	var alertms = w.content.querySelector(".alertspan");
 	alertms.innerHTML = msg;
 }
+
 
