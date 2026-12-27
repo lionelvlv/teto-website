@@ -114,6 +114,7 @@ let wordleScript = (w) => {
 		}
 	}
 
+
 	function isEnter(key) {
 		return (key == 'Enter');
 	}
@@ -163,6 +164,15 @@ let wordleScript = (w) => {
 				elem.classList.remove("correct", "wrong", "flip", "active", "yellow");
 			}
 		}
+		resetKeyboard();
+	}
+
+	function resetKeyboard() {
+		for (keyboard of letters.children) {
+			for (letter of keyboard.children) {
+				letter.classList.remove("correct", "wrong", "yellow");
+			}
+		}
 	}
 
 	function buildBoard() {
@@ -208,14 +218,20 @@ let wordleScript = (w) => {
 	// wrong letter? grey
 	function wrongLetter(div) {
 		div.classList.add("wrong");
+		let currLetterelem = letters.querySelector(".letter." + div.innerHTML);
+		currLetterelem.classList.add("wrong");
 	}
 
 	function rightLetter(div) {
 		div.classList.add("correct");
+		let currLetterelem = letters.querySelector(".letter." + div.innerHTML);
+		currLetterelem.classList.add("correct");
 	}
 
 	function wrongBox(div) {
 		div.classList.add("yellow");
+		let currLetterelem = letters.querySelector(".letter." + div.innerHTML);
+		currLetterelem.classList.add("yellow");
 	}
 }
 registerProgram("wordle", wordleScript, "wordle", "assets/icons/wordle.png", 281, 379);
