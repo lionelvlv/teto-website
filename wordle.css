@@ -23,6 +23,9 @@
 	background-color: yellow;
 }
 
+.wordle-rows {
+	margin-top: 20px;
+}
 .wordle-row {
 	display: flex;
 	flex-direction: row;
@@ -54,6 +57,7 @@
 .letters {
 	display: flex;
 	flex-direction: column;
+	margin-bottom: 20px;
 }
 .keyboard {
 	display:flex; 
@@ -138,12 +142,45 @@
   }
 }
 
-.wordle-button {
-	left: 0;
-	right: 0;
-	width: fit-content;
-	margin: auto;
-	align-self: center;
-	justify-content: center;
+.shake {
+	animation: shake 0.5s;
 }
 
+@keyframes shake {
+  0% { transform: translate(1px, 0px)}
+  10% { transform: translate(-1px, 0px)}
+  20% { transform: translate(-3px, 0px)}
+  30% { transform: translate(3px, 0px)}
+  40% { transform: translate(1px, 0px)}
+  50% { transform: translate(-1px, 0px)}
+  60% { transform: translate(-3px, 0px)}
+  70% { transform: translate(3px, 0px)}
+  80% { transform: translate(-1px, 0px)}
+  90% { transform: translate(1px, 0px)}
+  100% { transform: translate(1px, 0px)}
+}
+
+.wordle-button {
+	background-color: black;
+	color: white;
+	padding: 5px;
+	border-radius: 3px;
+	opacity: 0;
+	position: relative;
+	bottom: 180px;
+}
+
+.wordle-button:hover {
+	color: black;
+	background-color: white;
+}
+
+.answer {
+	position: relative;
+	top: 50px;
+	opacity: 0;
+	padding: 5px;
+	border-radius: 3px;
+	background-color: black;
+	color: white;
+}
