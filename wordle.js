@@ -149,6 +149,7 @@ let wordleScript = (w) => {
 		gameOver.over = true;
 		var tetosound = new Audio("./assets/sounds/teto.mp3");
 		tetosound.play();
+		fatTetoSplash();
 		var button = document.createElement("button")
 		button.className = "wordle-button";
 		button.innerHTML = "play again?";

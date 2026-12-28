@@ -147,3 +147,20 @@
 	justify-content: center;
 }
 
+.teto {
+	animation-name: ghost;
+	animation-duration: 3s;
+	animation-fill-mode: forwards;
+}
+
+@keyframes ghost {
+	0% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 100;
+	}
+	100% {
+		opacity: 0;
+	}
+}

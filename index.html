@@ -34,7 +34,7 @@
 	<link rel="stylesheet" href="alert.css">
 	<link rel="stylesheet" href="calculator.css">
 	<link rel="stylesheet" href="actionBar.css">
-	
+	<link rel="stylesheet" href="animations.css">
 
 	<title>Teto OS</title>
 </head>
@@ -70,6 +70,9 @@
 		<div style="height:100%;" id ="iconContainer" class ="box-select-region">
 		</div>
 
+		<!-- splashes -->
+		<img class="fatTeto" src="assets/fatteto.png" style="opacity:0; z-index:9999; width: 200px; height: 200px; position: absolute; left: 500px; top: 500px;">
+		
 		<!-- Player -->
 		<template id = "player">
 			<div class="widgetContent">
@@ -427,5 +430,6 @@
 	<script src="icons.js"></script>
 	<script src="calculator.js"></script>
 	<script src="imageviewer.js"></script>
+	<script src="splash.js"></script>
 </body>
 </html>
