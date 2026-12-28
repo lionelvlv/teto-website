@@ -104,7 +104,7 @@ let wordleScript = (w) => {
 
 		if (currGuess >= MAX_GUESSES && !gameOver.over) {
 			answerDiv.innerHTML = word;
-			ghostEffect(answerDiv, 10);
+			ghostEffect(answerDiv, 7);
 			addPromptButton();
 			return;
 		}
