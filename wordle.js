@@ -1,5 +1,6 @@
 let wordleScript = (w) => {
 	let widget = w.element;
+	let answerDiv = widget.querySelector(".answer");
 	var wordlerows = widget.querySelector(".wordle-rows"); 
 	var letters = widget.querySelector(".letters");
 	letters.addEventListener("click", (event) => {handleInput(event.target.innerHTML)})
@@ -12,6 +13,8 @@ let wordleScript = (w) => {
 	var currRowIndex = 0;
 	var guess = { text: "", };
 	var gameOver = { over: false, };
+	var button = widget.querySelector(".wordle-button");
+	button.addEventListener("click", () => endGame());
 
 	document.addEventListener("keydown", function(event) {
 		if (!w.isForeground) {
@@ -33,7 +36,6 @@ let wordleScript = (w) => {
 			if (guess.text.length > 0 && colIndex > 0) {
 				var currElem = getElem(colIndex - 1, currRowIndex);
 				currElem.innerHTML = "";
-				currElem.classList.remove("active");
 				currGuessLen -= 1;
 				// string pop here 
 				guess.text = guess.text.substring(0, guess.text.length - 1);
@@ -44,6 +46,7 @@ let wordleScript = (w) => {
 			var currElem = getElem(colIndex, currRowIndex);
 			currElem.innerHTML = key;
 			currElem.classList.add("active");
+			setTimeout(() => {currElem.classList.remove("active")}, 150);
 			guess.text = guess.text + key.toLowerCase();
 			currGuessLen++;
 		} 
@@ -92,10 +95,16 @@ let wordleScript = (w) => {
 			}
 		} else if (colIndex >= (ROW_LENGTH) && isEnter(key)) {
 			// INVALID INPUT HANDLED HERE
+			for (let z = 0; z < ROW_LENGTH; z++) {
+				let elem = getElem(z, currRowIndex);
+				elem.classList.add("shake");
+				setTimeout(() => {elem.classList.remove("shake")}, 500);
+			}
 		} 
 
 		if (currGuess >= MAX_GUESSES && !gameOver.over) {
-			alert("the word was " + word);
+			answerDiv.innerHTML = word;
+			ghostEffect(answerDiv, 10);
 			addPromptButton();
 			return;
 		}
@@ -134,9 +143,11 @@ let wordleScript = (w) => {
 	}
 
 	function endGame() {
+		if (gameOver.over == false) {
+			return;
+		}
+		button.style.opacity = 0;
 		gameOver.over = false;
-		var goodbye = widget.querySelector(".wordle-button");
-		goodbye.remove();
 		resetRows();
 		currGuess = 0;
 		currRowIndex = 0;
@@ -146,15 +157,11 @@ let wordleScript = (w) => {
 	}
 
 	function addPromptButton() {
+		button.style.opacity = 1;
 		gameOver.over = true;
 		var tetosound = new Audio("./assets/sounds/teto.mp3");
 		tetosound.play();
 		fatTetoSplash();
-		var button = document.createElement("button")
-		button.className = "wordle-button";
-		button.innerHTML = "play again?";
-		button.addEventListener("click", () => endGame());
-		widget.querySelector(".widgetContent").appendChild(button);
 	}
 
 	function resetRows() {
