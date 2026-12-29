@@ -1,7 +1,7 @@
 // DESIGN CHOICE: a folder is a FileNode with no value
 // a file is a FileNode with a value
 class FileNode {
-    constructor(key, value=null, icon=null, application, data, mutable = true, shortcut=false) {
+    constructor(key, value=null, icon=null, application, data, mutable = true) {
 		this.key = key;
 		this.value = value;
 		this.application = application;
@@ -11,7 +11,6 @@ class FileNode {
 		this._icon = icon ?? "./assets/icons/folder.png";
 		this.mutable = mutable;
 		this.callbacks = [];
-		this.shortcut = shortcut;
     }
 	set icon(path) {
 		this._icon = path;

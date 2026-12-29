@@ -104,64 +104,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-var thisPC = new FileNode("c:");
-var apps = thisPC.addChild("Apps");
-var desktopFolder = thisPC.addChild("Desktop", null, null, null, null, false);
-console.log(desktopFolder.mutable);
-thisPC.addChild("Users");
-var System = apps.addChild("System");
-var games = apps.addChild("Games");
-
-var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null, null, false);
-var pictures = desktopFolder.addChild("Pictures", null, "assets/icons/My Pictures.png");
-var documents = desktopFolder.addChild("Documents", null, "assets/icons/My Documents.png");
-System.addChild("File Explorer", null, "./assets/icons/explorer.png", "file-explorer2", "c:");
-System.addChild("Paint", null, "assets/icons/paint.png", "paint");
-System.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
-System.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
-System.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
-System.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
-System.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer", "https://en.wikipedia.org/wiki/Kasane_Teto");
-// games.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
-games.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
-games.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
-games.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
-games.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
-games.addChild("2048", null, "./assets/icons/2048logo.png", "internetexplorer", "https://www.2048.org/");
-// games.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
-games.addChild("Solitare", null, "./assets/icons/Solitaire.png", "internetexplorer", "https://98.js.org/programs/js-solitaire/");
-games.addChild("Minesweeper", null, "./assets/icons/Minesweeper.png", "internetexplorer", "https://minesweeper.cool/");
-// games.addChild("Tetris", null, "./assets/icons/tetris.png", "internetexplorer", "https://www.freetetris.org/");
-games.addChild("Pinball", null, "./assets/icons/pinball.png", "internetexplorer", "https://pinball.alula.me/");
-
-documents.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
-pictures.addChild("pear.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/icons/pear.png");
-pictures.addChild("pepe.png", null, "./assets/icons/JPG.png", "imageviewer", "./assets/art/pepe.png");
-pictures.addChild("teto.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/kasane-teto.gif");
-
-desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Apps\\Games\\Wordle", null, null, true, true);
-
-
-let credits = "Everything on this website was made by hand, by humans, for the pure love of the game.\n\nDevelopers: Lionel Vernao, Ian Hyshiver" +
-	"\n\nContent \"barrowed\":\nPepe Image, Otaku-Vs: youtu.be/WrkzTrHf2S4 0:53" +
-	"\nWinXp icons: https://www.deviantart.com/marchmountain/art/Windows-XP-High-Resolution-Icon-Pack-916042853" + 
-	"\nSolitare: https://98.js.org/programs/js-solitaire/" +
-	"\nMinesweeper: https://minesweeper.cool/" +
-	"\nPinball: https://pinball.alula.me/" +
-	"\n2048: https://www.2048.org/";
-
-function addIconToReadMe(w) {
-	let div = document.createElement("img");
-	div.style.position = "absolute";
-	div.style.right = "0";
-	div.style.bottom = "0";
-	div.style.width = "50px";
-	div.style.padding = "10px";
-	div.style.setProperty("pointer-events", "none");
-	div.src = "./assets/Organic.png";
-	w.content.appendChild(div)
-}
-desktopFolder.addChild("README.txt", addIconToReadMe, "./assets/icons/notes.png", "notes", credits);
+// stupid virus shit
 let getrecked = () => {
 	let sickBurns = [
 		"lmao",
@@ -188,25 +131,99 @@ let getrecked = () => {
 	}
 	Next(1000);
 };
+
+var thisPC = new FileNode("c:");
+var apps = thisPC.addChild("Apps");
+var desktopFolder = thisPC.addChild("Desktop", null, null, null, null, false);
+console.log(desktopFolder.mutable);
+thisPC.addChild("Users");
+var System = apps.addChild("System");
+var games = apps.addChild("Games");
+
+var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null, null, false);
+var pictures = desktopFolder.addChild("Pictures", null, "assets/icons/My Pictures.png");
+var documents = desktopFolder.addChild("Documents", null, "assets/icons/My Documents.png");
+System.addChild("File Explorer", null, "./assets/icons/explorer.png", "file-explorer2", "c:");
+System.addChild("Paint", null, "assets/icons/paint.png", "paint");
+System.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
+System.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
+System.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
+System.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
+System.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer", "https://en.wikipedia.org/wiki/Kasane_Teto");
 System.addChild("freeRAM.exe", getrecked, "./assets/icons/exe-icon.png", null);
+// games.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
+games.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
+games.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
+games.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
+games.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
+games.addChild("2048", null, "./assets/icons/2048logo.png", "internetexplorer", "https://www.2048.org/");
+// games.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
+games.addChild("Solitare", null, "./assets/icons/Solitaire.png", "internetexplorer", "https://98.js.org/programs/js-solitaire/");
+games.addChild("Minesweeper", null, "./assets/icons/Minesweeper.png", "internetexplorer", "https://minesweeper.cool/");
+// games.addChild("Tetris", null, "./assets/icons/tetris.png", "internetexplorer", "https://www.freetetris.org/");
+games.addChild("Pinball", null, "./assets/icons/pinball.png", "internetexplorer", "https://pinball.alula.me/");
+
+documents.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
+pictures.addChild("pear.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/icons/pear.png");
+pictures.addChild("pepe.png", null, "./assets/icons/JPG.png", "imageviewer", "./assets/art/pepe.png");
+pictures.addChild("teto.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/kasane-teto.gif");
+
+function generateShortcutIcon(node) {
+	let canvas = document.createElement("canvas");
+	canvas.width = 128;
+	canvas.height = 128;
+
+	let ctx = canvas.getContext("2d");
+
+	let imageElem = new Image(128, 128);
+	imageElem.src = node.icon;
+	imageElem.addEventListener("load", () => {
+		ctx.drawImage(imageElem, 0, 0, canvas.width, canvas.height);
+		node.icon = canvas.toDataURL("image/png", 1.0);
+	});
+}
+
+generateShortcutIcon(desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Apps\\Games\\Wordle"));
+
+
+let credits = "Everything on this website was made by hand, by humans, for the pure love of the game.\n\nDevelopers: Lionel Vernao, Ian Hyshiver" +
+	"\n\nContent \"barrowed\":\nPepe Image, Otaku-Vs: youtu.be/WrkzTrHf2S4 0:53" +
+	"\nWinXp icons: https://www.deviantart.com/marchmountain/art/Windows-XP-High-Resolution-Icon-Pack-916042853" + 
+	"\nSolitare: https://98.js.org/programs/js-solitaire/" +
+	"\nMinesweeper: https://minesweeper.cool/" +
+	"\nPinball: https://pinball.alula.me/" +
+	"\n2048: https://www.2048.org/";
+
+function addIconToReadMe(w) {
+	let div = document.createElement("img");
+	div.style.position = "absolute";
+	div.style.right = "0";
+	div.style.bottom = "0";
+	div.style.width = "50px";
+	div.style.padding = "10px";
+	div.style.setProperty("pointer-events", "none");
+	div.src = "./assets/Organic.png";
+	w.content.appendChild(div)
+}
+desktopFolder.addChild("README.txt", addIconToReadMe, "./assets/icons/notes.png", "notes", credits);
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
 
 // FIXME wtf is this line bro
-let startmenuPrograms = ["c:\\Desktop\\Notes", "c:\\Desktop\\Command Prompt", "c:\\Desktop\\Paint", "c:\\Desktop\\File Explorer", "c:\\Desktop\\Internet Explorer"]
-for (let smp of startmenuPrograms) {
-	let node = thisPC.parseYourMom(smp);
+// let startmenuPrograms = ["c:\\Desktop\\Notes", "c:\\Desktop\\Command Prompt", "c:\\Desktop\\Paint", "c:\\Desktop\\File Explorer", "c:\\Desktop\\Internet Explorer"]
+// for (let smp of startmenuPrograms) {
+// 	let node = thisPC.parseYourMom(smp);
 
-	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
-	smIcon.querySelector(".startMenuIconImg").src = node.icon;
-	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
-	smIcon.onclick = () => { 
-		startButton.classList.remove("startmenuhighlighted");
-		node.open(); 
-	};
-	startmenuleft.prepend(smIcon);	
-}	
+// 	let smIcon = startmenuIcon.content.cloneNode(true).querySelector(".startMenuIcon");
+// 	smIcon.querySelector(".startMenuIconImg").src = node.icon;
+// 	smIcon.querySelector(".startMenuIconText").innerHTML = node.key;
+// 	smIcon.onclick = () => { 
+// 		startButton.classList.remove("startmenuhighlighted");
+// 		node.open(); 
+// 	};
+// 	startmenuleft.prepend(smIcon);	
+// }	
 
 let cutFiles = []
 
