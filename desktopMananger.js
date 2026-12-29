@@ -168,23 +168,32 @@ pictures.addChild("pear.png", null, "./assets/icons/JPG.png", "imageviewer", "as
 pictures.addChild("pepe.png", null, "./assets/icons/JPG.png", "imageviewer", "./assets/art/pepe.png");
 pictures.addChild("teto.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/kasane-teto.gif");
 
+
+let shortcutImage = new Image(11,11);
+shortcutImage.src = "assets/icons/shortcuticon.png"
+shortcutImage.addEventListener("load", () => {
+	generateShortcutIcon(desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Apps\\Games\\Wordle"));
+});	
+
 function generateShortcutIcon(node) {
 	let canvas = document.createElement("canvas");
-	canvas.width = 128;
-	canvas.height = 128;
+	canvas.width = 256;
+	canvas.height = 256;
 
 	let ctx = canvas.getContext("2d");
-
-	let imageElem = new Image(128, 128);
+	ctx.imageSmoothingEnabled = false;
+	let imageElem = new Image(canvas.width, canvas.height);
 	imageElem.src = node.icon;
 	imageElem.addEventListener("load", () => {
+		console.log(shortcutImage);
 		ctx.drawImage(imageElem, 0, 0, canvas.width, canvas.height);
-		node.icon = canvas.toDataURL("image/png", 1.0);
+		const size = 70;
+		ctx.drawImage(shortcutImage, 0, canvas.height - size, size, size);
+		node.icon = canvas.toBlob((blob => {
+			node.icon = URL.createObjectURL(blob);
+		}));
 	});
 }
-
-generateShortcutIcon(desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Apps\\Games\\Wordle"));
-
 
 let credits = "Everything on this website was made by hand, by humans, for the pure love of the game.\n\nDevelopers: Lionel Vernao, Ian Hyshiver" +
 	"\n\nContent \"barrowed\":\nPepe Image, Otaku-Vs: youtu.be/WrkzTrHf2S4 0:53" +
