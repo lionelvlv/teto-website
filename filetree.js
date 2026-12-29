@@ -191,7 +191,6 @@ class FileNode {
 	}
 
 	parseYourMom(str) {
-		console.log(str);
 		let path = str.split("\\")
 		// FIXME this is stupid why the fuck is it like this
 		if (path[0] != "c:") {

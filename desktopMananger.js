@@ -185,7 +185,7 @@ function generateShortcutIcon(node) {
 	let imageElem = new Image(canvas.width, canvas.height);
 	imageElem.src = node.icon;
 	imageElem.addEventListener("load", () => {
-		console.log(shortcutImage);
+		// console.log(shortcutImage);
 		ctx.drawImage(imageElem, 0, 0, canvas.width, canvas.height);
 		const size = 70;
 		ctx.drawImage(shortcutImage, 0, canvas.height - size, size, size);
