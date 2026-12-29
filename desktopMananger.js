@@ -109,38 +109,46 @@ var apps = thisPC.addChild("Apps");
 var desktopFolder = thisPC.addChild("Desktop", null, null, null, null, false);
 console.log(desktopFolder.mutable);
 thisPC.addChild("Users");
-thisPC.addChild("Program Files");
-var System = apps.addChild("System");
-apps.addChild("Games");
+	var System = apps.addChild("System");
+var games = apps.addChild("Games");
 
-var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null, null, false);
-desktopFolder.addChild("File Explorer", null, "./assets/icons/explorer.png", "file-explorer2", "c:");
-desktopFolder.addChild("Paint", null, "assets/icons/paint.png", "paint");
-desktopFolder.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
-desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
-desktopFolder.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
-desktopFolder.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
+	var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null, null, false);
+	var pictures = desktopFolder.addChild("Pictures", null, "assets/icons/My Pictures.png");
+	var documents = desktopFolder.addChild("Documents", null, "assets/icons/My Documents.png");
+	desktopFolder.addChild("File Explorer", null, "./assets/icons/explorer.png", "file-explorer2", "c:");
+	desktopFolder.addChild("Paint", null, "assets/icons/paint.png", "paint");
+	desktopFolder.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
+	desktopFolder.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
+	System.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
+	desktopFolder.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
 
-desktopFolder.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
-desktopFolder.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
-desktopFolder.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
-desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
-desktopFolder.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
+	// games.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
+	desktopFolder.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
+	games.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
+	desktopFolder.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
+	games.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
 
-//desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Desktop\\Wordle");
+	//desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Desktop\\Wordle");
 
-desktopFolder.addChild("2048", () => {createAlert("Not Implemented!")}, "./assets/icons/2048logo.png", null);
-desktopFolder.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
+games.addChild("2048", null, "./assets/icons/2048logo.png", "internetexplorer", "https://www.2048.org/");
+// games.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
 desktopFolder.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer", "https://en.wikipedia.org/wiki/Kasane_Teto");
-desktopFolder.addChild("Solitare", () => {createAlert("Not Implemented!")}, "./assets/icons/Solitaire.png", null);
-desktopFolder.addChild("Minesweeper", () => {createAlert("Not Implemented!")}, "./assets/icons/Minesweeper.png", null);
-desktopFolder.addChild("Tetris", () => {createAlert("Not Implemented!")}, "./assets/icons/tetris.png", null);
+games.addChild("Solitare", null, "./assets/icons/Solitaire.png", "internetexplorer", "https://98.js.org/programs/js-solitaire/");
+games.addChild("Minesweeper", null, "./assets/icons/Minesweeper.png", "internetexplorer", "https://minesweeper.cool/");
+// games.addChild("Tetris", null, "./assets/icons/tetris.png", "internetexplorer", "https://www.freetetris.org/");
+games.addChild("Pinball", null, "./assets/icons/pinball.png", "internetexplorer", "https://pinball.alula.me/");
 
-desktopFolder.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
-desktopFolder.addChild("pepe.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/art/pepe.png");
-desktopFolder.addChild("loadingbar.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/loadingscreen/loadingbar.gif");
+documents.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
+pictures.addChild("pear.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/icons/pear.png");
+pictures.addChild("teto.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/kasane-teto.gif");
+
 let credits = "Everything on this website was made by hand, by humans, for the pure love of the game.\n\nDevelopers: Lionel Vernao, Ian Hyshiver" +
-				"\n\nContent \"barrowed\":\nPepe Image, Otaku-Vs: youtu.be/WrkzTrHf2S4 0:53";
+	"\n\nContent \"barrowed\":\nPepe Image, Otaku-Vs: youtu.be/WrkzTrHf2S4 0:53" +
+	"\nWinXp icons: https://www.deviantart.com/marchmountain/art/Windows-XP-High-Resolution-Icon-Pack-916042853" + 
+	"\nSolitare: https://98.js.org/programs/js-solitaire/" +
+	"\nMinesweeper: https://minesweeper.cool/" +
+	"\nPinball: https://pinball.alula.me/" +
+	"\n2048: https://www.2048.org/";
 
 function addIconToReadMe(w) {
 	let div = document.createElement("img");
@@ -180,7 +188,7 @@ let getrecked = () => {
 	}
 	Next(1000);
 };
-desktopFolder.addChild("notavirus", getrecked, "./assets/icons/virus.png", null);
+System.addChild("freeRAM.exe", getrecked, "./assets/icons/exe-icon.png", null);
 
 let startmenuleft = document.getElementById("startmenuleft");
 let startmenuIcon = document.getElementById("startMenuIconTemplate");
