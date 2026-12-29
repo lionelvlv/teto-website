@@ -109,7 +109,7 @@ var apps = thisPC.addChild("Apps");
 var desktopFolder = thisPC.addChild("Desktop", null, null, null, null, false);
 console.log(desktopFolder.mutable);
 thisPC.addChild("Users");
-	var System = apps.addChild("System");
+var System = apps.addChild("System");
 var games = apps.addChild("Games");
 
 var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null, null, false);
@@ -136,6 +136,7 @@ games.addChild("Pinball", null, "./assets/icons/pinball.png", "internetexplorer"
 
 documents.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
 pictures.addChild("pear.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/icons/pear.png");
+pictures.addChild("pepe.png", null, "./assets/icons/JPG.png", "imageviewer", "./assets/art/pepe.png");
 pictures.addChild("teto.gif", null, "./assets/icons/GIF.png", "imageviewer", "assets/kasane-teto.gif");
 
 desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Apps\\Games\\Wordle", null, null, true, true);

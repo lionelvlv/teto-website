@@ -122,7 +122,7 @@ let fe2Script = (w) => {
 				break;
 	
 			case "upload":
-				upload(workingDirectory);
+				upload(directory);
 				break;
 
 			case "rename":

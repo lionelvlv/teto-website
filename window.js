@@ -21,6 +21,12 @@ class Window {
 		this._title = reg.title;
 		this._filepath = filepath;
 		this._closeCallBack = undefined;
+		this.maxWidth = 99999;
+		this.maxHeight = 99999;
+		this.minWidth = 100;
+		this.minHeight = 100;
+		
+		this._element.windowObject = this;
 		
 		let script = programRegistry[id].script;
 		if (script) {
