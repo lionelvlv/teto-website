@@ -1,4 +1,9 @@
 let wordleScript = (w) => {
+	w.maxHeight = 379;  
+	w.minHeight = 379;  
+	w.maxWidth = 281;  
+	w.minWidth = 281;  
+
 	let widget = w.element;
 	let answerDiv = widget.querySelector(".answer");
 	var wordlerows = widget.querySelector(".wordle-rows"); 

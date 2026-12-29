@@ -148,17 +148,21 @@ function over(e, widget) {
 	left = false;
 	right = false;
 	down = false;
-	if (clickX < 20) {
-		widget.style.cursor = "e-resize";
-		left = true;
+	if (widget.windowObject.maxWidth != widget.windowObject.minWidth) {
+		if (clickX < 20) {
+			widget.style.cursor = "e-resize";
+			left = true;
+		}
+		if (clickX > widget.offsetWidth - 20) {
+			right = true;
+			widget.style.cursor = "e-resize";
+		}
 	}
-	if (clickX > widget.offsetWidth - 20) {
-		right = true;
-		widget.style.cursor = "e-resize";
-	}
-	if (clickY > widget.offsetHeight - 20) {
-		down = true;
-		widget.style.cursor = "n-resize";
+	if (widget.windowObject.maxHeight != widget.windowObject.minHeight) {
+		if (clickY > widget.offsetHeight - 20) {
+			down = true;
+			widget.style.cursor = "n-resize";
+		}
 	}
 	if (down) {
 		if (right) {
@@ -196,28 +200,40 @@ function mouseMove(e) {
 			const s = dragData.selected.style;
 			s.left = (e.pageX - dragData.clickX).toString() + "px";
 			s.top = (e.pageY - dragData.clickY).toString() + "px";
-//		frameBufferGlitch(dragData.selected);
+			//frameBufferGlitch(dragData.selected);
 		}
 		var s = dragData.selected;
-		if (dragData.dragRight) {
-			document.body.style.cursor = "e-resize";
-			s.style.width = (e.pageX - parseInt(s.style.left)) + "px";
-		} 
-		if (dragData.dragLeft) {
-			document.body.style.cursor = "w-resize";
-			var rightSide = parseInt(s.style.left) + parseInt(s.style.width);
-			var newWidth = rightSide - e.pageX;
-			s.style.left = (e.pageX) + "px";
-			s.style.width = newWidth + "px"; 
-		}
-		if (dragData.dragBottom) {
-			s.style.height = (e.pageY - parseInt(s.style.top)) + "px";
-			document.body.style.cursor = "n-resize";
+		if (s.windowObject.maxWidth != s.windowObject.minWidth) {
 			if (dragData.dragRight) {
-				document.body.style.cursor = "nw-resize";
-			}
+				document.body.style.cursor = "e-resize";
+				let newWidth = e.pageX - parseInt(s.style.left);
+				if (newWidth <= s.windowObject.maxWidth && newWidth >= s.windowObject.minWidth) {
+					s.style.width = newWidth + "px";
+				}
+			} 
 			if (dragData.dragLeft) {
-				document.body.style.cursor = "ne-resize";
+				document.body.style.cursor = "w-resize";
+				var rightSide = parseInt(s.style.left) + parseInt(s.style.width);
+				var newWidth = rightSide - e.pageX;
+				if (newWidth <= s.windowObject.maxWidth && newWidth >= s.windowObject.minWidth) {
+					s.style.left = (e.pageX) + "px";
+					s.style.width = newWidth + "px";
+				} 
+			}
+		}
+		if (s.windowObject.maxHeight != s.windowObject.minHeight) {
+			if (dragData.dragBottom) {
+				let newHeight = e.pageY - parseInt(s.style.top);
+				if (newHeight <= s.windowObject.maxHeight && newHeight >= s.windowObject.minHeight) {
+					s.style.height = newHeight + "px";
+				}
+				document.body.style.cursor = "n-resize";
+				if (dragData.dragRight) {
+					document.body.style.cursor = "nw-resize";
+				}
+				if (dragData.dragLeft) {
+					document.body.style.cursor = "ne-resize";
+				}
 			}
 		}
 	}
