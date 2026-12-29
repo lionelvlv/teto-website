@@ -11,6 +11,17 @@ let fe2Script = (w) => {
 	let fwdBtn = w.content.querySelector(".fwd-btn-img");
 	let backForwardBehavior = new BackForwardBehavior(workingDirectory, changeDirectory, bckBtn, fwdBtn);
 
+	let noteBtn = w.content.querySelector(".noteBtn");
+	let desktopBtn = w.content.querySelector(".desktopBtn");
+	let desktopBtn2 = w.content.querySelector(".desktopBtn2");
+	let docBtn = w.content.querySelector(".docBtn");
+	let docBtn2 = w.content.querySelector(".docBtn2");
+	let recycleBinBtn = w.content.querySelector(".recycleBinBtn");
+	let localDiscBtn = w.content.querySelector(".localDiscBtn");
+	let myCompbtn = w.content.querySelector(".myCompBtn");
+
+	noteBtn.addEventListener("click", () => {new Window('notes', 'c:\\Apps\\System\\Notes')})
+	
 	addressBarText.addEventListener("change", addressBarQuery);
 	w.element.willHePerform = willHePerform;
 	generateDropdown("File", ["Open", "New", "Delete", "Rename", "Upload"], w.element);
@@ -109,7 +120,7 @@ let fe2Script = (w) => {
 					openFileNode.open();
 				} 
 				else {
-					changeDirectory(directory);	
+					changeDirectory(dir);	
 				}
 				break;
 
@@ -159,4 +170,5 @@ function restoreAllRecycleBin() {
 		desktopFolder.adopt(child);
 	}
 }
+
 registerProgram("file-explorer2", fe2Script, "File Explorer", "assets/icons/folder.png", 1000, 600);

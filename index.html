@@ -311,16 +311,16 @@
 							<div class="normal">
 								<div class="submenu"><span class="title">File and Folder Tasks</span>
 									<div class="item" onclick="this.closest('.widget').willHePerform('new')">Make a new folder</div>
-									<div class="item" onclick="createAlert('Not Implemented!')">Create a text document</div>
-									<div class="item" onclick="createAlert('Not Implemented!')">Import a file from my computer</div>
+									<div class="noteBtn item">Create a text document</div>
+									<div class="item" onclick="this.closest('.widget').willHePerform('upload')">Import a file from my computer</div>
 								</div>
 								<div class="submenu"><span class="title">Other Places</span>
-									<div class="item">Desktop</div>
-									<div class="item">My Documents</div>
-									<div class="item">Recycle Bin</div>
+									<div class="desktopBtn item">Desktop</div>
+									<div class="docBtn item">My Documents</div>
+									<div class="recycleBinBtn item">Recycle Bin</div>
 								</div>
 								<div class="submenu"><span class="title">Details</span>
-									<div class="item">Local Disc (C:)</div>
+									<div class="localDiscBtn item">Local Disc (C:)</div>
 								</div>
 							</div>
 							<div class="bin">
@@ -329,9 +329,9 @@
 									<div class="item" onclick="restoreAllRecycleBin()">Restore all items</div>
 								</div>
 								<div class="submenu"><span class="title">Other Places</span>
-									<div class="item">Desktop</div>
-									<div class="item">My Documents</div>
-									<div class="item">My Computer</div>
+									<div class="desktopBtn2 item">Desktop</div>
+									<div class="docBtn2 item">My Documents</div>
+									<div class="myCompBtn item">My Computer</div>
 								</div>
 								<div class="submenu"><span class="title">Details</span>
 									<div class="item" style="font-weight:bold;">Recycle Bin</div>
