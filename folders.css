@@ -55,7 +55,16 @@
 }
 .submenu .item {
 	background-color: #d5dff8;
+	display: flex;
+	flex-direction: row;
 	color: #0f2c4c;
+	align-items: center;
+}
+
+.submenu .item img {
+	width:16px; 
+	height: 16px;
+	margin: 2px;
 }
 
 .submenu .item:hover {

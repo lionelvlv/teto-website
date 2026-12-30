@@ -80,6 +80,11 @@ body.surprise {
 	color: white;
 }
 
+.dropdown-btn:active {
+	background-color: white;
+	color: black;
+}
+
 .dropdown-container {
 	background-color: #d6d3d6;
 	gap: 5px; 
