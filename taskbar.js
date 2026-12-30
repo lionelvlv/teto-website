@@ -1,3 +1,11 @@
+function updateClock() {
+	const d = new Date();
+	var x = document.getElementById("clock");
+	x.innerHTML = d.toLocaleString();
+}
+updateClock();
+setInterval(updateClock, 1000);
+
 function taskClicked(widget) {
 	if (widget.classList.contains("minimized"))  {
 		widget.classList.remove("minimized");	

@@ -1,9 +1,9 @@
 // DESIGN CHOICE: a folder is a FileNode with no value
 // a file is a FileNode with a value
 class FileNode {
-    constructor(key, value=null, icon=null, application, data, mutable = true) {
-		this.key = key;
-		this.value = value;
+    constructor(name, {onOpen=null, icon=null, application, data, mutable = true}) {
+		this.key = name;
+		this.value = onOpen;
 		this.application = application;
 		this.data = data;
 		this.children = [];
@@ -103,8 +103,8 @@ class FileNode {
 		return true;
 	}
 
-	addChild(key, value=null, icon=null, application, data, mutable) {
-		var newFileNode = new FileNode(key, value, icon, application, data, mutable);
+	addChild(name, {onOpen=null, icon=null, application, data, mutable = true}) {
+		var newFileNode = new FileNode(name, {onOpen: onOpen, icon: icon, application: application, data: data, mutable: mutable});
 		newFileNode.parent = this;
 		this.children.push(newFileNode);
 		this.envokeCallBacks();

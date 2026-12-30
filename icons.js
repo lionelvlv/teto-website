@@ -42,7 +42,6 @@ function updateDesktopIcons () {
 	   	 
 	    let spanElem = document.createElement("span");
 			let tempText = node.key;
-			console.log(tempText);
 			if (tempText.length > 18) {
 				tempText = tempText.substring(0, 18) + '...';
 			}
