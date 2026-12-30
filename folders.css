@@ -58,6 +58,14 @@
 	color: #0f2c4c;
 }
 
+.submenu .item:hover {
+	color: #245e9f;
+}
+
+.submenu .item:active {
+	color: white;
+}
+
 .submenu .title {
 	color: #2b3d63;
 	font-weight: bold;

@@ -132,7 +132,17 @@ let fe2Script = (w) => {
 				break;
 
 			case "new":
-				directory.addChild(prompt("Folder Name?"));
+				let folderName = prompt("Folder Name?")
+				if (folderName.length <= 0) {
+					createAlert("No filename specified!")
+					break;
+				}
+				if (directory.getChild(folderName)) {
+					createAlert("File name already exists!")
+					break;
+				}
+
+				directory.addChild(folderName);
 				break;
 
 			case "delete":
