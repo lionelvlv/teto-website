@@ -1,5 +1,8 @@
 let calculatorScript = (w) => {
-
+	w.maxHeight = 250;
+	w.minHeight = 250;
+	w.maxWidth = 228;
+	w.minWidth = 228;
 
 function willHePerform(id) {
 	switch(id) {
