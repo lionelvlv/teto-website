@@ -11,6 +11,10 @@
 	width: 190px;
 	height: 20px;
 	margin: 6px;
+	text-align: right;
+	resize: none;
+	font-family: 'Tahoma';
+	font-size: 16px;
 }
 
 .num, .op{
@@ -39,11 +43,12 @@
 
 .calculator button {
 	border: 1px solid black;
+	outline: 1px solid darkgray;
 	border-radius: 3px;
 }
 
 .calculator button:hover {
-	opacity: 0.8;
+	border: 1px solid orange;
 }
 
 .calculator button:active {

@@ -9,7 +9,12 @@ let fe2Script = (w) => {
 
 	let bckBtn = w.content.querySelector(".back-btn-img");
 	let fwdBtn = w.content.querySelector(".fwd-btn-img");
+
 	let backForwardBehavior = new BackForwardBehavior(workingDirectory, changeDirectory, bckBtn, fwdBtn);
+
+	// TODO upBtn behavior
+	// let upBtn = w.content.querySelector(".up-btn");
+	// upBtn.addEventListener("click", () => { backForwardBehavior.rebase(workingDirectory.parent.generateStrFilePath());} );
 
 	// code duplication too lazy to fix
 	let noteBtn = w.content.querySelector(".noteBtn");

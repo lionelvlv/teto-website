@@ -54,6 +54,17 @@
 	padding: 4px; 
 }
 
+.up-btn {
+	padding: 4px;
+	display: block;
+	border-radius: 4px;
+	border: 1px solid transparent;
+}
+.up-btn:hover {
+	border-radius: 4px;
+	border: 1px solid darkgrey;
+}
+
 .folder span {
     display: block;
     font-size: 16px;
