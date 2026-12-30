@@ -11,6 +11,24 @@ let fe2Script = (w) => {
 	let fwdBtn = w.content.querySelector(".fwd-btn-img");
 	let backForwardBehavior = new BackForwardBehavior(workingDirectory, changeDirectory, bckBtn, fwdBtn);
 
+	// code duplication too lazy to fix
+	let noteBtn = w.content.querySelector(".noteBtn");
+	let desktopBtn = w.content.querySelector(".desktopBtn");
+	let desktopBtn2 = w.content.querySelector(".desktopBtn2");
+	let docBtn = w.content.querySelector(".docBtn");
+	let docBtn2 = w.content.querySelector(".docBtn2");
+	let recycleBinBtn = w.content.querySelector(".recycleBinBtn");
+	let myCompbtn = w.content.querySelector(".myCompBtn");
+
+	noteBtn.addEventListener("click", () => {new Window('notes', 'c:\\Apps\\System\\Notes')})
+	desktopBtn.addEventListener("click", () => {changeDirectory("c:\\Desktop")})
+	desktopBtn2.addEventListener("click", () => {changeDirectory("c:\\Desktop")})
+	docBtn.addEventListener("click", () => {changeDirectory("c:\\Desktop\\Documents")})
+	docBtn2.addEventListener("click", () => {changeDirectory("c:\\Desktop\\Documents")})
+	recycleBinBtn.addEventListener("click", () => {changeDirectory("c:\\Desktop\\Recycle Bin")})
+	myCompbtn.addEventListener("click", () => {changeDirectory("c:")})
+
+
 	addressBarText.addEventListener("change", addressBarQuery);
 	w.element.willHePerform = willHePerform;
 	generateDropdown("File", ["Open", "New", "Delete", "Rename", "Upload"], w.element);
@@ -111,12 +129,22 @@ let fe2Script = (w) => {
 					openFileNode.open();
 				} 
 				else {
-					changeDirectory(directory);	
+					changeDirectory(dir);	
 				}
 				break;
 
 			case "new":
-				directory.addChild(prompt("Folder Name?"));
+				let folderName = prompt("Folder Name?")
+				if (folderName.length <= 0) {
+					createAlert("No filename specified!")
+					break;
+				}
+				if (directory.getChild(folderName)) {
+					createAlert("File name already exists!")
+					break;
+				}
+
+				directory.addChild(folderName);
 				break;
 
 			case "delete":
@@ -161,4 +189,5 @@ function restoreAllRecycleBin() {
 		desktopFolder.adopt(child);
 	}
 }
+
 registerProgram("file-explorer2", fe2Script, "File Explorer", "assets/icons/folder.png", 1000, 600);

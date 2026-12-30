@@ -182,7 +182,6 @@ shortcutImage.addEventListener("load", () => {
 });
 
 function generateShortcut(node, folder) {
-	console.log(folder);
 	let name = node.key;
 	if (node.parent === folder) {
 		name = node.key + " - Shortcut";
