@@ -1,7 +1,45 @@
-.calculator button {
-	border: none;
-	outline: lightgray solid 1px;
+.calculator {
+	font-family: 'Tahoma';
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+
+.numberOutput {
+	width: 190px;
+	height: 20px;
+	margin: 6px;
+}
+
+.num, .op{
+	text-align: center;
+	margin: 2px;
+	width: 36px;
+	height: 28px;
+}
+
+.top {
+	text-align: center;
+	height: 28px;
+	margin: 2px;
+	width: 64px;
+	font-size: 11px;
+	color: red;
+}
+
+.num {
 	color: blue;
+}
+
+.op {
+	color: red;
+}
+
+.calculator button {
+	border: 1px solid black;
+	border-radius: 3px;
 }
 
 .calculator button:hover {
@@ -12,11 +50,16 @@
 	opacity: 0.4;
 }
 
-.calculator .buttonGrid {
-	height: 100%;
+.buttonGrid {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
 .calculator .row {
+	width: 200px;
+	align-items: center;
+	justify-content: center;
 	display: flex;
-	align-items: flex-start;
 }
+
