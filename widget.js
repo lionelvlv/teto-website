@@ -181,7 +181,9 @@ function updateName(name, widget) {
 }
 
 function click(event, widget) {
-	widget.style.setProperty("z-index", String(lastWidgetIndex++));
+	if (!widget.windowObject.isForeground) {
+		widget.style.setProperty("z-index", String(lastWidgetIndex++));
+	}
 }
 
 function frameBufferGlitch(widget) {
