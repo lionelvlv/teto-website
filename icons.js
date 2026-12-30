@@ -41,7 +41,12 @@ function updateDesktopIcons () {
 	    icon.appendChild(imgElem);
 	   	 
 	    let spanElem = document.createElement("span");
-	    spanElem.innerHTML = node.key;
+			let tempText = node.key;
+			console.log(tempText);
+			if (tempText.length > 18) {
+				tempText = tempText.substring(0, 18) + '...';
+			}
+	    spanElem.innerHTML = tempText;
 	    icon.appendChild(spanElem);
 	    icon.style.position = "absolute";
 		let slot = findEmptySlot(icon, 0, 0);
