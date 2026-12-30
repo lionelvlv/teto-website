@@ -53,6 +53,18 @@
 	margin: 4px; 
 	padding: 4px; 
 }
+
+.folder span {
+    display: block;
+    font-size: 16px;
+    text-align: center;
+    max-width: 70px;
+    width: 70px;
+    color: white;
+    filter: drop-shadow(1px 1px 0px #444444);
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+}
 .submenu .item {
 	background-color: #d5dff8;
 	display: flex;
