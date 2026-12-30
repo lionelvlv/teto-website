@@ -17,9 +17,14 @@ function willHePerform(key) {
 		case "-":
 		case "+":
 			if (output.length >= 3) {
-				let result = eval(output);
-				numberOutput.innerHTML = result;
-				output = result;
+				try {
+					let result = eval(output);
+					numberOutput.innerHTML = result;
+					output = result;
+				} catch (error) {
+					console.log("i weep");
+					console.log(output);
+				}
 			}
 			output += key;
 			break;
