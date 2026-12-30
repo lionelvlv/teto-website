@@ -143,25 +143,25 @@ var games = apps.addChild("Games");
 var recycleBin = desktopFolder.addChild("Recycle Bin", null, "assets/icons/empty_recycle_bin.png", null, null, false);
 var pictures = desktopFolder.addChild("Pictures", null, "assets/icons/My Pictures.png");
 var documents = desktopFolder.addChild("Documents", null, "assets/icons/My Documents.png");
-System.addChild("File Explorer", null, "./assets/icons/explorer.png", "file-explorer2", "c:");
-System.addChild("Paint", null, "assets/icons/paint.png", "paint");
-System.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal");
-System.addChild("Notes", null, "assets/icons/notes.png", "notes", "");
-System.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator");
-System.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player");
-System.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer", "https://en.wikipedia.org/wiki/Kasane_Teto");
-System.addChild("freeRAM.exe", getrecked, "./assets/icons/exe-icon.png", null);
+System.addChild("File Explorer", null, "./assets/icons/explorer.png", "file-explorer2", "c:", null, null, false);
+System.addChild("Paint", null, "assets/icons/paint.png", "paint", null, null, false);
+System.addChild("Command Prompt", null, "assets/icons/terminal.png", "terminal", null, null, false);
+System.addChild("Notes", null, "assets/icons/notes.png", "notes", "", null, null, false);
+System.addChild("Calculator", null, "./assets/icons/calculator.png", "calculator", null, null, false);
+System.addChild("Media Player", null, "assets/icons/mediaplayer.png", "player", null, null, false);
+System.addChild("Internet Explorer", null, "./assets/icons/Internet Explorer 6.png", "internetexplorer", "https://en.wikipedia.org/wiki/Kasane_Teto", null, false);
+System.addChild("freeRAM.exe", getrecked, "./assets/icons/exe-icon.png", null, null, null, false);
 // games.addChild("Steam", null, "assets/icons/steamlogo.png", "steam");
-games.addChild("Pears", null, "assets/icons/pear.png", "pear-box");
-games.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft");
-games.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow");
-games.addChild("Wordle", null, "assets/icons/wordle.png", "wordle");
-games.addChild("2048", null, "./assets/icons/2048logo.png", "internetexplorer", "https://www.2048.org/");
+games.addChild("Pears", null, "assets/icons/pear.png", "pear-box", null, null, false);
+games.addChild("TetoCraft", null, "assets/icons/tetocraft.png", "tetocraft", null, null, false);
+games.addChild("Polish Cow", null, "assets/icons/polishcow.jpg", "polishcow", null, null, false);
+games.addChild("Wordle", null, "assets/icons/wordle.png", "wordle", null, null, false);
+games.addChild("2048", null, "./assets/icons/2048logo.png", "internetexplorer", "https://www.2048.org/", null, false);
 // games.addChild("GTA VI", () => {createAlert("Not Implemented!")}, "./assets/icons/gtalogo.png", null);
-games.addChild("Solitare", null, "./assets/icons/Solitaire.png", "internetexplorer", "https://98.js.org/programs/js-solitaire/");
-games.addChild("Minesweeper", null, "./assets/icons/Minesweeper.png", "internetexplorer", "https://minesweeper.cool/");
+games.addChild("Solitare", null, "./assets/icons/Solitaire.png", "internetexplorer", "https://98.js.org/programs/js-solitaire/", null, false);
+games.addChild("Minesweeper", null, "./assets/icons/Minesweeper.png", "internetexplorer", "https://minesweeper.cool/", null, false);
 // games.addChild("Tetris", null, "./assets/icons/tetris.png", "internetexplorer", "https://www.freetetris.org/");
-games.addChild("Pinball", null, "./assets/icons/pinball.png", "internetexplorer", "https://pinball.alula.me/");
+games.addChild("Pinball", null, "./assets/icons/pinball.png", "internetexplorer", "https://pinball.alula.me/", null, false);
 
 documents.addChild("test.html", null, "./assets/icons/HTML.png", "internetexplorer", "test.html");
 pictures.addChild("pear.png", null, "./assets/icons/JPG.png", "imageviewer", "assets/icons/pear.png");
@@ -172,8 +172,23 @@ pictures.addChild("teto.gif", null, "./assets/icons/GIF.png", "imageviewer", "as
 let shortcutImage = new Image(11,11);
 shortcutImage.src = "assets/icons/shortcuticon.png"
 shortcutImage.addEventListener("load", () => {
-	generateShortcutIcon(desktopFolder.addChild("WordleShortCut", (node) => openFromPath(node.data), "assets/icons/wordle.png", null, "c:\\Apps\\Games\\Wordle"));
-});	
+	for (let node of games.children) {
+		generateShortcut(node, desktopFolder);
+	}
+
+	for (let node of System.children) {
+		generateShortcut(node, desktopFolder);
+	}
+});
+
+function generateShortcut(node, folder) {
+	console.log(folder);
+	let name = node.key;
+	if (node.parent === folder) {
+		name = node.key + " - Shortcut";
+	}
+	generateShortcutIcon(folder.addChild(name, (n) => openFromPath(n.data), node.icon, null, node.generateStrFilePath()));
+}	
 
 function generateShortcutIcon(node) {
 	let canvas = document.createElement("canvas");
@@ -185,7 +200,6 @@ function generateShortcutIcon(node) {
 	let imageElem = new Image(canvas.width, canvas.height);
 	imageElem.src = node.icon;
 	imageElem.addEventListener("load", () => {
-		console.log(shortcutImage);
 		ctx.drawImage(imageElem, 0, 0, canvas.width, canvas.height);
 		const size = 70;
 		ctx.drawImage(shortcutImage, 0, canvas.height - size, size, size);
@@ -240,7 +254,8 @@ function contextMenuFactory(node) {
 	return [{ name: "Open", func: () => node.value()},
 			{ name: "Cut", func: cut},
 			{ name: "Rename", func: () => node.setKey(prompt("filename?"))}, 
-			{ name:"Delete", func: del}];
+			{ name:"Delete", func: del},
+			{ name: "Create Shortcut", func: () => generateShortcut(node, desktopFolder)} ];
 }
 function cut() {
 	cutFiles = [];

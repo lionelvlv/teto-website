@@ -82,11 +82,13 @@ let fe2Script = (w) => {
 				currElem.addEventListener("dblclick", func);
 				currElem.contextMenu = contextMenuFactory(file);
 				currElem.contextMenu[0].func = func;
+				currElem.contextMenu[4].func = () => { generateShortcut(file, folder); };
 			} else {
 				let func = () => { file.open(); };
 				currElem.addEventListener("dblclick", func);
 				currElem.contextMenu = contextMenuFactory(file);
 				currElem.contextMenu[0].func = func;
+				currElem.contextMenu[4].func = () => { generateShortcut(file, folder); };
 			}
 		}
 	}
