@@ -245,7 +245,7 @@ function updateName(name, widget) {
 
 function click(event, widget) {
 	if (!widget.windowObject.isForeground) {
-		widget.style.setProperty("z-index", String(lastWidgetIndex++));
+		widget.windowObject.bringToForeground();
 	}
 }
 

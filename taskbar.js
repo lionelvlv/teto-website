@@ -10,7 +10,7 @@ function taskClicked(widget) {
 	if (widget.classList.contains("minimized"))  {
 		widget.classList.remove("minimized");	
 	}
-	widget.parentNode.appendChild(widget); // bring to foreground 
+	widget.windowObject.bringToForeground(); 
 	updateTaskBar();
 }
 

@@ -33,7 +33,10 @@ class Window {
 			script(this);
 		} 
 	}
-
+	
+	bringToForeground() {
+		this._element.style.setProperty("z-index", String(lastWidgetIndex++));
+	}
 	get isForeground() {
 		return parseInt(this._element.style.getPropertyValue("z-index")) == lastWidgetIndex -1;
 	}
