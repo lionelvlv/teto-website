@@ -81,22 +81,30 @@ function willHePerform(key) {
 			appendOp(key);
 			break;
 		case "sqrt":
-			if (!currNum) return;
+			if (!currNum) break;
 			currNum = Math.sqrt(currNum).toString();
 			update(currNum);
 			break;
 		case "+/-":
-			if (!currNum) return;
+			if (!currNum) break;
 			currNum = eval(currNum * -1).toString();
 			update(currNum);
 			break;
 		case "1/x":
-			if (!currNum || currNum == 0) return;
+			if (!currNum || currNum == 0) break;
 			currNum = eval(1 / currNum).toString();
 			update(currNum);
 			break;
 		case "=":
 			calculate();
+			break;
+		case ".":
+			if (currNum.includes(".")) break;
+			if (!currNum) {
+				currNum = "0";
+			}
+			currNum += ".";
+			update(currNum);
 			break;
 		case "CE":
 			update("");
