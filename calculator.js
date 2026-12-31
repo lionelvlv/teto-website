@@ -4,9 +4,9 @@ let calculatorScript = (w) => {
 	w.maxWidth = 228;
 	w.minWidth = 228;
 	let buttonGrid = w.content.querySelector(".buttonGrid");
-	let sum = 0;
-	let input = "";
-	let op = "";
+	let currNum = "";
+	let storedNum = "";
+	let op;
 	buttonGrid.addEventListener("click", (event) => {willHePerform(event.target.innerHTML)})
 	let numberOutput = w.content.querySelector(".numberOutput");
 
@@ -14,52 +14,98 @@ function update(msg) {
 	numberOutput.innerHTML = msg;
 }
 
+function reset() {
+	currNum = "";
+	savedNum = "";
+	op = "";
+	update("");
+}
+
+function appendNum(num) {
+	currNum += num;
+	update(currNum);
+}
+
+function appendOp(operand) {
+	if (currNum == "") return;
+
+	if (currNum && storedNum) {
+		calculate();
+	}
+	op = operand;
+	storedNum = currNum;
+	currNum = "";
+	update(storedNum);
+}
+
+function calculate() {
+	if (!storedNum || !currNum) return;
+	let result;
+	let num1 = parseFloat(storedNum);
+	let num2 = parseFloat(currNum);
+	switch (op) {
+		case '+' :
+			result = num1 + num2;
+			break;
+		case '-':
+			result = num1 - num2;
+			break;
+		case '*':
+			result = num1 * num2;
+			break;
+		case '/':
+			if (num1 == 0) {
+				return;
+			}
+			result = num2 / num1
+			break;
+		case 'sqrt':
+			result = math.sqrt(result);
+			break;
+		case '+/-' :
+			result *= -1;
+			break;
+		default:
+			return;
+	}
+
+	currNum = result.toString();
+	op = "";
+	storedNum = "";
+	update(currNum);
+}
+
 function willHePerform(key) {
 	if (key.length > 9 || typeof key != 'string' || key == null || key == undefined) {
 		return;
 	}
-	let result;
 	switch(key) {
 		case "/":
 		case "-":
 		case "+":
 		case "*":
-			op = key;
-			if (input.length >= 3) {
-				try {
-					let result = eval(input);
-					update(result);
-					input = result;
-				} catch (error) {
-					console.log("i weep");
-					console.log(input);
-				}
-			}
-			input += key;
+		case "sqrt":
+		case "+/-":
+			appendOp(key);
+			break;
+		case "=":
+			calculate();
 			break;
 		case "CE":
 			update("");
+			savedNum = "";
 			break;
 		case "C":
-			update("");
-			input = "";
+			reset();
 			break;
 		case "Backspace":
-			input = output.substring(0, output.length - 1);
-			update(input);
-			break;
-		case "sqrt":
-			input = Math.sqrt(eval(input));
-			update(input);
-		case "+/-":
-			result = eval(input * -1);
-			update(result);
-			input = result
+			currNum = currNum.substring(0, currNum.length - 1);
+			update(currNum);
 			break;
 		// number case
 		default:
-			input += key;
-			update(key);
+			num = key;
+			appendNum(num);
 			break;
 	}
 }
