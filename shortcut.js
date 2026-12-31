@@ -31,7 +31,7 @@ function generateShortcutIcon(node) {
 		ctx.drawImage(imageElem, 0, 0, canvas.width, canvas.height);
 		const size = 70;
 		ctx.drawImage(shortcutImage, 0, canvas.height - size, size, size);
-		node.icon = canvas.toBlob((blob => {
+		canvas.toBlob((blob => {
 			node.icon = URL.createObjectURL(blob);
 		}));
 	});
