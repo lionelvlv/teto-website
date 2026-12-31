@@ -4,54 +4,62 @@ let calculatorScript = (w) => {
 	w.maxWidth = 228;
 	w.minWidth = 228;
 	let buttonGrid = w.content.querySelector(".buttonGrid");
-	let output = "";
+	let sum = 0;
+	let input = "";
+	let op = "";
 	buttonGrid.addEventListener("click", (event) => {willHePerform(event.target.innerHTML)})
 	let numberOutput = w.content.querySelector(".numberOutput");
+
+function update(msg) {
+	numberOutput.innerHTML = msg;
+}
+
 function willHePerform(key) {
 	if (key.length > 9 || typeof key != 'string' || key == null || key == undefined) {
 		return;
 	}
+	let result;
 	switch(key) {
 		case "/":
-		case "*":
 		case "-":
 		case "+":
-			if (output.length >= 3) {
+		case "*":
+			op = key;
+			if (input.length >= 3) {
 				try {
-					let result = eval(output);
-					numberOutput.innerHTML = result;
-					output = result;
+					let result = eval(input);
+					update(result);
+					input = result;
 				} catch (error) {
 					console.log("i weep");
-					console.log(output);
+					console.log(input);
 				}
 			}
-			output += key;
+			input += key;
 			break;
 		case "CE":
-			numberOutput.innerHTML = "";
+			update("");
 			break;
 		case "C":
-			numberOutput.innerHTML = "";
-			output = "";
+			update("");
+			input = "";
 			break;
 		case "Backspace":
-			output = output.substring(0, output.length - 1);
-			numberOutput.innerHTML = output;
+			input = output.substring(0, output.length - 1);
+			update(input);
 			break;
 		case "sqrt":
-			output = Math.sqrt(eval(output));
-			numberOutput.innerHTML = output;
+			input = Math.sqrt(eval(input));
+			update(input);
 		case "+/-":
-			if (numberOutput.innerHTML.charAt(0) == "-") {
-				numberOutput.innerHTML = numberOutput.innerHTML.substring(1, numberOutput.innerHTML.length);
-			} else {
-				numberOutput.innerHTML = '+' + numberOutput.innerHTML;
-			}
+			result = eval(input * -1);
+			update(result);
+			input = result
 			break;
+		// number case
 		default:
-			output += key;
-			numberOutput.innerHTML = key;
+			input += key;
+			update(key);
 			break;
 	}
 }
