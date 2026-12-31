@@ -18,14 +18,22 @@ let paintScript = (w) => {
 
 	var mousePos = {x: 0, y:0}
 	var c = widget.querySelector(".paint_canvas");
-	c.addEventListener("mousemove", mouseOver);
-	function mouseOver(event) {
+	let mouseState = "up";
+	document.addEventListener("mouseup", (event) => {
+		mouseState = "up";
+	});
+	c.addEventListener("mousedown", (event) => {
+		mouseState = "down";
+	});
+	c.addEventListener("mouseenter", (event) =>  {
+		mousePos = { x: event.pageX - rect.left,
+				     y: event.pageY - rect.top};
+	});
+	c.addEventListener("mousemove", (event) =>  {
 					var slider = widget.querySelector(".paint_range");
 					var rect = event.target.getBoundingClientRect();
-					var mousePosNew = {
-														x: event.pageX - rect.left,
-														y: event.pageY - rect.top};
-	 
+					var mousePosNew = { x: event.pageX - rect.left,
+									    y: event.pageY - rect.top};
 					if (mouseState == "down") {
 						var c = widget.querySelector(".paint_canvas");
 						var ctx = c.getContext("2d")
@@ -38,6 +46,6 @@ let paintScript = (w) => {
 						ctx.stroke();
 					}
 					mousePos = mousePosNew;
-	}
+	});
 }
 registerProgram("paint", paintScript, "paint", "assets/icons/paint.png", 600, 400);
