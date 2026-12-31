@@ -95,6 +95,10 @@ function willHePerform(key) {
 			currNum = eval(1 / currNum).toString();
 			update(currNum);
 			break;
+		case "%":
+			if (!currNum || currNum == 0) break;
+			currNum = eval(currNum / 100).toString();
+			update(currNum);
 		case "=":
 			calculate();
 			break;
