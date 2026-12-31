@@ -59,12 +59,6 @@ function calculate() {
 			}
 			result = num2 / num1
 			break;
-		case 'sqrt':
-			result = math.sqrt(result);
-			break;
-		case '+/-' :
-			result *= -1;
-			break;
 		default:
 			return;
 	}
@@ -84,9 +78,17 @@ function willHePerform(key) {
 		case "-":
 		case "+":
 		case "*":
-		case "sqrt":
-		case "+/-":
 			appendOp(key);
+			break;
+		case "sqrt":
+			if (!currNum) return;
+			currNum = Math.sqrt(currNum).toString();
+			update(currNum);
+			break;
+		case "+/-":
+			if (!currNum) return;
+			currNum = eval(currNum * -1).toString();
+			update(currNum);
 			break;
 		case "=":
 			calculate();
@@ -99,6 +101,7 @@ function willHePerform(key) {
 			reset();
 			break;
 		case "Backspace":
+			if (!currNum) return;
 			currNum = currNum.substring(0, currNum.length - 1);
 			update(currNum);
 			break;
