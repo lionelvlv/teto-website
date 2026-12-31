@@ -30,7 +30,7 @@ function makeWidget(id, name = "default", w = 200, h = 200, x = 100, y = 100, ic
 	widget.addEventListener("mousemove", (event) => over(event, widget));
   // Chromium doesn't preserve the state of mouse events when the div is moved. (guess)
 	// I'm using click so that buttons can be triggerd before div is moved to foreground.
-	widget.addEventListener("click", (event) => click(event, widget));
+	widget.addEventListener("click", (event) => click(event, widget), true);
 
 	if (findEmptySpace) {
 		if(previousID == id) {
