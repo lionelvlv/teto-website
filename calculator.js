@@ -57,7 +57,7 @@ function calculate() {
 			if (num1 == 0) {
 				return;
 			}
-			result = num2 / num1
+			result = num1 / num2
 			break;
 		default:
 			return;
