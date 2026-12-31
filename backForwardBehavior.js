@@ -15,6 +15,10 @@ class BackForwardBehavior {
 	rebase(newLocator) {
 		this.index++;
 		if (this.index == this.history.length) {
+			if (this.history[this.index - 1] == newLocator) {
+				this.index--;
+				return;
+			}
 			this.history.push(newLocator);
 		}
 		else if (this.history[this.index] != newLocator) {

@@ -26,15 +26,19 @@ let fe2Script = (w) => {
 	let myCompbtn = w.content.querySelector(".myCompBtn");
 	let thisPCBtn = w.content.querySelector(".thisPCBtn");
 
+	function changeDirectoryHelper(path) {
+		backForwardBehavior.rebase(path)
+		changeDirectory(path);
+	}	
 	
 	noteBtn.addEventListener("click", () => {new Window('notes', 'c:\\Apps\\System\\Notes')})
-	desktopBtn.addEventListener("click", () => {changeDirectory("c:\\Desktop")})
-	desktopBtn2.addEventListener("click", () => {changeDirectory("c:\\Desktop")})
-	docBtn.addEventListener("click", () => {changeDirectory("c:\\Desktop\\Documents")})
-	docBtn2.addEventListener("click", () => {changeDirectory("c:\\Desktop\\Documents")})
-	recycleBinBtn.addEventListener("click", () => {changeDirectory("c:\\Desktop\\Recycle Bin")})
-	myCompbtn.addEventListener("click", () => {changeDirectory("c:")})
-	thisPCBtn.addEventListener("click", () => {changeDirectory("c:")})
+	desktopBtn.addEventListener("click", () => {changeDirectoryHelper("c:\\Desktop")})
+	desktopBtn2.addEventListener("click", () => {changeDirectoryHelper("c:\\Desktop")})
+	docBtn.addEventListener("click", () => {changeDirectoryHelper("c:\\Desktop\\Documents")})
+	docBtn2.addEventListener("click", () => {changeDirectoryHelper("c:\\Desktop\\Documents")})
+	recycleBinBtn.addEventListener("click", () => {changeDirectoryHelper("c:\\Desktop\\Recycle Bin")})
+	myCompbtn.addEventListener("click", () => {changeDirectoryHelper("c:")})
+	thisPCBtn.addEventListener("click", () => {changeDirectoryHelper("c:")})
 
 
 	addressBarText.addEventListener("change", addressBarQuery);
@@ -152,7 +156,7 @@ let fe2Script = (w) => {
 					break;
 				}
 
-				directory.addChild(folderName);
+				directory.addChild(folderName, {});
 				break;
 
 			case "delete":

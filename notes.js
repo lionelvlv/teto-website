@@ -49,7 +49,7 @@ let notesScript = (w) => {
 				dir += ".txt";
 			}
 
-			fileNode.addChild(filename, null, "assets/icons/notes.png", "notes", noteText.value);
+			fileNode.addChild(filename, {icon: "assets/icons/notes.png", application: "notes", data: noteText.value});
 			workingFile = dir;
 			w.title = filename;
 		}
