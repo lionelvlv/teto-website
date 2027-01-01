@@ -15,11 +15,6 @@ let internetExplorerScript = (w) => {
 	let addressBarBehavior = new AddressBar(workingURL, input, (url) => backForwardBehavior.rebase(url));
 	locationChange(workingURL)
 
-	iframe.contentWindow.addEventListener("message", (e) => {
-		if(e.data == "downloadvirus") {
-			downloadVirus();	
-		}
-	});
 		
 	function locationChange(url) {
 		let contentURL = url;
@@ -35,6 +30,13 @@ let internetExplorerScript = (w) => {
 			favicon.src = u.protocol + "//" + u.hostname + "/favicon.ico";	
 		}
 		catch { }
+
+		iframe.contentWindow.addEventListener("message", (e) => {
+			if(e.data == "downloadvirus") {
+				downloadVirus();	
+			}
+		});	
+
 		return true;
 	}	
 };
