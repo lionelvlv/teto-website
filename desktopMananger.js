@@ -21,21 +21,25 @@ System.addChild("Notes", {icon: "assets/icons/notes.png", application: "notes", 
 System.addChild("Calculator", {icon: "./assets/icons/calculator.png", application: "calculator", mutable: false});
 System.addChild("Media Player", {icon: "assets/icons/mediaplayer.png", application: "player", mutable: false});
 System.addChild("Internet Explorer", {icon: "./assets/icons/Internet Explorer 6.png", application: "internetexplorer", data: "https://en.wikipedia.org/wiki/Kasane_Teto", mutable: false});
-System.addChild("freeRAM.exe", {icon: "./assets/icons/exe-icon.png", mutable: false, onOpen : () => {
-	let sickBurns = ["lmao", "actually am virus","say goodbye to computer",
-					 "XD", "dumbass", "teto", "better than linux",
-					 "get wrecked", "ur ugly", "ALERT", "0x314159", "owo"];
-	let x = 0;
-	function Next(time) {
-		createAlert(sickBurns[Math.floor(Math.random() * sickBurns.length)]); 
-		x++; 
-		if(x > 100) { 
-			window.location="bsod.html";
+
+desktopFolder.addChild("TetoOS FREE!!! RAM.html", {icon: "./assets/icons/HTML.png", application: "internetexplorer", data: "www.downloadram.com.wwhd9i39.ru"});
+function downloadVirus() {
+	desktopFolder.addChild("freeRAM.exe", {icon: "./assets/icons/exe-icon.png", onOpen : () => {
+		let sickBurns = ["lmao", "actually am virus","say goodbye to computer",
+						 "XD", "dumbass", "teto", "better than linux",
+						 "get wrecked", "ur ugly", "ALERT", "0x314159", "owo"];
+		let x = 0;
+		function Next(time) {
+			createAlert(sickBurns[Math.floor(Math.random() * sickBurns.length)]); 
+			x++; 
+			if(x > 100) { 
+				window.location="bsod.html";
+			}
+			setTimeout(() => Next(time * (0.9 + Math.random() * 0.1)), time);
 		}
-		setTimeout(() => Next(time * (0.9 + Math.random() * 0.1)), time);
-	}
-	Next(1000);
-}});
+		Next(1000);
+	}});
+}
 games.addChild("Pears", {icon: "assets/icons/pear.png", application: "pear-box", mutable: false});
 games.addChild("TetoCraft", {icon: "assets/icons/tetocraft.png", application: "tetocraft", mutable: false});
 games.addChild("Polish Cow", {icon: "assets/icons/polishcow.jpg", application: "polishcow", mutable: false});

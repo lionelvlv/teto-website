@@ -3,6 +3,7 @@
 
 <head>
     <title>Page Title</title>
+	<meta charset="utf-8">	
 </head>
 
 <body>
@@ -14,18 +15,18 @@
       <img src="https://i.pinimg.com/736x/0f/f3/85/0ff385be86354a77c81e70e4af8f33df.jpg"i alt="ram from re:zero" style="width:30%">
       <div class="bullets">
         <h2>Prepare to have more RAM!</h2>
-        <div class="item"><img style="width:4.4%; display: block;" src="../assets/fileexplorer/fwdBtn.png"><a href=""><span>See our overview</span></a></div>
-        <div class="item"><img style="width:4.4%; display: block;" src="../assets/fileexplorer/fwdBtn.png"><a href=""><span>Product reviews</span></a></div>
-        <div class="item"><img style="width:4.4%; display: block;" src="../assets/fileexplorer/fwdBtn.png"><a href=""><span class="rainbow">Download now!!</span></a></div>
+        <div class="item"><img style="width:4.4%; display: block;" src="../assets/fileexplorer/fwdbtn.png"><a href="#overview"><span>See our overview</span></a></div>
+        <div class="item"><img style="width:4.4%; display: block;" src="../assets/fileexplorer/fwdbtn.png"><a href="#reviews"><span>Product reviews</span></a></div>
+        <div class="item"><img style="width:4.4%; display: block;" src="../assets/fileexplorer/fwdbtn.png"><a href="#"><span onclick="window.postMessage('downloadvirus'); return false;" class="rainbow" id="download">Download now!!</span></a></div>
       </div>
     </div>
-    <div class="overview">
+    <div class="overview" id="overview">
       <h2>Overview</h2>
       <p>Increases your RAM by 200%!</p>
       <p>Easy fast download!</p>
       <p>Free!</p>
     </div>
-    <div class="reviews">
+    <div class="reviews" id="reviews">
       <h2>Reviews</h2>
       <div class="review">
         <img src="https://i.pinimg.com/736x/df/ad/2c/dfad2cd1b47f70c1d76f1b02a57701c7.jpg">

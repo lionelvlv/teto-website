@@ -260,19 +260,21 @@
 		<!-- Internet Explorer -->
 		<template id="internetexplorer">
 			<div class="widgetContent">
-				<div class="action-bar">
-					<img class="back-btn-img", src="assets/fileexplorer/backbtn.png">
-					 <span>Back</span>
-					<img class="fwd-btn-img", src="assets/fileexplorer/fwdbtn.png">
-				</div>
-				<div class="address-bar">
-					<span>Address</span>
-					<div class="address-box">
-						<img src="./assets/icons/folder.png" class="address-bar-icon">
-						<input type="text" class="address-text" style="width:100%">
+				<div style= "display:flex; flex-direction: column; height: 100%;">
+					<div class="action-bar">
+						<img class="back-btn-img", src="assets/fileexplorer/backbtn.png">
+					 	<span>Back</span>
+						<img class="fwd-btn-img", src="assets/fileexplorer/fwdbtn.png">
 					</div>
+					<div class="address-bar">
+						<span>Address</span>
+						<div class="address-box">
+							<img src="./assets/icons/folder.png" class="address-bar-icon">
+							<input type="text" class="address-text" style="width:100%">
+						</div>
+					</div>
+					<iframe class ="internetexplorer-Iframe" src="https://en.wikipedia.org/wiki/Kasane_Teto" style="flex-grow: 1;"></iframe>
 				</div>
-				<iframe class ="internetexplorer-Iframe" src="https://en.wikipedia.org/wiki/Kasane_Teto" style="width:100%; height:100%"></iframe>
 			</div>
 		</template>
 

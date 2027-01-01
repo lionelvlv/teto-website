@@ -1,6 +1,7 @@
 let internetExplorerScript = (w) => {
+	let addressOverrides = {}
+	addressOverrides["www.downloadram.com.wwhd9i39.ru"] = "scenes/fakevirus.html";
 
-	
 	let node = getFileFromPath(w.filepath);
 	let iframe = w.content.querySelector(".internetexplorer-Iframe");
 	let history = iframe.contentWindow.document.defaultView.history;
@@ -14,17 +15,26 @@ let internetExplorerScript = (w) => {
 	let addressBarBehavior = new AddressBar(workingURL, input, (url) => backForwardBehavior.rebase(url));
 	locationChange(workingURL)
 
+	iframe.contentWindow.addEventListener("message", (e) => {
+		if(e.data == "downloadvirus") {
+			downloadVirus();	
+		}
+	});
+		
 	function locationChange(url) {
+		let contentURL = url;
+		if (url in addressOverrides) {
+			contentURL = addressOverrides[url];		
+		}
+
+
 		input.value = url;
-		iframe.src = url;
+		iframe.src = contentURL;
 		try {
 			let u = new URL(url);
 			favicon.src = u.protocol + "//" + u.hostname + "/favicon.ico";	
 		}
-		catch {
-			
-		}
-	
+		catch { }
 		return true;
 	}	
 };
